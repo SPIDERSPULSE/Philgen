@@ -7,17 +7,12 @@ const TYPO_HOSTS = new Set(["phillgen.vercel.app", "www.phillgen.vercel.app"]);
 export async function middleware(request: NextRequest) {
   const host = request.headers.get("host")?.split(":")[0]?.toLowerCase() ?? "";
 
-  // Typo preview host → canonical philgen with a short welcome interstitial.
+  // Typo host (phillgen) → canonical philgen welcome interstitial, then onward.
   if (TYPO_HOSTS.has(host)) {
-    const path = request.nextUrl.pathname;
-    if (path !== "/redirected") {
-      const url = request.nextUrl.clone();
-      const destination = `https://${CANONICAL_HOST}${path}${request.nextUrl.search}`;
-      url.pathname = "/redirected";
-      url.search = "";
-      url.searchParams.set("to", destination);
-      return NextResponse.rewrite(url);
-    }
+    const destination = `https://${CANONICAL_HOST}${request.nextUrl.pathname}${request.nextUrl.search}`;
+    const welcome = new URL(`https://${CANONICAL_HOST}/redirected`);
+    welcome.searchParams.set("to", destination);
+    return NextResponse.redirect(welcome, 307);
   }
 
   return updateSession(request);
