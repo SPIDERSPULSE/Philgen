@@ -1,0 +1,73 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
+import { createClient } from "@/lib/supabase/server";
+import { notifyStaffAdmins } from "@/lib/notifications";
+import { verifyTurnstileToken } from "@/lib/turnstile";
+
+const schema = z.object({
+  name: z.string().min(1).max(200),
+  email: z.string().email().max(320),
+  phone: z.string().max(50).optional().default(""),
+  service_interested: z.string().max(200),
+  budget_range: z.string().max(100),
+  message: z.string().min(1).max(10000),
+  cf_turnstile_response: z.string().optional(),
+});
+
+export async function POST(request: Request) {
+  try {
+    const ip = clientIpFromRequest(request);
+    const limited = rateLimit(`leads:${ip}`, 10, 10 * 60 * 1000);
+    if (!limited.ok) {
+      return NextResponse.json(
+        { error: `Too many requests. Try again in ${limited.retryAfterSec}s.` },
+        { status: 429, headers: { "Retry-After": String(limited.retryAfterSec) } },
+      );
+    }
+
+    const body = await request.json();
+    const parsed = schema.parse(body);
+
+    const captcha = await verifyTurnstileToken(parsed.cf_turnstile_response);
+    if (!captcha.ok) {
+      return NextResponse.json(
+        { error: captcha.error ?? "Security check failed" },
+        { status: 400 },
+      );
+    }
+    const supabase = await createClient();
+
+    const { data: lead, error } = await supabase
+      .from("philgen_leads")
+      .insert({
+        name: parsed.name.trim(),
+        email: parsed.email.trim().toLowerCase(),
+        phone: parsed.phone?.trim() ?? "",
+        service_interested: parsed.service_interested,
+        budget_range: parsed.budget_range,
+        message: parsed.message.trim(),
+        status: "new",
+        internal_notes: "",
+      })
+      .select("id, name, service_interested")
+      .maybeSingle();
+
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 400 });
+    }
+
+    if (lead?.id) {
+      await notifyStaffAdmins(
+        "New lead",
+        `${lead.name} — ${lead.service_interested}`,
+        "/admin/leads",
+      );
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Invalid request";
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
+}

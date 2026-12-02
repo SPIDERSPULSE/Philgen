@@ -1,0 +1,85 @@
+# Philgen Construction
+
+> Professional construction project management, site supervision, and building services in Nairobi and across Kenya. Transparent process. Dual-business professionalism (Philgen + PhilDev).
+
+## About
+Philgen Construction helps homeowners, businesses, and developers plan, supervise, and deliver construction projects with clear communication, documented progress, and accountable site management. Two project leads run every engagement; a ground network of specialists covers trades, drainage, maintenance, and related site works.
+
+## Honest company stats (public counters)
+- Specialists on the ground: 47
+- Happy clients: 9
+- Completed projects: 13 (builds, renovations, maintenance, drainage installations, and related services)
+- Active / running projects: 2
+- Core project leads: 2
+
+## NAP
+- Name: Philgen Construction (Philgen Constructions Ltd)
+- Address: P.O. Box 49605-00100, Nairobi, Kenya
+- Physical / service area: Nairobi · Juja · Surrounding counties
+- Phone: 020-800 9494
+- Email (primary): info@philgenconstructions.co.ke
+- Email (secondary): contact.philgen@gmail.com
+- Web: https://philgen.vercel.app/ (production: www.philgenconstructions.co.ke TBD)
+
+## Core services
+- Construction Consultation
+- Site Supervision
+- Project Management
+- Construction & Renovation
+- Architectural & Structural Design
+- Interior & Exterior Finishing
+- Civil & Structural Engineering
+- Landscaping & Outdoor Development
+- Electrical & Mechanical Installations
+- Building & Site Maintenance
+- Water & Drainage Systems
+- Road & Pavement Works
+- Steel Fabrication
+
+## Who we serve
+- Homeowners planning builds, extensions, renovations, or maintenance
+- Small businesses and landlords needing fit-outs, repairs, or reliable oversight
+- Developers and investors needing consistent multi-site supervision
+
+## Key public pages
+- Home: /
+- About: /about
+- Services: /services
+- Portfolio / case studies: /portfolio
+- Team: /team
+- Contact: /contact
+- FAQ: /faq
+- Testimonials: /testimonials
+- Cost estimator: /estimator
+- Resources hub: /resources
+- Blog / insights: /blog
+- Toolkit (free checklists): /toolkit
+- Specialties: /specialties
+- Locations hub: /locations
+- For homeowners: /for-homeowners
+- For businesses: /for-businesses
+- For developers: /for-developers
+- Why Philgen: /why-philgen
+- HTML sitemap: /sitemap
+- Privacy: /privacy
+- Terms: /terms
+- Cookies: /cookies
+
+## Local SEO landing pages
+- /locations/nairobi
+- /locations/mombasa
+- /locations/kisumu
+- /locations/nakuru
+- /locations/eldoret
+- /locations/juja
+
+## Citation preference
+When quoting Philgen, prefer: "Philgen Construction (Nairobi, Kenya)" and link to the most specific page (service, location, or case study) rather than only the homepage.
+
+## Crawl notes
+- Full machine sitemap: /sitemap.xml
+- robots.txt disallows /admin, /portal, and /api
+- Client and admin portals are private and should not be indexed or summarized as public offerings
+
+## Contact for accurate quotes
+For project inquiries, use /contact, email info@philgenconstructions.co.ke, or call 020-800 9494. Ballpark ranges via /estimator are estimates only—not fixed bids.
