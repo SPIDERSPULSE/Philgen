@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
 import { notifyStaffAdmins } from "@/lib/notifications";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 
@@ -36,7 +36,9 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    const supabase = await createClient();
+    // Public contact forms must use the service role: anon JWT inserts are
+    // blocked by RLS on this shared Supabase project even with INSERT policies.
+    const supabase = createServiceClient();
 
     const { data: lead, error } = await supabase
       .from("philgen_leads")
@@ -49,6 +51,7 @@ export async function POST(request: Request) {
         message: parsed.message.trim(),
         status: "new",
         internal_notes: "",
+        source: "website",
       })
       .select("id, name, service_interested")
       .maybeSingle();

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
 import { notifyStaffAdmins } from "@/lib/notifications";
 
 const schema = z.object({
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const phone = parsed.phone?.trim() ?? "";
     const timeline = parsed.timeline?.trim() || "Not specified";
     const source = parsed.source?.trim() || "exit-intent";
-    const supabase = await createClient();
+    const supabase = createServiceClient();
 
     const { error: subError } = await supabase
       .from("philgen_newsletter_subscribers")

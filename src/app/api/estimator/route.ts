@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
 
 const schema = z.object({
   name: z.string().min(1).max(200),
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
     const body = await request.json();
     const parsed = schema.parse(body);
-    const supabase = await createClient();
+    const supabase = createServiceClient();
 
     const message = [
       `Estimator: ${parsed.project_type}`,

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
 import { siteConfig } from "@/lib/site";
 
 const schema = z.object({
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const parsed = schema.parse(body);
-    const supabase = await createClient();
+    const supabase = createServiceClient();
 
     const { error } = await supabase.from("philgen_testimonials").insert({
       client_name: parsed.client_name.trim(),
