@@ -4,5 +4,13 @@
       "path": "/api/cron/publish-blog",
       "schedule": "0 6 * * *"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "phillgen.vercel.app" }],
+      "destination": "https://philgen.vercel.app/redirected?to=https://philgen.vercel.app/:path*",
+      "permanent": false
+    }
   ]
 }
