@@ -2,7 +2,6 @@
 
 import { usePortalReadOnly } from "@/components/portal/portal-shell";
 import { FormEvent, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,20 +27,22 @@ export function RequestProjectForm({
     setLoading(true);
     setStatus("");
     const form = new FormData(e.currentTarget);
-    const supabase = createClient();
-    const { error } = await supabase.from("philgen_leads").insert({
-      name: String(form.get("name")).trim(),
-      email: String(form.get("email")).trim().toLowerCase(),
-      phone: String(form.get("phone")).trim(),
-      service_interested: String(form.get("service_interested")).trim(),
-      budget_range: String(form.get("budget_range")).trim(),
-      message: String(form.get("message")).trim(),
-      status: "new",
-      source: "portal",
+    const res = await fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: String(form.get("name")).trim(),
+        email: String(form.get("email")).trim().toLowerCase(),
+        phone: String(form.get("phone")).trim(),
+        service_interested: String(form.get("service_interested")).trim(),
+        budget_range: String(form.get("budget_range")).trim(),
+        message: `[portal] ${String(form.get("message")).trim()}`,
+      }),
     });
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
     setLoading(false);
-    if (error) {
-      setStatus(error.message);
+    if (!res.ok) {
+      setStatus(data.error || "Could not submit request.");
       return;
     }
     setDone(true);
