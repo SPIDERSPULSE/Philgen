@@ -43,10 +43,17 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      setScrolled(next);
+      document.documentElement.classList.toggle("philgen-chrome-scrolled", next);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.documentElement.classList.remove("philgen-chrome-scrolled");
+    };
   }, []);
 
   useEffect(() => {
@@ -136,7 +143,11 @@ export function SiteHeader() {
   );
 
   return (
-    <>
+    <header
+      className={`philgen-chrome${scrolled ? " is-scrolled" : ""}${
+        overHero ? " philgen-chrome--over-hero" : " philgen-chrome--solid"
+      }`}
+    >
       <div className="top-bar d-none d-lg-block philgen-top-bar">
         <div className="container-fluid">
           <div className="philgen-top-bar__inner">
@@ -256,6 +267,6 @@ export function SiteHeader() {
           </nav>
         </div>
       </div>
-    </>
+    </header>
   );
 }

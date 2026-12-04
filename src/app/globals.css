@@ -1099,26 +1099,21 @@ html[data-philgen-font-size="lg"] .philgen-template {
     max-width: none;
   }
 
-  .philgen-template .nav-bar.philgen-nav--over-hero {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-  }
-
+  /* Positioning owned by .philgen-chrome fixed stack */
+  .philgen-template .nav-bar.philgen-nav--over-hero,
   .philgen-template .nav-bar.nav-sticky,
   .philgen-template .nav-bar.philgen-nav--solid {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
     background: transparent !important;
     box-shadow: none;
   }
 
-  /* Inner pages: fixed compact header sits over page-header */
+  /* Inner pages: spacer reserves chrome height */
   .philgen-template .page-header {
-    padding-top: calc(48px + 36px) !important;
+    padding-top: 1.5rem !important;
   }
 
   /* Over hero: glass / transparent so it merges with carousel */
@@ -5024,7 +5019,7 @@ html[data-philgen-font-size="lg"] .philgen-template {
   font-weight: 800;
 }
 
-/* —— Homepage template adoptions (Constructiv / Strukt / Habitate / Heritage / Ferrovant) —— */
+/* ï¿½ï¿½ Homepage template adoptions (Constructiv / Strukt / Habitate / Heritage / Ferrovant) ï¿½ï¿½ */
 .philgen-section-label {
   display: inline-flex;
   align-items: center;
@@ -5125,7 +5120,7 @@ html[data-philgen-font-size="lg"] .philgen-template {
 }
 
 .philgen-trust-marquee__track span::after {
-  content: "·";
+  content: "ï¿½";
   margin-left: 36px;
   color: #fdbe33;
 }
@@ -5918,13 +5913,13 @@ html[data-philgen-font-size="lg"] .philgen-template {
   color: #b42318;
 }
 
-/* —— Fixed stylish header (desktop + mobile) —— */
+/* Fixed stylish header (desktop + mobile) â€” chrome stack owns positioning */
 .philgen-template .nav-bar.philgen-nav-fixed {
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1050;
+  position: relative !important;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: 1;
   width: 100%;
   margin: 0;
   padding: 0 !important;
@@ -5942,7 +5937,7 @@ html[data-philgen-font-size="lg"] .philgen-template {
   }
 
   .philgen-template .nav-bar.philgen-nav-fixed {
-    top: 0;
+    top: auto;
   }
 
   .philgen-template body,
@@ -5950,9 +5945,9 @@ html[data-philgen-font-size="lg"] .philgen-template {
     padding-top: 0;
   }
 
-  /* Reserve space under fixed nav on non-home pages */
+  /* Spacer (.philgen-chrome-spacer) reserves chrome height */
   .philgen-template .page-header {
-    padding-top: calc(78px + 1.5rem) !important;
+    padding-top: 1.5rem !important;
   }
 
   .philgen-desktop-nav {
@@ -6049,7 +6044,7 @@ html[data-philgen-font-size="lg"] .philgen-template {
   }
 }
 
-/* Homepage FAQ section 6 — blend image panel, no flat dark bg */
+/* Homepage FAQ section 6 ï¿½ blend image panel, no flat dark bg */
 .philgen-home-faq {
   background: transparent !important;
   padding: 48px 0;
@@ -6167,4 +6162,101 @@ html[data-philgen-font-size="lg"] .philgen-template {
   object-fit: cover !important;
   border-radius: 50%;
   border: 2px solid #fdbe33;
+}
+
+/* Chrome: yellow top bar + navy nav; top bar hides on scroll */
+html {
+  --philgen-chrome-h: 56px;
+}
+
+@media (min-width: 992px) {
+  html {
+    --philgen-chrome-h: 142px; /* yellow top bar + navy nav */
+  }
+
+  html.philgen-chrome-scrolled {
+    --philgen-chrome-h: 72px; /* navy nav only */
+  }
+}
+
+.philgen-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  width: 100%;
+  pointer-events: none;
+}
+
+.philgen-chrome .philgen-top-bar,
+.philgen-chrome .nav-bar {
+  pointer-events: auto;
+}
+
+.philgen-chrome .philgen-top-bar {
+  position: relative !important;
+  z-index: 2;
+  display: block !important;
+  overflow: hidden;
+  max-height: 90px;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    max-height 0.32s ease,
+    opacity 0.28s ease,
+    transform 0.32s ease,
+    padding 0.32s ease,
+    border 0.32s ease;
+  will-change: max-height, opacity, transform;
+}
+
+.philgen-chrome.is-scrolled .philgen-top-bar {
+  max-height: 0 !important;
+  opacity: 0;
+  transform: translateY(-12px);
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: 0 !important;
+  pointer-events: none;
+}
+
+/* Nav stays in the chrome stack â€” never fixed over the yellow bar */
+.philgen-chrome .nav-bar,
+.philgen-chrome .nav-bar.philgen-nav-fixed,
+.philgen-chrome .nav-bar.philgen-nav--over-hero,
+.philgen-chrome .nav-bar.philgen-nav--solid,
+.philgen-template .philgen-chrome .nav-bar.philgen-nav-fixed {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 1;
+  width: 100%;
+  transform: none !important;
+}
+
+.philgen-chrome-spacer {
+  height: var(--philgen-chrome-h);
+  width: 100%;
+  transition: height 0.32s ease;
+  flex: 0 0 auto;
+}
+
+/* Home hero sits under fixed chrome for overlay feel */
+.philgen-template:has(.philgen-hero) .philgen-chrome-spacer {
+  height: 0;
+}
+
+@media (min-width: 992px) {
+  .philgen-template .page-header {
+    padding-top: 1.5rem !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .philgen-chrome .philgen-top-bar {
+    display: none !important;
+  }
 }
