@@ -5023,3 +5023,897 @@ html[data-philgen-font-size="lg"] .philgen-template {
   border: 0 !important;
   font-weight: 800;
 }
+
+/* —— Homepage template adoptions (Constructiv / Strukt / Habitate / Heritage / Ferrovant) —— */
+.philgen-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: #030f27;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.philgen-section-label span {
+  color: #c48a00;
+}
+
+.philgen-section-label--light {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.philgen-section-label--light span {
+  color: #fdbe33;
+}
+
+.philgen-hero__avail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 1rem;
+  padding: 10px 12px;
+  max-width: 520px;
+  background: rgba(3, 15, 39, 0.55);
+  border: 1px solid rgba(253, 190, 51, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.philgen-hero__avail-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3ddc97;
+  box-shadow: 0 0 0 4px rgba(61, 220, 151, 0.25);
+  flex-shrink: 0;
+}
+
+.philgen-hero__avail strong,
+.philgen-hero__avail span {
+  display: block;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.philgen-hero__avail strong {
+  font-size: 13px;
+}
+
+.philgen-hero__avail span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.philgen-hero__avail a {
+  margin-left: auto;
+  color: #fdbe33;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.philgen-hero__avail a:hover {
+  color: #fff;
+}
+
+.philgen-trust-marquee {
+  overflow: hidden;
+  background: #030f27;
+  border-bottom: 3px solid #fdbe33;
+  padding: 14px 0;
+}
+
+.philgen-trust-marquee__track {
+  display: flex;
+  gap: 36px;
+  width: max-content;
+  animation: philgen-marquee 28s linear infinite;
+}
+
+.philgen-trust-marquee__track span {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.philgen-trust-marquee__track span::after {
+  content: "·";
+  margin-left: 36px;
+  color: #fdbe33;
+}
+
+@keyframes philgen-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .philgen-trust-marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+    row-gap: 8px;
+  }
+}
+
+.philgen-home-audience {
+  padding: 48px 0 20px;
+}
+
+.philgen-home-audience__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .philgen-home-audience__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.philgen-home-audience__card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border: 1px solid rgba(3, 15, 39, 0.08);
+  border-top: 3px solid #fdbe33;
+  padding: 22px 18px;
+  box-shadow: 0 12px 28px rgba(3, 15, 39, 0.06);
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.philgen-home-audience__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px rgba(3, 15, 39, 0.1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.philgen-home-audience__icon {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(253, 190, 51, 0.16);
+  color: #030f27;
+  margin-bottom: 12px;
+}
+
+.philgen-home-audience__label {
+  display: block;
+  color: #c48a00;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.philgen-home-audience__card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+  color: #030f27;
+}
+
+.philgen-home-audience__card p {
+  margin: 0 0 14px;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.philgen-home-audience__more {
+  color: #030f27;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.philgen-home-build {
+  padding: 40px 0 24px;
+}
+
+.philgen-home-build__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .philgen-home-build__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.philgen-home-build__card {
+  background: #030f27;
+  color: #fff;
+  padding: 24px 20px;
+  min-height: 100%;
+}
+
+.philgen-home-build__num {
+  display: block;
+  color: #fdbe33;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+
+.philgen-home-build__card h3 {
+  color: #fff;
+  font-size: 1.2rem;
+  margin: 0 0 10px;
+}
+
+.philgen-home-build__card p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+.philgen-home-build__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.philgen-home-build__tags li {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.philgen-home-build__card a {
+  color: #fdbe33;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.philgen-home-extras {
+  margin-top: 28px;
+  padding: 22px 18px;
+  background: #f5f7fb;
+  border: 1px solid rgba(3, 15, 39, 0.06);
+}
+
+.philgen-home-extras h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  color: #030f27;
+}
+
+.philgen-home-extras__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .philgen-home-extras__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.philgen-home-extras__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  background: #fff;
+  padding: 14px;
+  border-left: 3px solid #fdbe33;
+  color: inherit;
+}
+
+.philgen-home-extras__card strong {
+  color: #030f27;
+  font-size: 14px;
+}
+
+.philgen-home-extras__card span {
+  color: #555;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.philgen-home-process__warranty {
+  text-align: center;
+  margin: 22px 0 0;
+  color: #444;
+  font-weight: 600;
+}
+
+.philgen-home-process__warranty a {
+  color: #030f27;
+  text-decoration: underline;
+}
+
+.philgen-home-projects {
+  padding: 36px 0 20px;
+}
+
+.philgen-home-projects__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .philgen-home-projects__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.philgen-home-project-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border: 1px solid rgba(3, 15, 39, 0.08);
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(3, 15, 39, 0.06);
+  height: 100%;
+}
+
+.philgen-home-project-card:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.philgen-home-project-card__media {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.philgen-home-project-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+
+.philgen-home-project-card__media span {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: #fdbe33;
+  color: #030f27;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+}
+
+.philgen-home-project-card__body {
+  padding: 16px;
+}
+
+.philgen-home-project-card__body h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  color: #030f27;
+}
+
+.philgen-home-project-card__body p {
+  margin: 0 0 8px;
+  color: #666;
+  font-size: 13px;
+}
+
+.philgen-home-project-card__body strong {
+  color: #c48a00;
+  font-size: 13px;
+}
+
+.philgen-home-cta-inline {
+  margin-top: 28px;
+  padding: 22px 18px;
+  background: linear-gradient(120deg, #030f27 0%, #12284f 100%);
+  border: 1px solid rgba(253, 190, 51, 0.35);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.philgen-home-cta-inline__eyebrow {
+  color: #fdbe33;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+}
+
+.philgen-home-cta-inline h3 {
+  color: #fff;
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  max-width: 28rem;
+}
+
+.philgen-home-cta-inline__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.philgen-home-transform {
+  padding: 36px 0 18px;
+  background: #f7f9fc;
+}
+
+.philgen-home-transform__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .philgen-home-transform__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.philgen-home-transform__card {
+  background: #fff;
+  border: 1px solid rgba(3, 15, 39, 0.08);
+  padding: 12px;
+  box-shadow: 0 10px 24px rgba(3, 15, 39, 0.05);
+}
+
+.philgen-home-transform__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.philgen-home-transform__pair figure {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  height: 120px;
+}
+
+.philgen-home-transform__pair img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.philgen-home-transform__pair figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(3, 15, 39, 0.72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 6px;
+}
+
+.philgen-home-transform__card h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: #030f27;
+}
+
+.philgen-home-transform__loc {
+  margin: 0 0 6px !important;
+  color: #c48a00 !important;
+  font-size: 12px !important;
+  font-weight: 700;
+}
+
+.philgen-home-transform__card p {
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.philgen-home-values {
+  padding: 48px 0;
+  background: #fff;
+}
+
+.philgen-home-values__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (min-width: 992px) {
+  .philgen-home-values__grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.philgen-home-values__mission,
+.philgen-home-values__vision {
+  color: #444;
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+
+.philgen-home-values__list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.philgen-home-values__list li {
+  display: flex;
+  gap: 12px;
+}
+
+.philgen-home-values__list span {
+  color: #fdbe33;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.philgen-home-values__list strong {
+  display: block;
+  color: #030f27;
+  margin-bottom: 2px;
+}
+
+.philgen-home-values__list p {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.philgen-home-quote {
+  background: #030f27;
+  color: #fff;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.philgen-home-quote__mark {
+  color: #fdbe33;
+  font-size: 48px;
+  line-height: 1;
+  margin: 0 0 8px;
+  font-family: Georgia, serif;
+}
+
+.philgen-home-quote blockquote {
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.philgen-home-quote__person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.philgen-home-quote__person img {
+  width: 56px !important;
+  height: 56px !important;
+  object-fit: cover !important;
+  border-radius: 50%;
+  border: 2px solid #fdbe33;
+}
+
+.philgen-home-quote__person strong,
+.philgen-home-quote__person span {
+  display: block;
+}
+
+.philgen-home-quote__person strong {
+  color: #fff;
+}
+
+.philgen-home-quote__person span {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+.philgen-home-quote a {
+  color: #fdbe33;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.philgen-service-card__media {
+  position: relative;
+}
+
+.philgen-service-card__index {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: #030f27;
+  color: #fdbe33;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 7px;
+}
+
+.philgen-home-team__strength {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  margin: 0 0 22px;
+  padding: 0;
+}
+
+.philgen-home-team__strength li {
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.philgen-home-team__strength i {
+  color: #c48a00;
+  margin-right: 4px;
+}
+
+.philgen-home-faq {
+  padding: 48px 0;
+  background: #f7f9fc;
+}
+
+.philgen-home-faq__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .philgen-home-faq__layout {
+    grid-template-columns: 1.4fr 0.75fr;
+  }
+}
+
+.philgen-home-faq__list {
+  display: grid;
+  gap: 8px;
+}
+
+.philgen-home-faq__item {
+  background: #fff;
+  border: 1px solid rgba(3, 15, 39, 0.08);
+}
+
+.philgen-home-faq__q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 14px 16px;
+  font-weight: 700;
+  color: #030f27;
+  cursor: pointer;
+}
+
+.philgen-home-faq__q i {
+  color: #fdbe33;
+  font-size: 12px;
+}
+
+.philgen-home-faq__a {
+  padding: 0 16px 16px;
+  color: #555;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.philgen-home-faq__aside {
+  background: #030f27;
+  color: #fff;
+  padding: 24px 20px;
+}
+
+.philgen-home-faq__aside-eyebrow {
+  color: #fdbe33;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.philgen-home-faq__aside h3 {
+  color: #fff;
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+
+.philgen-home-faq__aside p {
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.philgen-home-faq__aside-btn {
+  display: inline-flex !important;
+  background: #fdbe33 !important;
+  color: #030f27 !important;
+  border: 0 !important;
+  font-weight: 800 !important;
+  margin-bottom: 14px;
+}
+
+.philgen-home-faq__aside-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.philgen-home-faq__aside-link i {
+  color: #fdbe33;
+}
+
+.philgen-home-close {
+  padding: 48px 0 56px;
+  background:
+    radial-gradient(circle at 88% 20%, rgba(253, 190, 51, 0.18), transparent 40%),
+    linear-gradient(120deg, #030f27 0%, #12284f 55%, #030f27 100%);
+}
+
+.philgen-home-close__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .philgen-home-close__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.philgen-home-close__info h2 {
+  color: #fff;
+  margin: 0 0 12px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.philgen-home-close__info > p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 18px;
+  max-width: 34rem;
+  line-height: 1.6;
+}
+
+.philgen-home-close__meta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.philgen-home-close__meta li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+}
+
+.philgen-home-close__meta i {
+  color: #fdbe33;
+  width: 16px;
+}
+
+.philgen-home-close__meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.philgen-home-lead {
+  background: #fff;
+  padding: 22px 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.philgen-home-lead h3 {
+  margin: 0 0 4px;
+  color: #030f27;
+  font-size: 1.2rem;
+}
+
+.philgen-home-lead__promise {
+  margin: 0 0 14px;
+  color: #666;
+  font-size: 13px;
+}
+
+.philgen-home-lead label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #030f27;
+}
+
+.philgen-home-lead input,
+.philgen-home-lead textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1px solid #d7dce6;
+  background: #fff;
+  color: #030f27;
+  font: inherit;
+}
+
+.philgen-home-lead button {
+  width: 100%;
+  background: #fdbe33 !important;
+  color: #030f27 !important;
+  border: 0 !important;
+  font-weight: 800 !important;
+  margin-top: 8px;
+}
+
+.philgen-home-lead__msg {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #0a7a3e;
+  font-weight: 600;
+}
+
+.philgen-home-lead__msg.is-err {
+  color: #b42318;
+}

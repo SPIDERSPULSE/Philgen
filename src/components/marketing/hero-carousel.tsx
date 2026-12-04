@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { homeAvailability } from "@/lib/home-content";
 import { heroSlides, siteConfig } from "@/lib/site";
 
 const trustPoints = [
@@ -59,6 +60,14 @@ export function HeroCarousel() {
                   {slide.title}
                 </h1>
                 <p className="animated fadeInUp philgen-hero__body">{slide.body}</p>
+                <div className="philgen-hero__avail animated fadeInUp">
+                  <span className="philgen-hero__avail-dot" aria-hidden />
+                  <div>
+                    <strong>{homeAvailability.status}</strong>
+                    <span>{homeAvailability.reply}</span>
+                  </div>
+                  <Link href={homeAvailability.ctaHref}>{homeAvailability.ctaLabel}</Link>
+                </div>
                 <div className="philgen-hero__actions animated fadeInUp">
                   <Link className="btn philgen-hero__btn philgen-hero__btn--primary" href="/contact">
                     Build With Us

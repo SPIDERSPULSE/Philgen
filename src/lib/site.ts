@@ -433,6 +433,10 @@ export function getTeamMemberBySlug(slug: string): TeamMember | undefined {
 
 export const faqs = [
   {
+    q: "How do you keep costs from creeping past the estimate?",
+    a: "Every engagement starts with an itemized, fixed-scope quote before work begins. If site conditions change once we open a wall or dig a footing, we stop, document the issue, and price it before continuing — you approve every change in writing before we spend on it. Weekly progress notes keep budget and programme visible.",
+  },
+  {
     q: "What services does PhilGen Constructions offer?",
     a: "Consultation, site supervision, project management, construction & renovation, design support, finishing, civil & structural coordination, landscaping, electrical & mechanical installations, building maintenance, water & drainage systems, road & pavement works, and steel fabrication.",
   },
@@ -451,10 +455,6 @@ export const faqs = [
   {
     q: "Are you licensed and insured?",
     a: "We pursue and maintain the professional requirements needed for the services we offer, and only accept work we are qualified to deliver.",
-  },
-  {
-    q: "How do I ensure my project stays within budget?",
-    a: "We develop a realistic budget with transparent tracking, regular updates, and cost-effective solutions without compromising quality.",
   },
 ] as const;
 

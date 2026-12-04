@@ -1,68 +1,64 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { faqs } from "@/lib/site";
+import { faqs, siteConfig } from "@/lib/site";
 
 export function FaqAccordion() {
   const [open, setOpen] = useState<number | null>(0);
-  const left = faqs.slice(0, Math.ceil(faqs.length / 2));
-  const right = faqs.slice(Math.ceil(faqs.length / 2));
-
-  type FaqItem = (typeof faqs)[number];
-
-  function Column({
-    items,
-    offset,
-  }: {
-    items: readonly FaqItem[];
-    offset: number;
-  }) {
-    return (
-      <div className="col-md-6">
-        <div id={`accordion-${offset}`}>
-          {items.map((item, i) => {
-            const idx = offset + i;
-            const isOpen = open === idx;
-            return (
-              <div className="card" key={item.q}>
-                <div className="card-header">
-                  <a
-                    className={`card-link${isOpen ? "" : " collapsed"}`}
-                    href={`#faq-${idx}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpen(isOpen ? null : idx);
-                    }}
-                  >
-                    {item.q}
-                  </a>
-                </div>
-                <div
-                  id={`faq-${idx}`}
-                  className={`collapse${isOpen ? " show" : ""}`}
-                >
-                  <div className="card-body">{item.a}</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    );
-  }
 
   return (
-    <div className="faqs">
+    <section className="faqs philgen-home-faq" aria-labelledby="faq-heading">
       <div className="container">
-        <div className="section-header text-center">
-          <p>Frequently Asked Question</p>
-          <h2>You May Ask</h2>
+        <div className="philgen-section-label">
+          <span>06</span> Before you build
         </div>
-        <div className="row">
-          <Column items={left} offset={0} />
-          <Column items={right} offset={left.length} />
+        <div className="philgen-home-faq__layout">
+          <div className="philgen-home-faq__main">
+            <div className="section-header text-left">
+              <p>Frequently asked questions</p>
+              <h2 id="faq-heading">Answers before you call</h2>
+            </div>
+            <div className="philgen-home-faq__list">
+              {faqs.map((item, idx) => {
+                const isOpen = open === idx;
+                return (
+                  <div className={`philgen-home-faq__item${isOpen ? " is-open" : ""}`} key={item.q}>
+                    <button
+                      type="button"
+                      className="philgen-home-faq__q"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpen(isOpen ? null : idx)}
+                    >
+                      <span>{item.q}</span>
+                      <i className={`fas fa-chevron-${isOpen ? "up" : "down"}`} aria-hidden />
+                    </button>
+                    {isOpen ? <div className="philgen-home-faq__a">{item.a}</div> : null}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <aside className="philgen-home-faq__aside">
+            <p className="philgen-home-faq__aside-eyebrow">Still have questions?</p>
+            <h3>Our estimating team is ready to help.</h3>
+            <p>
+              Not answered here? Tell us the location and scope — we reply within{" "}
+              {siteConfig.responseTime.toLowerCase().replace(/\.$/, "")}.
+            </p>
+            <Link className="btn philgen-home-faq__aside-btn" href="/contact">
+              Contact our team
+            </Link>
+            <a className="philgen-home-faq__aside-link" href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>
+              <i className="fas fa-phone-alt" aria-hidden /> {siteConfig.phoneDisplay}
+            </a>
+            <Link className="philgen-home-faq__aside-link" href="/estimator">
+              <i className="fas fa-calculator" aria-hidden /> Try the cost estimator
+            </Link>
+          </aside>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
