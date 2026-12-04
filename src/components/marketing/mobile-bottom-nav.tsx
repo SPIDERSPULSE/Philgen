@@ -10,6 +10,7 @@ const items = [
   { href: "/", label: "Home", icon: "fa-home", type: "link" as const },
   { href: "/services", label: "Services", icon: "fa-tools", type: "link" as const },
   { href: telHref, label: "Call", icon: "fa-phone-alt", type: "tel" as const },
+  { href: "/contact", label: "Contact", icon: "fa-envelope", type: "link" as const },
 ] as const;
 
 export function MobileBottomNav() {

@@ -3,13 +3,12 @@
 import { usePortalReadOnly } from "@/components/portal/portal-shell";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 export function MessageComposer({ projectId }: { projectId: string }) {
-    const readOnly = usePortalReadOnly();
-const router = useRouter();
+  const readOnly = usePortalReadOnly();
+  const router = useRouter();
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
@@ -23,18 +22,19 @@ const router = useRouter();
 
     if (!content.trim()) return;
     setLoading(true);
-    const supabase = createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return;
-    await supabase.from("philgen_messages").insert({
-      project_id: projectId,
-      sender_id: user.id,
-      content: content.trim(),
+    setStatus("");
+    const res = await fetch(`/api/projects/${projectId}/messages`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content: content.trim() }),
     });
-    setContent("");
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
     setLoading(false);
+    if (!res.ok) {
+      setStatus(data.error || "Could not send message.");
+      return;
+    }
+    setContent("");
     router.refresh();
   }
 

@@ -8,7 +8,8 @@
     "build:turbo": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "cron:publish-blog": "node scripts/run-publish-blog-cron.mjs"
+    "cron:publish-blog": "node scripts/run-publish-blog-cron.mjs",
+    "cron:keep-alive": "node scripts/run-keep-alive-cron.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
@@ -37,5 +38,9 @@
     "eslint-config-next": "15.5.29",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.0",
+    "postcss": "^8.5.34"
   }
 }

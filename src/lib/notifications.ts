@@ -1,12 +1,20 @@
-import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/server";
 
-type Db = Awaited<ReturnType<typeof createClient>>;
+type NotificationPrefs = {
+  email?: boolean;
+  push?: boolean;
+  marketing?: boolean;
+};
 
-async function getNotificationDb(): Promise<Db> {
-  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    return createServiceClient() as unknown as Db;
-  }
-  return createClient();
+function prefsAllowInApp(prefs: NotificationPrefs | null | undefined) {
+  // Default on when prefs missing (legacy profiles).
+  if (!prefs || typeof prefs !== "object") return true;
+  if (typeof prefs.push === "boolean") return prefs.push;
+  return true;
+}
+
+async function getDb() {
+  return createServiceClient();
 }
 
 export async function createNotification(
@@ -14,9 +22,23 @@ export async function createNotification(
   title: string,
   body: string,
   href = "",
-  options?: { actorUserId?: string | null },
+  options?: { actorUserId?: string | null; kind?: "transactional" | "marketing" },
 ) {
-  const supabase = await getNotificationDb();
+  const supabase = await getDb();
+
+  const { data: profile } = await supabase
+    .from("philgen_profiles")
+    .select("notification_prefs")
+    .eq("id", userId)
+    .maybeSingle();
+
+  const prefs = profile?.notification_prefs as NotificationPrefs | null;
+  if (options?.kind === "marketing" && prefs?.marketing === false) {
+    return { error: null, id: null, skipped: true as const };
+  }
+  if (!prefsAllowInApp(prefs)) {
+    return { error: null, id: null, skipped: true as const };
+  }
 
   const { data, error } = await supabase
     .from("philgen_notifications")
@@ -39,7 +61,7 @@ export async function createNotification(
     });
   }
 
-  return { error, id: data?.id };
+  return { error, id: data?.id, skipped: false as const };
 }
 
 export async function notifyStaffAdmins(
@@ -48,7 +70,7 @@ export async function notifyStaffAdmins(
   href = "",
   actorUserId?: string | null,
 ) {
-  const supabase = await getNotificationDb();
+  const supabase = await getDb();
   const { data: staff, error: staffError } = await supabase
     .from("philgen_profiles")
     .select("id")
@@ -60,10 +82,32 @@ export async function notifyStaffAdmins(
 
   let count = 0;
   for (const row of staff) {
-    const { error } = await createNotification(row.id, title, body, href, {
+    const { error, skipped } = await createNotification(row.id, title, body, href, {
       actorUserId,
     });
-    if (!error) count += 1;
+    if (!error && !skipped) count += 1;
   }
   return { error: null, count };
+}
+
+export async function markNotificationsRead(
+  userId: string,
+  ids?: string[],
+): Promise<{ error: Error | null; count: number }> {
+  const supabase = await getDb();
+  let query = supabase
+    .from("philgen_notifications")
+    .update({ read_at: new Date().toISOString() })
+    .eq("user_id", userId)
+    .is("read_at", null);
+
+  if (ids?.length) {
+    query = query.in("id", ids);
+  }
+
+  const { data, error } = await query.select("id");
+  if (error) {
+    return { error: new Error(error.message), count: 0 };
+  }
+  return { error: null, count: data?.length ?? 0 };
 }

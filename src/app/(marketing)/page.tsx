@@ -144,73 +144,188 @@ export default async function HomePage() {
         </div>
       </div>
 
-      <div className="about wow fadeInUp philgen-welcome-section">
+      <section className="philgen-welcome-section" aria-labelledby="welcome-heading">
         <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-5 col-md-6">
-              <div className="about-img philgen-welcome-visual">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/site/welcome-blend.png"
-                  alt=""
-                  className="philgen-welcome-visual__blend"
-                />
+          <div className="philgen-welcome-panel">
+            <div className="philgen-welcome-panel__media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/img/about.jpg"
+                alt="Philgen construction team on a Nairobi project site"
+                className="philgen-welcome-panel__img"
+              />
+              <div className="philgen-welcome-panel__badge">
+                <strong>{siteConfig.stats.specialists}+</strong>
+                <span>specialists on the ground</span>
               </div>
             </div>
-            <div className="col-lg-7 col-md-6">
-              <div className="section-header text-left">
-                <p>Welcome to Philgen</p>
-                <h2>Engineer-led builds with weekly proof — not guesswork.</h2>
-              </div>
-              <div className="about-text">
-                <p>
-                  Two founding engineers run every engagement end-to-end, backed by{" "}
-                  {siteConfig.stats.specialists}+ specialists on site. You get clear
-                  quotes, photo reports, and delivery accountability across Nairobi,
-                  Juja, and Greater Nairobi.
-                </p>
-                <ul className="philgen-convert-points">
-                  <li>
-                    <i className="fas fa-check-circle" aria-hidden /> Fixed-scope quotes before
-                    work starts
-                  </li>
-                  <li>
-                    <i className="fas fa-camera" aria-hidden /> Weekly site photos &amp; progress
-                    notes
-                  </li>
-                  <li>
-                    <i className="fas fa-hard-hat" aria-hidden /> Engineer oversight on quality
-                    &amp; safety
-                  </li>
-                  <li>
-                    <i className="fas fa-comments" aria-hidden /> One accountable contact —
-                    always
-                  </li>
-                </ul>
-                <div className="philgen-convert-actions">
-                  <Link className="btn philgen-convert-btn philgen-convert-btn--primary" href="/contact">
-                    <i className="fas fa-file-invoice" aria-hidden /> Get a free quote
-                  </Link>
-                  <Link className="btn philgen-convert-btn philgen-convert-btn--ghost" href="/estimator">
-                    <i className="fas fa-calculator" aria-hidden /> Estimate costs
-                  </Link>
-                  <Link className="btn philgen-convert-btn philgen-convert-btn--link" href="/projects/case-studies">
-                    <i className="fas fa-folder-open" aria-hidden /> View case studies
-                  </Link>
+
+            <div className="philgen-welcome-panel__copy">
+              <p className="philgen-welcome-panel__eyebrow">About Philgen</p>
+              <h2 id="welcome-heading">
+                The accountability of a general contractor. The craft of a specialist team.
+              </h2>
+              <p className="philgen-welcome-panel__lead">
+                Two founding engineers run every engagement end-to-end across Nairobi, Juja,
+                and Greater Nairobi — with clear quotes, weekly photo proof, and one contact
+                who owns the outcome.
+              </p>
+
+              <div className="philgen-welcome-panel__stats">
+                <div>
+                  <strong>{siteConfig.stats.completedProjects}+</strong>
+                  <span>Projects delivered</span>
                 </div>
+                <div>
+                  <strong>{siteConfig.stats.happyClients}+</strong>
+                  <span>Happy clients</span>
+                </div>
+                <div>
+                  <strong>24h</strong>
+                  <span>Typical reply time</span>
+                </div>
+              </div>
+
+              <ul className="philgen-welcome-panel__points">
+                <li>
+                  <i className="fas fa-check" aria-hidden />
+                  Fixed-scope quotes before work starts
+                </li>
+                <li>
+                  <i className="fas fa-check" aria-hidden />
+                  Weekly site photos &amp; progress notes
+                </li>
+                <li>
+                  <i className="fas fa-check" aria-hidden />
+                  Engineer oversight on quality &amp; safety
+                </li>
+                <li>
+                  <i className="fas fa-check" aria-hidden />
+                  One accountable contact — always
+                </li>
+              </ul>
+
+              <div className="philgen-welcome-panel__actions">
+                <Link className="btn philgen-welcome-panel__btn philgen-welcome-panel__btn--primary" href="/contact">
+                  Get a free quote
+                </Link>
+                <Link className="btn philgen-welcome-panel__btn philgen-welcome-panel__btn--ghost" href="/about">
+                  Discover our story
+                </Link>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       <FactCounters />
+
+      <section className="philgen-home-process">
+        <div className="container">
+          <div className="section-header text-center">
+            <p>How we work</p>
+            <h2>From first conversation to final walkthrough</h2>
+          </div>
+          <div className="philgen-home-process__grid">
+            {[
+              {
+                step: "01",
+                title: "Consultation",
+                body: "We understand your goals, priorities, budget, and the space you’re starting with.",
+              },
+              {
+                step: "02",
+                title: "Design & pre-construction",
+                body: "Plans, estimates, materials, and timelines are aligned before construction begins.",
+              },
+              {
+                step: "03",
+                title: "Build & supervise",
+                body: "One accountable team manages trades, quality, safety, and weekly progress proof.",
+              },
+              {
+                step: "04",
+                title: "Handover",
+                body: "We walk every detail with you and leave documentation you can rely on.",
+              },
+            ].map((item) => (
+              <article className="philgen-home-process__card" key={item.step}>
+                <span className="philgen-home-process__step">{item.step}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="philgen-home-cta-band">
+        <div className="container philgen-home-cta-band__inner">
+          <div>
+            <p className="philgen-home-cta-band__eyebrow">Planning something similar?</p>
+            <h2>We’ll start with a conversation — then a clear quote.</h2>
+            <p>
+              Tell us the location, scope, and timeline. You’ll get next steps within{" "}
+              {siteConfig.responseTime.toLowerCase().replace(/\.$/, "")}.
+            </p>
+          </div>
+          <div className="philgen-home-cta-band__actions">
+            <Link className="btn philgen-home-cta-band__primary" href="/contact">
+              Start Your Project
+            </Link>
+            <Link className="btn philgen-home-cta-band__ghost" href="/estimator">
+              Free Cost Estimate
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="philgen-home-pillars">
+        <div className="container">
+          <div className="section-header text-center">
+            <p>Why Philgen</p>
+            <h2>Predictable construction from day one</h2>
+          </div>
+          <div className="philgen-home-pillars__grid">
+            {[
+              {
+                icon: "fa-clipboard-check",
+                title: "Scope locked early",
+                body: "Every quote is itemized before work starts — so what we promise is what gets built.",
+              },
+              {
+                icon: "fa-camera",
+                title: "Weekly site proof",
+                body: "Photo reports and progress notes keep owners and developers aligned every week.",
+              },
+              {
+                icon: "fa-hard-hat",
+                title: "Engineer oversight",
+                body: "Founding engineers own cost, quality, and safety — not a revolving site contact.",
+              },
+              {
+                icon: "fa-handshake",
+                title: "Long-term trust",
+                body: "From homeowners to developers, we partner for delivery you can rely on again.",
+              },
+            ].map((pillar) => (
+              <article className="philgen-home-pillars__card" key={pillar.title}>
+                <span className="philgen-home-pillars__icon" aria-hidden>
+                  <i className={`fas ${pillar.icon}`} />
+                </span>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <div className="service philgen-home-services">
         <div className="container">
           <div className="section-header text-center">
-            <p>Our Services</p>
-            <h2>What We Offer</h2>
+            <p>What we build</p>
+            <h2>From first sketch to final walkthrough</h2>
           </div>
           <SectionCarousel ariaLabel="Services" perViewDesktop={3} perViewTablet={2}>
             {showcaseServices.map((service) => (

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 
-/** Floating Get a Quote — primary mobile action (replaces sticky bar / clutter) */
+/** Floating Get a Quote — sits under live chat on the left. */
 export function QuoteFloat() {
   return (
     <Link
-      href="/contact"
-      className="philgen-quote-float d-lg-none"
+      href="/contact?intent=quote"
+      className="philgen-quote-float"
       aria-label="Get a quote"
       title="Get a Quote"
     >

@@ -52,6 +52,15 @@ const router = useRouter();
       setStatus(error.message);
       return;
     }
+    await fetch("/api/notifications/staff", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: "Change order requested",
+        body: title,
+        href: `/admin/projects/${projectId}/report`,
+      }),
+    }).catch(() => null);
     e.currentTarget.reset();
     setStatus("Change order submitted. Philgen will review it.");
     router.refresh();

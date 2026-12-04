@@ -15,7 +15,9 @@ function slugify(value: string) {
     .replace(/(^-|-$)/g, "");
 }
 
-export function ProjectCreateForm() {
+type ClientOption = { id: string; label: string };
+
+export function ProjectCreateForm({ clients = [] }: { clients?: ClientOption[] }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -26,24 +28,44 @@ export function ProjectCreateForm() {
     setError("");
     const form = new FormData(e.currentTarget);
     const title = String(form.get("title"));
+    const userId = String(form.get("user_id") || "").trim() || null;
     const supabase = createClient();
-    const { error: insertError } = await supabase.from("philgen_projects").insert({
-      title,
-      slug: slugify(title) + "-" + Date.now().toString(36),
-      client_name: String(form.get("client_name") || "Confidential"),
-      scope: String(form.get("scope") || ""),
-      role: String(form.get("role") || ""),
-      outcome: String(form.get("outcome") || ""),
-      project_type: String(form.get("project_type") || "general"),
-      status: String(form.get("status") || "planning"),
-      is_portfolio: form.get("is_portfolio") === "on",
-      is_published: form.get("is_published") === "on",
-    });
+    const { data, error: insertError } = await supabase
+      .from("philgen_projects")
+      .insert({
+        title,
+        slug: slugify(title) + "-" + Date.now().toString(36),
+        client_name: String(form.get("client_name") || "Confidential"),
+        scope: String(form.get("scope") || ""),
+        role: String(form.get("role") || ""),
+        outcome: String(form.get("outcome") || ""),
+        project_type: String(form.get("project_type") || "general"),
+        status: String(form.get("status") || "planning"),
+        is_portfolio: form.get("is_portfolio") === "on",
+        is_published: form.get("is_published") === "on",
+        user_id: userId,
+      })
+      .select("id")
+      .maybeSingle();
     setLoading(false);
     if (insertError) {
       setError(insertError.message);
       return;
     }
+
+    if (data?.id && userId) {
+      await fetch("/api/notifications/client", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId,
+          title: "New project assigned",
+          body: title,
+          href: `/portal/projects/${data.id}`,
+        }),
+      }).catch(() => null);
+    }
+
     e.currentTarget.reset();
     router.refresh();
   }
@@ -59,7 +81,23 @@ export function ProjectCreateForm() {
         <Input id="title" name="title" required />
       </div>
       <div>
-        <Label htmlFor="client_name">Client</Label>
+        <Label htmlFor="user_id">Portal client</Label>
+        <select
+          id="user_id"
+          name="user_id"
+          className="flex h-11 w-full rounded-md border border-line px-3 text-sm"
+          defaultValue=""
+        >
+          <option value="">Unassigned (portfolio only)</option>
+          {clients.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <Label htmlFor="client_name">Client display name</Label>
         <Input id="client_name" name="client_name" placeholder="Confidential" />
       </div>
       <div>

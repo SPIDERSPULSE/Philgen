@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
-import { ProjectsCtaBand } from "@/components/marketing/projects-cta-band";
+import {
+  ConvertCloseCta,
+  ConvertSection,
+} from "@/components/marketing/convert-sections";
 import {
   currentProjectsHighlight,
   getPortfolioProjects,
@@ -28,55 +30,60 @@ export default async function CurrentProjectsPage() {
   return (
     <>
       <PageHeader title="Current Projects" crumb="Projects" />
-      <AboveFoldCta
-        title={`${siteConfig.stats.activeProjects} active programmes right now`}
-        body="We cap concurrent PM and supervision slots so every client gets weekly reports, snag tracking, and a named project lead."
-        primaryHref="/contact"
-        primaryLabel="Request a site visit"
-        secondaryHref="/projects/site-reports"
-        secondaryLabel="How reporting works"
-      />
 
-      <div className="portfolio">
-        <div className="container">
-          <div className="section-header text-center">
-            <p>On site now</p>
-            <h2>Programmes in delivery</h2>
-          </div>
-          <div className="row">
-            {currentProjectsHighlight.map((item) => (
-              <div className="col-lg-6 mb-4" key={item.slug}>
-                <div
-                  className="row g-0 h-100"
-                  style={{ background: "#fff", borderLeft: "4px solid #fdbe33" }}
-                >
-                  <div className="col-5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", minHeight: 180 }}
-                    />
-                  </div>
-                  <div className="col-7 p-4">
-                    <h3 style={{ fontSize: 20 }}>{item.title}</h3>
-                    <p className="mb-1">
-                      <strong>Area:</strong> {item.area}
-                    </p>
-                    <p className="mb-3">
-                      <strong>Phase:</strong> {item.phase}
-                    </p>
-                    <Link href={`/portfolio/${item.slug}`}>View detail</Link>
-                  </div>
+      <ConvertSection
+        id="promise"
+        eyebrow="On site now"
+        title={`${siteConfig.stats.activeProjects} active programmes right now`}
+      >
+        <p className="philgen-convert__lead text-center">
+          We cap concurrent PM and supervision slots so every client gets weekly
+          reports, snag tracking, and a named project lead.
+        </p>
+        <div className="philgen-convert__cta-row text-center">
+          <Link className="btn" href="/contact">
+            Request a site visit
+          </Link>
+          <Link className="btn philgen-btn-secondary" href="/projects/site-reports">
+            How reporting works
+          </Link>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="fit" eyebrow="Programmes" title="In delivery now">
+        <div className="row">
+          {currentProjectsHighlight.map((item) => (
+            <div className="col-lg-6 mb-4" key={item.slug}>
+              <div
+                className="row g-0 h-100 philgen-convert__card p-0 overflow-hidden"
+                style={{ borderLeft: "4px solid #fdbe33" }}
+              >
+                <div className="col-5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", minHeight: 180 }}
+                  />
+                </div>
+                <div className="col-7 p-4">
+                  <h3 style={{ fontSize: 20 }}>{item.title}</h3>
+                  <p className="mb-1">
+                    <strong>Area:</strong> {item.area}
+                  </p>
+                  <p className="mb-3">
+                    <strong>Phase:</strong> {item.phase}
+                  </p>
+                  <Link href={`/portfolio/${item.slug}`}>View detail</Link>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
+        </div>
+      </ConvertSection>
 
-          <div className="section-header text-center mt-4">
-            <p>Portfolio</p>
-            <h2>All active portfolio entries</h2>
-          </div>
+      <ConvertSection id="delivery" eyebrow="Portfolio" title="All active portfolio entries">
+        <div className="portfolio">
           <div className="row portfolio-container">
             {current.map((project) => (
               <div className="col-lg-4 col-md-6" key={project.id}>
@@ -101,9 +108,19 @@ export default async function CurrentProjectsPage() {
             ))}
           </div>
         </div>
-      </div>
+      </ConvertSection>
 
-      <ProjectsCtaBand body="We open new supervision slots monthly. Tell us your site location and timeline — we will confirm availability." />
+      <ConvertSection id="proof" eyebrow="Reporting" title="Transparency on every site">
+        <p className="text-center mb-0">
+          <Link href="/projects/site-reports">Weekly site reports</Link> ·{" "}
+          <Link href="/projects/quality-assurance">Quality assurance</Link> ·{" "}
+          <Link href="/services/supervision">Supervision service</Link>
+        </p>
+      </ConvertSection>
+
+      <ConvertCloseCta
+        body="We open new supervision slots monthly. Tell us your site location and timeline — we will confirm availability."
+      />
     </>
   );
 }

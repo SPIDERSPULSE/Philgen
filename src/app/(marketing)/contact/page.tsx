@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
+import {
+  ConvertCloseCta,
+  ConvertSection,
+} from "@/components/marketing/convert-sections";
 import { ContactForm } from "@/components/forms/contact-form";
 import { siteConfig } from "@/lib/site";
 
@@ -19,12 +24,30 @@ export default async function ContactPage({
     <>
       <PageHeader title="Contact Us" />
 
-      <div className="contact">
-        <div className="container">
-          <div className="section-header text-center">
-            <p>Get In Touch</p>
-            <h2>For Any Query</h2>
-          </div>
+      <ConvertSection id="promise" eyebrow="Contact" title="For any query">
+        <p className="philgen-convert__lead text-center">
+          Tell us the location, scope, and timeline — {siteConfig.responseTime}.
+        </p>
+        <div className="philgen-convert__cta-row text-center">
+          <a className="btn" href={`tel:${siteConfig.phone}`}>
+            Call {siteConfig.phoneDisplay}
+          </a>
+          <Link className="btn philgen-btn-secondary" href="/estimator">
+            Estimate cost
+          </Link>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="fit" eyebrow="Reach us" title="When to contact">
+        <ul className="philgen-convert__list">
+          <li>New builds, renovations, or supervision enquiries</li>
+          <li>Feasibility and costing before you commit</li>
+          <li>Active site questions for existing clients</li>
+        </ul>
+      </ConvertSection>
+
+      <ConvertSection id="delivery" eyebrow="Form" title="Send your details">
+        <div className="contact">
           <div className="row">
             <div className="col-md-6">
               <div className="contact-info">
@@ -65,7 +88,25 @@ export default async function ContactPage({
             </div>
           </div>
         </div>
-      </div>
+      </ConvertSection>
+
+      <ConvertSection id="proof" eyebrow="Services" title="Popular starting points">
+        <p className="text-center mb-0">
+          <Link href="/services/consultation">Consultation</Link> ·{" "}
+          <Link href="/services/supervision">Supervision</Link> ·{" "}
+          <Link href="/faq">FAQ</Link> ·{" "}
+          <Link href="/process">Process</Link>
+        </p>
+      </ConvertSection>
+
+      <ConvertCloseCta
+        title="Prefer email?"
+        body={`Write to ${siteConfig.email} with site photos or drawings attached.`}
+        primaryHref={`mailto:${siteConfig.email}`}
+        primaryLabel="Email us"
+        secondaryHref="/estimator"
+        secondaryLabel="Estimate cost"
+      />
     </>
   );
 }

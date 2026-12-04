@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requirePortalScope } from "@/lib/portal-scope";
 import { EmptyState } from "@/components/ui/empty-state";
 import { QueryErrorBanner } from "@/components/ui/empty-state";
+import { NotificationsList } from "@/components/portal/notifications-list";
 
 export default async function PortalNotificationsPage() {
   const { clientUserId } = await requirePortalScope();
@@ -23,25 +24,7 @@ export default async function PortalNotificationsPage() {
       {error ? <QueryErrorBanner message={error.message} /> : null}
 
       {items && items.length > 0 ? (
-        <ul className="mt-8 space-y-3">
-          {items.map((n) => (
-            <li
-              key={n.id}
-              className={`rounded-xl border border-line bg-white px-5 py-4 ${n.read_at ? "opacity-75" : ""}`}
-            >
-              <p className="font-semibold text-navy">{n.title}</p>
-              {n.body ? <p className="mt-1 text-sm text-muted">{n.body}</p> : null}
-              <p className="mt-2 text-xs text-muted">
-                {new Date(n.created_at).toLocaleString()}
-              </p>
-              {n.href ? (
-                <Link href={n.href} className="mt-2 inline-block text-sm font-semibold text-orange">
-                  View
-                </Link>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+        <NotificationsList items={items} />
       ) : (
         <div className="mt-8">
           <EmptyState

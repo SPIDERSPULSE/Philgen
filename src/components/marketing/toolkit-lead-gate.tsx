@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
+import { TurnstileWidget } from "@/components/forms/turnstile-widget";
+
+const turnstileEnabled = Boolean(
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim(),
+);
 
 export function ToolkitLeadGate({
   slug,
@@ -18,11 +23,20 @@ export function ToolkitLeadGate({
     "idle",
   );
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const onTurnstileToken = useCallback((token: string | null) => {
+    setTurnstileToken(token);
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
     setError("");
+    if (turnstileEnabled && !turnstileToken) {
+      setStatus("error");
+      setError("Please complete the security check.");
+      return;
+    }
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
@@ -34,6 +48,8 @@ export function ToolkitLeadGate({
           service_interested: `toolkit:${slug}`,
           budget_range: "Not sure yet",
           message: `Toolkit download request: ${title}`,
+          source: "toolkit",
+          cf_turnstile_response: turnstileToken ?? undefined,
         }),
       });
       const data = await res.json();
@@ -94,6 +110,7 @@ export function ToolkitLeadGate({
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
+          <TurnstileWidget onToken={onTurnstileToken} />
           {error ? <p className="error">{error}</p> : null}
           <button type="submit" className="btn" disabled={status === "loading"}>
             {status === "loading" ? "Unlocking…" : "Unlock download"}

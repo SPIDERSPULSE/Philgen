@@ -3,16 +3,29 @@ import { createClient } from "@/lib/supabase/server";
 import { AdminPageTitle } from "@/components/admin/admin-page-title";
 import { InvoiceCreateForm } from "@/components/admin/invoice-create-form";
 import { EmptyState, QueryErrorBanner } from "@/components/ui/empty-state";
-import { formatMoney } from "@/lib/admin/format";
+import { formatMoney, profileName } from "@/lib/admin/format";
 import { Badge } from "@/components/ui/badge";
 
 export default async function AdminInvoicesPage() {
   const stripeConfigured = Boolean(process.env.STRIPE_SECRET_KEY);
   const supabase = await createClient();
-  const { data: invoices, error } = await supabase
-    .from("philgen_invoices")
-    .select("id, amount, currency, status, due_date, created_at")
-    .order("created_at", { ascending: false });
+  const [{ data: invoices, error }, { data: clients }] = await Promise.all([
+    supabase
+      .from("philgen_invoices")
+      .select("id, amount, currency, status, due_date, created_at, client_id")
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("philgen_profiles")
+      .select("id, first_name, last_name, company, role")
+      .eq("role", "client")
+      .order("created_at", { ascending: false }),
+  ]);
+
+  const clientOptions =
+    clients?.map((c) => ({
+      id: c.id,
+      label: profileName(c),
+    })) ?? [];
 
   return (
     <div>
@@ -20,7 +33,10 @@ export default async function AdminInvoicesPage() {
       {error ? <QueryErrorBanner message={error.message} /> : null}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
-        <InvoiceCreateForm stripeConfigured={stripeConfigured} />
+        <InvoiceCreateForm
+          stripeConfigured={stripeConfigured}
+          clients={clientOptions}
+        />
         <div className="admin-card-list">
           {invoices && invoices.length > 0 ? (
             invoices.map((inv) => (
@@ -32,7 +48,8 @@ export default async function AdminInvoicesPage() {
                   <Badge>{inv.status}</Badge>
                 </div>
                 <p className="mt-1 text-xs text-muted">
-                  Due {inv.due_date ?? "—"} · {new Date(inv.created_at).toLocaleDateString()}
+                  Client {inv.client_id ? inv.client_id.slice(0, 8) : "unlinked"} · Due{" "}
+                  {inv.due_date ?? "—"} · {new Date(inv.created_at).toLocaleDateString()}
                 </p>
                 <Link
                   href={`/admin/invoices/${inv.id}/print`}

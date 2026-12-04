@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
-import { createServiceClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { notifyStaffAdmins } from "@/lib/notifications";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 
@@ -13,6 +13,7 @@ const schema = z.object({
   budget_range: z.string().max(100),
   message: z.string().min(1).max(10000),
   cf_turnstile_response: z.string().optional(),
+  source: z.string().max(80).optional(),
 });
 
 export async function POST(request: Request) {
@@ -29,16 +30,34 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = schema.parse(body);
 
-    const captcha = await verifyTurnstileToken(parsed.cf_turnstile_response);
-    if (!captcha.ok) {
-      return NextResponse.json(
-        { error: captcha.error ?? "Security check failed" },
-        { status: 400 },
-      );
+    // Authenticated portal users skip Turnstile; public forms must pass it when enabled.
+    const sessionClient = await createClient();
+    const {
+      data: { user },
+    } = await sessionClient.auth.getUser();
+    const isAuthenticated = Boolean(user);
+
+    if (!isAuthenticated) {
+      const captcha = await verifyTurnstileToken(parsed.cf_turnstile_response);
+      if (!captcha.ok) {
+        return NextResponse.json(
+          { error: captcha.error ?? "Security check failed" },
+          { status: 400 },
+        );
+      }
     }
+
     // Public contact forms must use the service role: anon JWT inserts are
     // blocked by RLS on this shared Supabase project even with INSERT policies.
     const supabase = createServiceClient();
+
+    const source =
+      parsed.source?.trim() ||
+      (isAuthenticated
+        ? "portal"
+        : parsed.message.trim().startsWith("[portal]")
+          ? "portal"
+          : "website");
 
     const { data: lead, error } = await supabase
       .from("philgen_leads")
@@ -51,7 +70,7 @@ export async function POST(request: Request) {
         message: parsed.message.trim(),
         status: "new",
         internal_notes: "",
-        source: "website",
+        source,
       })
       .select("id, name, service_interested")
       .maybeSingle();
@@ -65,6 +84,7 @@ export async function POST(request: Request) {
         "New lead",
         `${lead.name} — ${lead.service_interested}`,
         "/admin/leads",
+        user?.id ?? null,
       );
     }
 

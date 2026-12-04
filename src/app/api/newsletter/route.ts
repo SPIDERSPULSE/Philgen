@@ -50,6 +50,7 @@ export async function POST(request: Request) {
         message: `Mature lead via ${source}. Timeline: ${timeline}.`,
         status: "new",
         internal_notes: `newsletter:${source}`,
+        source,
       })
       .select("id, name")
       .maybeSingle();

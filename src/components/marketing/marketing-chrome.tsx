@@ -10,22 +10,20 @@ import { WelcomeOverlay } from "@/components/marketing/welcome-overlay";
 import { WhatsAppFloat } from "@/components/marketing/whatsapp-float";
 
 /**
- * Float stack: back-to-top above WhatsApp on every breakpoint.
- * Live chat sits beside WhatsApp on desktop only.
+ * Left: live chat above Get a Quote.
+ * Right: back-to-top above WhatsApp.
  */
 export function MarketingChrome() {
   return (
     <>
       <SkipToContent />
-      <QuoteFloat />
+      <div className="philgen-float-stack-left" aria-label="Sales actions">
+        <LiveChatFloat />
+        <QuoteFloat />
+      </div>
       <div className="philgen-float-stack" aria-label="Quick actions">
         <BackToTop />
-        <div className="philgen-float-row">
-          <WhatsAppFloat />
-          <div className="d-none d-lg-flex">
-            <LiveChatFloat />
-          </div>
-        </div>
+        <WhatsAppFloat />
       </div>
       <CookieConsentBanner />
       <ExitIntentPopup />

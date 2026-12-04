@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
-import { ProjectsCtaBand } from "@/components/marketing/projects-cta-band";
+import {
+  ConvertCloseCta,
+  ConvertSection,
+} from "@/components/marketing/convert-sections";
 import { caseStudies } from "@/lib/projects";
 
 export function generateMetadata(): Metadata {
@@ -17,17 +19,35 @@ export default function CaseStudiesPage() {
   return (
     <>
       <PageHeader title="Case Studies" crumb="Projects" />
-      <AboveFoldCta
-        title="Real scope. Real constraints. Documented outcomes."
-        body="Four representative engagements showing how we protect budget, quality, and timeline for owners who cannot be on site every day."
-        primaryHref="/contact"
-        primaryLabel="Start your project"
-        secondaryHref="/estimator"
-        secondaryLabel="Estimate costs"
-      />
 
-      <div className="blog">
-        <div className="container">
+      <ConvertSection
+        id="promise"
+        eyebrow="Case studies"
+        title="Real scope. Real constraints. Documented outcomes."
+      >
+        <p className="philgen-convert__lead text-center">
+          Four representative engagements showing how we protect budget, quality,
+          and timeline for owners who cannot be on site every day.
+        </p>
+        <div className="philgen-convert__cta-row text-center">
+          <Link className="btn" href="/contact">
+            Start your project
+          </Link>
+          <Link className="btn philgen-btn-secondary" href="/estimator">
+            Estimate costs
+          </Link>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="fit" eyebrow="Audience" title="Who these represent">
+        <p className="text-center mb-0">
+          Remote homeowners, businesses, and developers — supervision, consultation,
+          and PM across Greater Nairobi.
+        </p>
+      </ConvertSection>
+
+      <ConvertSection id="delivery" eyebrow="Stories" title="Representative engagements">
+        <div className="blog">
           {caseStudies.map((study) => (
             <article className="blog-item mb-5" key={study.slug}>
               <div className="row align-items-center">
@@ -54,7 +74,7 @@ export default function CaseStudiesPage() {
                   <p>
                     <strong>Outcome:</strong> {study.outcome}
                   </p>
-                  <ul className="mb-3">
+                  <ul className="philgen-convert__list mb-3">
                     {study.metrics.map((m) => (
                       <li key={m}>{m}</li>
                     ))}
@@ -67,9 +87,20 @@ export default function CaseStudiesPage() {
             </article>
           ))}
         </div>
-      </div>
+      </ConvertSection>
 
-      <ProjectsCtaBand headline="Want the same transparency on your build?" />
+      <ConvertSection id="proof" eyebrow="More" title="See how we report">
+        <p className="text-center mb-0">
+          <Link href="/projects/site-reports">Weekly site reports</Link> ·{" "}
+          <Link href="/projects/quality-assurance">Quality assurance</Link> ·{" "}
+          <Link href="/testimonials">Client stories</Link>
+        </p>
+      </ConvertSection>
+
+      <ConvertCloseCta
+        title="Want the same transparency on your build?"
+        body="Book a consultation or run a quick cost estimate — we respond within 24 hours across Nairobi and environs."
+      />
     </>
   );
 }

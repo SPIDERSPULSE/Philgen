@@ -32,7 +32,11 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function AdminNav() {
+export function AdminNav({
+  unreadNotifications = 0,
+}: {
+  unreadNotifications?: number;
+}) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -47,15 +51,23 @@ export function AdminNav() {
         <p>Admin</p>
       </div>
       <nav className="philgen-app-nav__links">
-        {links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={isActive(pathname, link.href) ? "active" : undefined}
-          >
-            {link.label}
-          </Link>
-        ))}
+        {links.map((link) => {
+          const isNotifications = link.href === "/admin/notifications";
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={isActive(pathname, link.href) ? "active" : undefined}
+            >
+              {link.label}
+              {isNotifications && unreadNotifications > 0 ? (
+                <span className="ml-2 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-orange px-1.5 text-[10px] font-bold text-white">
+                  {unreadNotifications > 99 ? "99+" : unreadNotifications}
+                </span>
+              ) : null}
+            </Link>
+          );
+        })}
         <button type="button" onClick={signOut} className="philgen-app-nav__out">
           Sign out
         </button>

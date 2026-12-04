@@ -2,7 +2,6 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,7 +21,6 @@ export function AdminTicketReplyPanel({
   const [error, setError] = useState("");
 
   const hasCanned = Boolean(cannedReplies && cannedReplies.length > 0);
-
   const picker = useMemo(() => cannedReplies ?? [], [cannedReplies]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -30,26 +28,16 @@ export function AdminTicketReplyPanel({
     if (!content.trim()) return;
     setLoading(true);
     setError("");
-    const supabase = createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
-      setError("Not signed in");
-      setLoading(false);
-      return;
-    }
 
-    const { error: insertError } = await supabase.from("philgen_ticket_messages").insert({
-      ticket_id: ticketId,
-      sender_id: user.id,
-      content: content.trim(),
-      is_canned: false,
+    const res = await fetch(`/api/tickets/${ticketId}/reply`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content: content.trim() }),
     });
-
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
     setLoading(false);
-    if (insertError) {
-      setError(insertError.message);
+    if (!res.ok) {
+      setError(data.error || "Could not send reply");
       return;
     }
     setContent("");
@@ -86,15 +74,14 @@ export function AdminTicketReplyPanel({
         <Label htmlFor="reply">Message</Label>
         <Textarea
           id="reply"
-          name="reply"
-          rows={4}
           value={content}
           onChange={(e) => setContent(e.target.value)}
+          rows={5}
           required
         />
       </div>
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
-      <Button type="submit" disabled={loading}>
+      <Button type="submit" disabled={loading || !content.trim()}>
         {loading ? "Sending…" : "Send reply"}
       </Button>
     </form>

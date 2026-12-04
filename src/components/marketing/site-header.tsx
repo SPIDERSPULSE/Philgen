@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/marketing/brand-mark";
+import { FontSizeToggle } from "@/components/marketing/font-size-toggle";
 import { HeaderAuthLinks } from "@/components/marketing/header-auth-links";
 import { SocialLinks } from "@/components/marketing/social-links";
 import { mainNav } from "@/lib/nav";
@@ -39,10 +40,10 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<string | null>(null);
-  const [sticky, setSticky] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setSticky(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -58,7 +59,8 @@ export function SiteHeader() {
     return () => document.body.classList.remove("philgen-menu-open");
   }, [open]);
 
-  const overHero = pathname === "/" && !sticky;
+  // Home hero: transparent over carousel until scroll; all other pages keep sticky brand bar.
+  const overHero = pathname === "/" && !scrolled;
   const nav = mainNav as readonly NavItem[];
 
   const renderDropdownItems = (children: readonly NavChild[], closeMenu: boolean) =>
@@ -99,28 +101,31 @@ export function SiteHeader() {
         }
 
         const id = item.id!;
-        const isOpen = openDrop === id;
+        const isOpen = mobile && openDrop === id;
         const active = groupActive(pathname, item.children);
 
         return (
           <div
             key={id}
-            className={`nav-item philgen-drop${active ? " is-active" : ""}${isOpen ? " is-open" : ""}`}
+            className={`nav-item philgen-drop${active ? " is-active" : ""}${isOpen ? " is-open" : ""}${
+              mobile ? " philgen-drop--mobile" : " philgen-drop--desktop"
+            }`}
           >
             <button
               type="button"
               className={`nav-link philgen-drop-toggle${active ? " active" : ""}`}
-              aria-expanded={isOpen}
-              onClick={() => setOpenDrop((v) => (v === id ? null : id))}
+              aria-expanded={mobile ? isOpen : undefined}
+              aria-haspopup="true"
+              onClick={() => {
+                if (!mobile) return;
+                setOpenDrop((v) => (v === id ? null : id));
+              }}
             >
               <span className="philgen-drop-toggle__row">
                 <i className={`fas ${item.icon} philgen-nav-icon`} aria-hidden />
                 <span>{item.label}</span>
               </span>
-              <i
-                className={`fas fa-chevron-${isOpen ? "up" : "down"} philgen-drop-caret`}
-                aria-hidden
-              />
+              <i className="fas fa-chevron-down philgen-drop-caret" aria-hidden />
             </button>
             <div className={`philgen-drop-menu${isOpen ? " is-open" : ""}`}>
               {renderDropdownItems(item.children, mobile)}
@@ -174,37 +179,54 @@ export function SiteHeader() {
         <div className="container-fluid philgen-nav-shell">
           <nav className="navbar navbar-expand-lg bg-dark navbar-dark philgen-navbar-frame">
             <div className="philgen-mobile-nav-bar d-lg-none">
-              <BrandMark compact showTagline={false} />
-              <button
-                type="button"
-                className="navbar-toggler philgen-menu-open-btn"
-                aria-label={open ? "Close menu" : "Open menu"}
-                aria-expanded={open}
-                onClick={() => setOpen((v) => !v)}
+              <div className="philgen-mobile-nav-bar__brand">
+                <BrandMark compact showTagline={false} />
+              </div>
+              <Link
+                className="btn philgen-mobile-nav-bar__cta"
+                href="/contact"
+                onClick={() => setOpen(false)}
               >
-                {open ? (
-                  <i className="fas fa-times" aria-hidden />
-                ) : (
-                  <span className="navbar-toggler-icon" />
-                )}
-              </button>
+                Quote
+              </Link>
+              <div className="philgen-mobile-nav-bar__tools">
+                <FontSizeToggle />
+                <button
+                  type="button"
+                  className="navbar-toggler philgen-menu-open-btn"
+                  aria-label={open ? "Close menu" : "Open menu"}
+                  aria-expanded={open}
+                  onClick={() => setOpen((v) => !v)}
+                >
+                  {open ? (
+                    <i className="fas fa-times" aria-hidden />
+                  ) : (
+                    <span className="navbar-toggler-icon" />
+                  )}
+                </button>
+              </div>
             </div>
 
             <div className="philgen-desktop-nav">
+              <div className="philgen-desktop-nav__bar">
+                <div className="philgen-desktop-nav__brand">
+                  <BrandMark compact showTagline={false} />
+                </div>
+                <div className="philgen-desktop-nav__actions">
+                  <SocialLinks className="philgen-header-social" />
+                  <div className="philgen-cta-cluster">
+                    <HeaderAuthLinks
+                      onNavigate={() => setOpen(false)}
+                      variant="parallelogram"
+                    />
+                    <Link className="btn philgen-header-cta" href="/contact">
+                      Get A Quote
+                    </Link>
+                  </div>
+                </div>
+              </div>
               <div className="navbar-nav philgen-desktop-nav__links">
                 {navLinks(false)}
-              </div>
-              <div className="philgen-desktop-nav__actions">
-                <SocialLinks className="philgen-header-social" />
-                <div className="philgen-cta-cluster">
-                  <HeaderAuthLinks
-                    onNavigate={() => setOpen(false)}
-                    variant="parallelogram"
-                  />
-                  <Link className="btn philgen-header-cta" href="/contact">
-                    Get A Quote
-                  </Link>
-                </div>
               </div>
             </div>
 

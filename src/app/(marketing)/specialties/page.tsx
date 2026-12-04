@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
+import {
+  ConvertCloseCta,
+  ConvertSection,
+} from "@/components/marketing/convert-sections";
 import { fallbackSpecialties } from "@/lib/marketing-content";
 import { createClient } from "@/lib/supabase/server";
 
@@ -31,45 +34,88 @@ export default async function SpecialtiesPage() {
   return (
     <>
       <PageHeader title="Specialties" crumb="Specialties" />
-      <AboveFoldCta
+
+      <ConvertSection
+        id="promise"
+        eyebrow="Specialties"
         title="Niche expertise, same accountability"
-        body="Deep dives for renovation, fit-out, remote supervision, and more."
-        primaryHref="/contact"
-        primaryLabel="Discuss your niche"
-      />
-      <div className="service">
-        <div className="container">
-          <div className="section-header text-center">
-            <p>Verticals</p>
-            <h2>Choose a specialty</h2>
-          </div>
-          <div className="row">
-            {items.map((s) => (
-              <div className="col-md-6 mb-4" key={s.slug}>
-                <div
-                  className="p-4 h-100"
-                  style={{ background: "#fff", borderTop: "3px solid #fdbe33" }}
-                >
-                  <h3 style={{ fontSize: 20 }}>
-                    <Link href={`/specialties/${s.slug}`}>{s.title}</Link>
-                  </h3>
-                  <p>{s.description}</p>
-                  <p className="mb-0" style={{ fontSize: 14 }}>
-                    <strong>For:</strong> {s.who_for}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="about" style={{ paddingBottom: 45 }}>
-        <div className="container text-center">
-          <Link className="btn" href="/services">
+      >
+        <p className="philgen-convert__lead text-center">
+          Deep dives for renovation, fit-out, remote supervision, and more.
+        </p>
+        <div className="philgen-convert__cta-row text-center">
+          <Link className="btn" href="/contact">
+            Discuss your niche
+          </Link>
+          <Link className="btn philgen-btn-secondary" href="/services">
             All services
           </Link>
         </div>
-      </div>
+      </ConvertSection>
+
+      <ConvertSection id="fit" eyebrow="Verticals" title="Choose a specialty">
+        <div className="row">
+          {items.map((s) => (
+            <div className="col-md-6 mb-4" key={s.slug}>
+              <div className="philgen-convert__card h-100">
+                <h3>
+                  <Link href={`/specialties/${s.slug}`}>{s.title}</Link>
+                </h3>
+                <p>{s.description}</p>
+                <p className="mb-0" style={{ fontSize: 14 }}>
+                  <strong>For:</strong> {s.who_for}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="delivery" eyebrow="Services" title="Backed by core delivery">
+        <div className="row">
+          <div className="col-md-4 mb-3">
+            <div className="philgen-convert__card">
+              <span className="philgen-convert__path">/services/supervision</span>
+              <h3>Site supervision</h3>
+              <p className="mb-0">
+                <Link href="/services/supervision">Open →</Link>
+              </p>
+            </div>
+          </div>
+          <div className="col-md-4 mb-3">
+            <div className="philgen-convert__card">
+              <span className="philgen-convert__path">/services/project-management</span>
+              <h3>Project management</h3>
+              <p className="mb-0">
+                <Link href="/services/project-management">Open →</Link>
+              </p>
+            </div>
+          </div>
+          <div className="col-md-4 mb-3">
+            <div className="philgen-convert__card">
+              <span className="philgen-convert__path">/services/construction</span>
+              <h3>Construction</h3>
+              <p className="mb-0">
+                <Link href="/services/construction">Open →</Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="proof" eyebrow="Guides" title="Related reads">
+        <p className="text-center mb-0">
+          <Link href="/for-homeowners">For homeowners</Link> ·{" "}
+          <Link href="/for-developers">For developers</Link> ·{" "}
+          <Link href="/why-philgen">Why Philgen</Link> ·{" "}
+          <Link href="/faq">FAQ</Link>
+        </p>
+      </ConvertSection>
+
+      <ConvertCloseCta
+        title="Not sure which specialty fits?"
+        body="Tell us the project type and location — we route you to the right vertical and service."
+      />
     </>
   );
 }

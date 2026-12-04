@@ -3,7 +3,6 @@
 import { usePortalReadOnly } from "@/components/portal/portal-shell";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,8 +13,8 @@ export function TicketCreateForm({
 }: {
   projects: { id: string; title: string }[];
 }) {
-    const readOnly = usePortalReadOnly();
-const router = useRouter();
+  const readOnly = usePortalReadOnly();
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
 
@@ -29,14 +28,6 @@ const router = useRouter();
     setLoading(true);
     setStatus("");
     const form = new FormData(e.currentTarget);
-    const supabase = createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
-      setLoading(false);
-      return;
-    }
     const subject = String(form.get("subject")).trim();
     const projectRaw = String(form.get("project_id"));
     const project_id = projectRaw ? projectRaw : null;
@@ -46,31 +37,22 @@ const router = useRouter();
       setLoading(false);
       return;
     }
-    const { data: ticket, error } = await supabase
-      .from("philgen_tickets")
-      .insert({
-        user_id: user.id,
-        project_id,
-        subject,
-        status: "open",
-        priority: "normal",
-      })
-      .select("id")
-      .single();
-    if (error) {
-      setLoading(false);
-      setStatus(error.message);
+
+    const res = await fetch("/api/tickets", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subject, project_id, body }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      error?: string;
+      id?: string;
+    };
+    setLoading(false);
+    if (!res.ok || !data.id) {
+      setStatus(data.error || "Could not create ticket.");
       return;
     }
-    if (body) {
-      await supabase.from("philgen_ticket_messages").insert({
-        ticket_id: ticket.id,
-        sender_id: user.id,
-        content: body,
-      });
-    }
-    setLoading(false);
-    router.push(`/portal/tickets/${ticket.id}`);
+    router.push(`/portal/tickets/${data.id}`);
     router.refresh();
   }
 

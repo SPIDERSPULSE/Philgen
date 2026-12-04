@@ -7,12 +7,22 @@ export const mainNav = [
     children: [
       { href: "/services", label: "All Services", thumb: "/img/service-1.jpg" },
       {
+        href: "/services/consultation",
+        label: "Consultation",
+        thumb: "/img/service-2.jpg",
+      },
+      {
+        href: "/services/supervision",
+        label: "Site Supervision",
+        thumb: "/img/service-1.jpg",
+      },
+      {
         href: "/services/project-management",
         label: "Project Management",
         thumb: "/img/service-3.jpg",
       },
       {
-        href: "/services/construction-renovation",
+        href: "/services/construction",
         label: "Construction & Renovation",
         thumb: "/img/service-1.jpg",
       },

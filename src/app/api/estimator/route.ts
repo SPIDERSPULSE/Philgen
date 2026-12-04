@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
+import { notifyStaffAdmins } from "@/lib/notifications";
 import { createServiceClient } from "@/lib/supabase/server";
 
 const schema = z.object({
@@ -33,20 +34,32 @@ export async function POST(request: Request) {
       `Range: KES ${Math.round(parsed.estimate_low)} – ${Math.round(parsed.estimate_high)}`,
     ].join("\n");
 
-    const { error } = await supabase.from("philgen_leads").insert({
-      name: parsed.name.trim(),
-      email: parsed.email.trim().toLowerCase(),
-      phone: "",
-      service_interested: `estimator:${parsed.project_type}`,
-      budget_range: `KES ${Math.round(parsed.estimate_low)} – ${Math.round(parsed.estimate_high)}`,
-      message,
-      status: "new",
-      internal_notes: "",
-      source: "estimator",
-    });
+    const { data: lead, error } = await supabase
+      .from("philgen_leads")
+      .insert({
+        name: parsed.name.trim(),
+        email: parsed.email.trim().toLowerCase(),
+        phone: "",
+        service_interested: `estimator:${parsed.project_type}`,
+        budget_range: `KES ${Math.round(parsed.estimate_low)} – ${Math.round(parsed.estimate_high)}`,
+        message,
+        status: "new",
+        internal_notes: "",
+        source: "estimator",
+      })
+      .select("id, name, service_interested")
+      .maybeSingle();
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 400 });
+    }
+
+    if (lead?.id) {
+      await notifyStaffAdmins(
+        "New estimator lead",
+        `${lead.name} — ${lead.service_interested}`,
+        "/admin/leads",
+      );
     }
 
     return NextResponse.json({ ok: true });

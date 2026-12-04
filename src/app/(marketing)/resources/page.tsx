@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
+import {
+  ConvertCloseCta,
+  ConvertSection,
+} from "@/components/marketing/convert-sections";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -21,45 +24,66 @@ export default function ResourcesPage() {
   return (
     <>
       <PageHeader title="Resources" crumb="Resources" />
-      <AboveFoldCta
+
+      <ConvertSection
+        id="promise"
+        eyebrow="Resources"
         title="Plan smarter before you build"
-        body="Practical guides from Philgen — honest tools, not lead-gen fluff."
-        primaryHref="/toolkit"
-        primaryLabel="Free toolkit"
-        secondaryHref="/estimator"
-        secondaryLabel="Estimate cost"
-      />
-      <div className="service">
-        <div className="container">
-          <div className="section-header text-center">
-            <p>Explore</p>
-            <h2>Resource hubs</h2>
-          </div>
-          <div className="row">
-            {hubs.map((h) => (
-              <div className="col-md-4 mb-4" key={h.href}>
-                <div
-                  className="p-4 h-100"
-                  style={{ background: "#fff", borderTop: "3px solid #fdbe33" }}
-                >
-                  <h3 style={{ fontSize: 20, color: "#030f27" }}>
-                    <Link href={h.href}>{h.title}</Link>
-                  </h3>
-                  <p className="mb-0">{h.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="about" style={{ paddingBottom: 45 }}>
-        <div className="container text-center">
-          <p>Need something specific?</p>
-          <Link className="btn" href="/contact">
-            Ask our team
+      >
+        <p className="philgen-convert__lead text-center">
+          Practical guides from Philgen — honest tools, not lead-gen fluff.
+        </p>
+        <div className="philgen-convert__cta-row text-center">
+          <Link className="btn" href="/toolkit">
+            Free toolkit
+          </Link>
+          <Link className="btn philgen-btn-secondary" href="/estimator">
+            Estimate cost
           </Link>
         </div>
-      </div>
+      </ConvertSection>
+
+      <ConvertSection id="fit" eyebrow="Explore" title="Resource hubs">
+        <div className="row">
+          {hubs.map((h) => (
+            <div className="col-md-4 mb-4" key={h.href}>
+              <div className="philgen-convert__card h-100">
+                <h3>
+                  <Link href={h.href}>{h.title}</Link>
+                </h3>
+                <p className="mb-0">{h.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="delivery" eyebrow="Services" title="Turn plans into delivery">
+        <div className="row text-center">
+          <div className="col-md-4 mb-3">
+            <Link href="/services/consultation">Consultation</Link>
+          </div>
+          <div className="col-md-4 mb-3">
+            <Link href="/services/supervision">Supervision</Link>
+          </div>
+          <div className="col-md-4 mb-3">
+            <Link href="/services/project-management">Project management</Link>
+          </div>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="proof" eyebrow="Proof" title="Why these resources exist">
+        <p className="text-center mb-0">
+          <Link href="/why-philgen">Why Philgen</Link> ·{" "}
+          <Link href="/testimonials">Client stories</Link> ·{" "}
+          <Link href="/projects/case-studies">Case studies</Link>
+        </p>
+      </ConvertSection>
+
+      <ConvertCloseCta
+        title="Need something specific?"
+        body="Tell us what you're planning — we'll point you to the right hub or service."
+      />
     </>
   );
 }

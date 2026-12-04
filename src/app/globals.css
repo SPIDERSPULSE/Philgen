@@ -939,7 +939,7 @@ html[data-philgen-font-size="lg"] .philgen-template {
   font-size: 18px;
 }
 
-/* Float stack: back-to-top above WhatsApp; live chat beside WhatsApp on desktop */
+/* Right float stack: back-to-top above WhatsApp */
 .philgen-float-stack {
   position: fixed;
   right: 16px;
@@ -952,16 +952,22 @@ html[data-philgen-font-size="lg"] .philgen-template {
   pointer-events: none;
 }
 
-.philgen-float-stack > *,
-.philgen-float-row > * {
-  pointer-events: auto;
+/* Left float stack: live chat above Get a Quote — same baseline as right stack */
+.philgen-float-stack-left {
+  position: fixed;
+  left: 14px;
+  bottom: calc(108px + env(safe-area-inset-bottom));
+  z-index: 1060;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
 }
 
-.philgen-float-row {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
+.philgen-float-stack > *,
+.philgen-float-stack-left > * {
+  pointer-events: auto;
 }
 
 @media (min-width: 992px) {
@@ -969,10 +975,14 @@ html[data-philgen-font-size="lg"] .philgen-template {
     bottom: 40px;
     right: 24px;
   }
+
+  .philgen-float-stack-left {
+    left: 24px;
+    bottom: 40px;
+  }
 }
 
 .philgen-whatsapp-float,
-.philgen-livechat-float,
 .philgen-back-to-top {
   position: relative;
   right: auto;
@@ -998,10 +1008,32 @@ html[data-philgen-font-size="lg"] .philgen-template {
 }
 
 .philgen-livechat-float {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 52px;
+  height: 52px;
+  padding: 0 16px 0 14px;
   background: #030f27;
   color: #fdbe33;
   border: 2px solid #fdbe33;
-  z-index: 1050;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px rgba(3, 15, 39, 0.28);
+  z-index: 1051;
+}
+
+.philgen-livechat-float i {
+  font-size: 18px;
+}
+
+.philgen-livechat-float__label {
+  line-height: 1;
 }
 
 .philgen-livechat-float:hover {
@@ -1021,12 +1053,12 @@ html[data-philgen-font-size="lg"] .philgen-template {
   border-color: #fdbe33;
 }
 
-/* Floating Get a Quote (mobile only) */
+/* Floating Get a Quote — under live chat on the left */
 .philgen-quote-float {
-  position: fixed;
-  left: 14px;
+  position: relative;
+  left: auto;
   right: auto;
-  bottom: calc(78px + env(safe-area-inset-bottom));
+  bottom: auto;
   z-index: 1050;
   display: inline-flex;
   align-items: center;
@@ -1129,16 +1161,69 @@ html[data-philgen-font-size="lg"] .philgen-template {
 
   .philgen-mobile-nav-bar {
     width: 100%;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
     padding: 6px 10px;
-    min-height: 48px;
+    min-height: 52px;
+  }
+
+  .philgen-mobile-nav-bar__brand {
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .philgen-mobile-nav-bar__cta {
+    justify-self: center;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 7px 14px !important;
+    background: #fdbe33 !important;
+    color: #030f27 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .philgen-mobile-nav-bar__tools {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .philgen-font-size-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(3, 15, 39, 0.35);
+    color: #fdbe33;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .philgen-font-size-toggle:hover,
+  .philgen-font-size-toggle:focus-visible {
+    border-color: #fdbe33;
+    outline: none;
   }
 
   .philgen-mobile-nav-bar .philgen-brand-mark {
-    flex: 1;
+    flex: 0 1 auto;
     min-width: 0;
     justify-content: flex-start;
     gap: 0;
@@ -1522,14 +1607,14 @@ html[data-philgen-font-size="lg"] .philgen-template {
   background: #030f27;
 }
 
-/* Desktop nav + dropdowns â” two rows so socials never collide with links */
+/* Desktop nav + dropdowns — brand stays visible while sticky */
 @media (min-width: 992px) {
   .philgen-desktop-nav {
     width: 100%;
     display: flex !important;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 8px;
     padding: 8px 4px 4px;
   }
 
@@ -1549,8 +1634,37 @@ html[data-philgen-font-size="lg"] .philgen-template {
     justify-content: space-between;
     gap: 16px;
     width: 100%;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .philgen-desktop-nav__brand {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .philgen-desktop-nav__brand .philgen-brand-mark {
+    max-width: 220px;
+  }
+
+  .philgen-desktop-nav__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* Inner pages: sticky navy nav covers the page title band */
+  .philgen-template .page-header {
+    padding-top: calc(112px + 1.5rem) !important;
+  }
+
+  .philgen-template .nav-bar.nav-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1040;
   }
 
   .philgen-header-social {
@@ -2481,11 +2595,79 @@ html[data-philgen-font-size="lg"] .philgen-template {
 }
 
 .philgen-footer .philgen-footer-brand {
-  padding-right: 12px;
+  padding-right: 0;
+}
+
+.philgen-footer-grid {
+  display: grid;
+  gap: 28px 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .philgen-footer-brand-col {
-  margin-bottom: 24px;
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.philgen-footer-link-col {
+  min-width: 0;
+}
+
+.philgen-footer .footer-contact,
+.philgen-footer .footer-link,
+.philgen-footer .newsletter {
+  margin-bottom: 0;
+}
+
+.philgen-footer .footer-link h2,
+.philgen-footer .footer-contact h2,
+.philgen-footer-resources h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.philgen-footer .footer-link a,
+.philgen-footer .footer-contact p,
+.philgen-footer-mission,
+.philgen-footer-area,
+.philgen-footer-hours {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .philgen-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .philgen-footer-brand-col {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .philgen-footer-brand-col .philgen-footer-social {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 992px) {
+  .philgen-footer-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px 28px;
+    align-items: start;
+  }
+
+  .philgen-footer-brand-col {
+    grid-column: auto;
+  }
+
+  .philgen-footer .philgen-footer-brand {
+    padding-right: 8px;
+  }
+
+  .philgen-footer-link-col--contact .footer-contact {
+    max-width: 100%;
+  }
 }
 
 .philgen-footer .philgen-brand-mark__phil {
@@ -2519,7 +2701,6 @@ html[data-philgen-font-size="lg"] .philgen-template {
 
 .philgen-footer-hours {
   opacity: 0.8;
-  font-size: 13px;
 }
 
 .philgen-footer-cta {
@@ -2557,48 +2738,50 @@ html[data-philgen-font-size="lg"] .philgen-template {
   .philgen-footer .footer-contact,
   .philgen-footer .footer-link,
   .philgen-footer .newsletter {
-    margin-bottom: 22px !important;
+    margin-bottom: 0 !important;
   }
 
   .philgen-footer-brand-col {
-    margin-bottom: 8px;
     text-align: center;
   }
 
   .philgen-footer-mission {
     margin: 10px auto 14px;
-    font-size: 13px;
     line-height: 1.55;
   }
 
-  .philgen-footer-links-row {
-    display: flex;
-    flex-wrap: wrap;
-    margin-left: -8px;
-    margin-right: -8px;
-  }
-
-  .philgen-footer-link-col {
-    flex: 0 0 50%;
-    max-width: 50%;
-    padding-left: 8px;
-    padding-right: 8px;
+  .philgen-footer-grid {
+    gap: 22px 16px;
   }
 
   .philgen-footer .footer-link h2,
-  .philgen-footer .footer-contact h2 {
+  .philgen-footer .footer-contact h2,
+  .philgen-footer-resources h2 {
     font-size: 16px;
     margin-bottom: 12px;
   }
 
   .philgen-footer .footer-link a {
-    margin-bottom: 6px;
-    font-size: 13px;
+    margin-bottom: 8px;
   }
 
   .philgen-footer .footer-contact p {
-    font-size: 13px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .philgen-footer-cta-band__inner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .philgen-footer-cta-band h2 {
+    max-width: none;
+  }
+
+  .philgen-footer-cta-band__actions {
+    justify-content: center;
+    width: 100%;
   }
 
   .philgen-footer .footer-menu .f-menu {
@@ -2610,9 +2793,13 @@ html[data-philgen-font-size="lg"] .philgen-template {
   }
 
   .philgen-footer .footer-menu .f-menu a {
-    font-size: 13px;
+    font-size: 14px;
     margin-right: 0;
     padding-right: 0;
+  }
+
+  .philgen-footer-resources__grid a {
+    font-size: 14px;
   }
 
   .philgen-footer-copyright,
@@ -2630,8 +2817,8 @@ html[data-philgen-font-size="lg"] .philgen-template {
   .philgen-footer-credit-line {
     text-align: center !important;
     margin: 0 0 6px !important;
-    font-size: 12px;
-    line-height: 1.4;
+    font-size: 14px;
+    line-height: 1.45;
   }
 }
 
@@ -2644,7 +2831,10 @@ html[data-philgen-font-size="lg"] .philgen-template {
   .philgen-cookie-banner,
   .philgen-welcome,
   .philgen-whatsapp-float,
+  .philgen-livechat-float,
   .philgen-quote-float,
+  .philgen-float-stack,
+  .philgen-float-stack-left,
   .philgen-back-to-top,
   .philgen-font-size-toggle,
   .philgen-template .footer,
@@ -2675,7 +2865,7 @@ html[data-philgen-font-size="lg"] .philgen-template {
   }
 }
 
-/* â”â” Hero carousel frame â”â” */
+/* —— Hero carousel (Constructiv-inspired) —— */
 .philgen-hero__frame {
   position: relative;
   min-height: 70vh;
@@ -2687,18 +2877,173 @@ html[data-philgen-font-size="lg"] .philgen-template {
   height: 100%;
   min-height: 70vh;
   object-fit: cover;
+  object-position: center center;
+  transform: scale(1.18);
+  transform-origin: center center;
   display: block;
+  will-change: transform;
 }
 
 .philgen-hero__overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgba(3, 15, 39, 0.4) 0%,
-    rgba(3, 15, 39, 0.6) 100%
+    105deg,
+    rgba(3, 15, 39, 0.78) 0%,
+    rgba(3, 15, 39, 0.45) 48%,
+    rgba(3, 15, 39, 0.55) 100%
   );
   pointer-events: none;
+  z-index: 1;
+}
+
+.philgen-template .philgen-hero .carousel-caption.philgen-hero__caption {
+  align-items: stretch;
+  justify-content: flex-end;
+  text-align: left;
+  padding: 0;
+  z-index: 2;
+}
+
+.philgen-hero__copy {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 5.5rem 1.25rem 2.75rem;
+  box-sizing: border-box;
+}
+
+.philgen-hero__eyebrow {
+  color: #fdbe33 !important;
+  font-size: clamp(0.85rem, 2.4vw, 1.05rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem !important;
+}
+
+.philgen-hero__title {
+  color: #fff !important;
+  font-size: clamp(1.85rem, 6.2vw, 3.6rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  margin: 0 0 0.85rem !important;
+  text-wrap: balance;
+}
+
+.philgen-hero__body {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem) !important;
+  line-height: 1.55 !important;
+  margin: 0 0 1.25rem !important;
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+
+.philgen-hero__actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-bottom: 1.1rem;
+}
+
+.philgen-hero__btn {
+  flex: 1 1 0;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 14px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 0 !important;
+  white-space: nowrap;
+}
+
+.philgen-hero__btn--primary {
+  background: #fdbe33 !important;
+  color: #030f27 !important;
+  border: 2px solid #fdbe33 !important;
+}
+
+.philgen-hero__btn--ghost {
+  background: transparent !important;
+  color: #fff !important;
+  border: 2px solid rgba(255, 255, 255, 0.85) !important;
+}
+
+.philgen-hero__btn--ghost:hover {
+  background: #fff !important;
+  color: #030f27 !important;
+  border-color: #fff !important;
+}
+
+.philgen-hero__trust {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.philgen-hero__trust li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.philgen-hero__trust i {
+  color: #fdbe33;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .philgen-hero__copy {
+    margin-left: 6vw;
+    margin-right: auto;
+    padding: 6rem 1.5rem 3.5rem;
+  }
+
+  .philgen-hero__actions {
+    max-width: 420px;
+  }
+
+  .philgen-hero__btn {
+    flex: 0 1 auto;
+    min-width: 170px;
+    padding: 14px 22px !important;
+    font-size: 14px !important;
+  }
+
+  .philgen-hero__trust {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .philgen-hero__copy {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .philgen-hero__actions {
+    gap: 8px;
+  }
+
+  .philgen-hero__btn {
+    font-size: 11px !important;
+    padding: 11px 8px !important;
+  }
 }
 
 /* â”â” Service inquiry card â”â” */
@@ -2796,7 +3141,156 @@ html[data-philgen-font-size="lg"] .philgen-template {
   color: #030f27 !important;
 }
 
-/* â”â” Auth Google + divider â”â” */
+/* —— Converting page sections (min. 5 per marketing page) —— */
+.philgen-convert {
+  padding: 48px 0;
+}
+
+.philgen-convert--promise {
+  background: #fff;
+  padding-top: 32px;
+}
+
+.philgen-convert--fit {
+  background: #f4f5f7;
+}
+
+.philgen-convert--delivery {
+  background: #fff;
+}
+
+.philgen-convert--proof {
+  background: #f4f5f7;
+}
+
+.philgen-convert--close {
+  background: #030f27;
+  color: #ddd;
+  padding: 56px 0;
+}
+
+.philgen-convert--close .section-header p {
+  color: #fdbe33;
+}
+
+.philgen-convert--close .section-header h2,
+.philgen-convert--close .philgen-convert__lead {
+  color: #fff;
+}
+
+.philgen-convert__lead {
+  max-width: 640px;
+  margin: 0 auto 20px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.philgen-convert__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.philgen-convert__path {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #030f27;
+  background: #fdbe33;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.philgen-convert__card {
+  background: #fff;
+  border: 1px solid #e2e5ea;
+  border-top: 3px solid #fdbe33;
+  padding: 24px;
+  height: 100%;
+  margin-bottom: 24px;
+}
+
+.philgen-convert__card h3 {
+  color: #030f27;
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.philgen-convert__price {
+  color: #030f27;
+  font-weight: 700;
+  margin: 8px 0 12px;
+}
+
+.philgen-convert__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.philgen-convert__list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+}
+
+.philgen-convert__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: #fdbe33;
+  border-radius: 1px;
+}
+
+.philgen-url-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  margin-bottom: 8px;
+}
+
+.philgen-url-table th,
+.philgen-url-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e2e5ea;
+  text-align: left;
+  vertical-align: top;
+}
+
+.philgen-url-table th {
+  background: #030f27;
+  color: #fdbe33;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.philgen-url-table code {
+  font-size: 0.85rem;
+  color: #030f27;
+  background: #f4f5f7;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+@media (max-width: 575.98px) {
+  .philgen-convert {
+    padding: 36px 0;
+  }
+
+  .philgen-url-table th:nth-child(3),
+  .philgen-url-table td:nth-child(3) {
+    display: none;
+  }
+}
+
+/* —— Auth Google + divider —— */
 .philgen-auth__google-wrap {
   margin: 8px 0 4px;
 }
@@ -3131,11 +3625,11 @@ html[data-philgen-font-size="lg"] .philgen-template {
   }
 
   .philgen-drop-toggle {
-    display: flex;
-    flex-direction: column;
+    display: inline-flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 8px;
     background: transparent;
     border: 0;
     color: inherit;
@@ -3143,7 +3637,7 @@ html[data-philgen-font-size="lg"] .philgen-template {
     text-transform: uppercase;
     letter-spacing: 1px;
     padding: 0.45rem 0.7rem !important;
-    cursor: pointer;
+    cursor: default;
     line-height: 1.1;
   }
 
@@ -3156,6 +3650,13 @@ html[data-philgen-font-size="lg"] .philgen-template {
   .philgen-drop-caret {
     font-size: 9px;
     opacity: 0.85;
+    margin: 0;
+    transition: transform 0.18s ease;
+  }
+
+  .philgen-drop:hover .philgen-drop-caret,
+  .philgen-drop:focus-within .philgen-drop-caret {
+    transform: rotate(180deg);
   }
 
   .philgen-desktop-nav .philgen-nav-link {
@@ -3168,7 +3669,7 @@ html[data-philgen-font-size="lg"] .philgen-template {
   .philgen-drop-menu {
     display: none;
     position: absolute;
-    top: calc(100% + 6px);
+    top: 100%;
     left: 50%;
     transform: translateX(-50%);
     min-width: 260px;
@@ -3177,13 +3678,23 @@ html[data-philgen-font-size="lg"] .philgen-template {
     border: 1px solid #ffffff;
     border-radius: 12px;
     padding: 10px;
+    margin-top: 0;
     z-index: 1200;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
   }
 
-  .philgen-drop:hover .philgen-drop-menu,
-  .philgen-drop.is-open .philgen-drop-menu,
-  .philgen-drop-menu.is-open {
+  /* Invisible hover bridge so the menu stays open while moving the pointer */
+  .philgen-drop--desktop .philgen-drop-menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 14px;
+  }
+
+  .philgen-drop--desktop:hover .philgen-drop-menu,
+  .philgen-drop--desktop:focus-within .philgen-drop-menu {
     display: grid;
     gap: 4px;
   }
@@ -3309,16 +3820,56 @@ html[data-philgen-font-size="lg"] .philgen-template {
   }
 }
 
-/* Mobile dropdown thumbs */
+/* Mobile dropdown — icons beside labels; expand on tap */
 @media (max-width: 991.98px) {
+  .philgen-drop--mobile {
+    width: 100%;
+  }
+
+  .philgen-drop-toggle {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px !important;
+    border-radius: 10px;
+    background: transparent;
+    border: 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .philgen-drop-toggle__row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .philgen-drop-caret {
+    margin-left: auto;
+    font-size: 11px;
+    color: #fdbe33;
+    opacity: 1;
+  }
+
+  .philgen-drop.is-open .philgen-drop-caret {
+    transform: rotate(180deg);
+  }
+
   .philgen-drop-menu {
     display: none;
     width: 100%;
-    padding: 8px 0 8px 8px;
-    border: 1px solid #fff;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 10px;
     margin-top: 6px;
-    background: rgba(3, 15, 39, 0.55);
+    background: rgba(3, 15, 39, 0.72);
   }
 
   .philgen-drop-menu.is-open {
@@ -3326,30 +3877,26 @@ html[data-philgen-font-size="lg"] .philgen-template {
     gap: 6px;
   }
 
-  .philgen-drop-toggle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    background: transparent;
-    border: 0;
-    color: inherit;
-  }
-
   .philgen-drop-item {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 10px;
-    padding: 8px;
+    gap: 12px;
+    padding: 10px 12px;
     color: #fff;
     text-decoration: none;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
   }
 
   .philgen-drop-item__thumb {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.25);
   }
 
@@ -3357,6 +3904,33 @@ html[data-philgen-font-size="lg"] .philgen-template {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
+  }
+
+  .philgen-drop-item__label {
+    font-size: 14px;
+  }
+
+  .philgen-mobile-menu-centered .nav-link,
+  .philgen-mobile-menu-centered .philgen-drop-toggle,
+  .philgen-auth-pair .nav-link {
+    min-height: 46px;
+    font-size: 14px !important;
+  }
+
+  .philgen-mobile-menu-social {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+  }
+
+  .philgen-mobile-menu-social p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
   }
 }
 
@@ -3391,6 +3965,27 @@ html[data-philgen-font-size="lg"] .philgen-template {
   max-width: 34rem;
 }
 
+.philgen-footer-cta-band__meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.philgen-footer-cta-band__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+}
+
+.philgen-footer-cta-band__meta i {
+  color: #fdbe33;
+}
+
 .philgen-footer-cta-band__actions {
   display: flex;
   flex-wrap: wrap;
@@ -3416,7 +4011,6 @@ html[data-philgen-font-size="lg"] .philgen-template {
 
 .philgen-footer-area {
   color: rgba(255, 255, 255, 0.75);
-  font-size: 13px;
   margin-bottom: 14px;
 }
 
@@ -3428,19 +4022,23 @@ html[data-philgen-font-size="lg"] .philgen-template {
 
 .philgen-footer-resources h2 {
   color: #fdbe33;
-  font-size: 15px;
-  margin-bottom: 12px;
 }
 
 .philgen-footer-resources__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 8px 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+
+@media (min-width: 768px) {
+  .philgen-footer-resources__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .philgen-footer-resources__grid a {
   color: rgba(255, 255, 255, 0.82);
-  font-size: 13px;
+  font-size: 14px;
   text-decoration: none;
 }
 
@@ -3451,9 +4049,15 @@ html[data-philgen-font-size="lg"] .philgen-template {
 .philgen-footer-legal .f-menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  justify-content: space-between;
+  gap: 10px 20px;
+  justify-content: center;
   padding: 14px 0;
+}
+
+@media (min-width: 992px) {
+  .philgen-footer-legal .f-menu {
+    justify-content: space-evenly;
+  }
 }
 
 .philgen-footer-copyright {
@@ -3573,18 +4177,203 @@ html[data-philgen-font-size="lg"] .philgen-template {
   font-weight: 600;
 }
 
-.philgen-welcome-visual {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+/* Homepage welcome / about converting panel */
+.philgen-welcome-section {
+  padding: 42px 0 18px;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f5f7fb 100%);
 }
 
-.philgen-welcome-visual__blend {
+.philgen-welcome-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: stretch;
+  background: #030f27;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 24px 48px rgba(3, 15, 39, 0.18);
+}
+
+@media (min-width: 992px) {
+  .philgen-welcome-panel {
+    grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.05fr);
+    min-height: 520px;
+  }
+}
+
+.philgen-welcome-panel__media {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.philgen-welcome-panel__img {
   width: 100%;
-  max-width: 420px;
-  height: auto;
-  background: transparent;
-  mix-blend-mode: multiply;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06);
+  display: block;
+}
+
+.philgen-welcome-panel__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 15, 39, 0.05) 0%,
+    rgba(3, 15, 39, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+.philgen-welcome-panel__badge {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  background: #fdbe33;
+  color: #030f27;
+  min-width: 148px;
+}
+
+.philgen-welcome-panel__badge strong {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.philgen-welcome-panel__badge span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.philgen-welcome-panel__copy {
+  padding: 28px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .philgen-welcome-panel__copy {
+    padding: 40px 42px 42px 28px;
+  }
+}
+
+.philgen-welcome-panel__eyebrow {
+  color: #fdbe33;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.philgen-welcome-panel__copy h2 {
+  color: #fff;
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  max-width: 18ch;
+}
+
+.philgen-welcome-panel__lead {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 18px;
+  max-width: 38rem;
+}
+
+.philgen-welcome-panel__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 14px 0;
+  border-block: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.philgen-welcome-panel__stats strong {
+  display: block;
+  color: #fdbe33;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.1;
+}
+
+.philgen-welcome-panel__stats span {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.philgen-welcome-panel__points {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.philgen-welcome-panel__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.philgen-welcome-panel__points i {
+  color: #fdbe33;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.philgen-welcome-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.philgen-welcome-panel__btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 0 !important;
+}
+
+.philgen-welcome-panel__btn--primary {
+  background: #fdbe33 !important;
+  color: #030f27 !important;
+  border: 2px solid #fdbe33 !important;
+}
+
+.philgen-welcome-panel__btn--ghost {
+  background: transparent !important;
+  color: #fff !important;
+  border: 2px solid rgba(255, 255, 255, 0.7) !important;
+}
+
+.philgen-welcome-panel__btn--ghost:hover {
+  background: #fff !important;
+  color: #030f27 !important;
+  border-color: #fff !important;
 }
 
 .philgen-convert-points {
@@ -3634,6 +4423,190 @@ html[data-philgen-font-size="lg"] .philgen-template {
   background: transparent !important;
   color: #030f27 !important;
   border: 1px solid #030f27 !important;
+}
+
+/* Homepage process / CTA / pillars (Framer-inspired) */
+.philgen-home-process {
+  padding: 56px 0 28px;
+  background:
+    linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%);
+}
+
+.philgen-home-process__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .philgen-home-process__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .philgen-home-process__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.philgen-home-process__card {
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(3, 15, 39, 0.08);
+  border-top: 3px solid #fdbe33;
+  padding: 22px 18px 20px;
+  box-shadow: 0 10px 24px rgba(3, 15, 39, 0.05);
+  min-height: 100%;
+}
+
+.philgen-home-process__step {
+  display: inline-block;
+  color: #fdbe33;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+}
+
+.philgen-home-process__card h3 {
+  color: #030f27;
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+.philgen-home-process__card p {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.philgen-home-cta-band {
+  margin: 20px 0 8px;
+  padding: 36px 0;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(253, 190, 51, 0.22), transparent 42%),
+    linear-gradient(120deg, #030f27 0%, #12284f 55%, #030f27 100%);
+  border-block: 3px solid #fdbe33;
+}
+
+.philgen-home-cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.philgen-home-cta-band__eyebrow {
+  color: #fdbe33;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.philgen-home-cta-band h2 {
+  color: #fff;
+  font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+  margin: 0 0 8px;
+  max-width: 28rem;
+}
+
+.philgen-home-cta-band p {
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  max-width: 34rem;
+}
+
+.philgen-home-cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.philgen-home-cta-band__primary,
+.philgen-home-cta-band__ghost {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px !important;
+  font-weight: 800 !important;
+  border-radius: 0 !important;
+}
+
+.philgen-home-cta-band__primary {
+  background: #fdbe33 !important;
+  color: #030f27 !important;
+  border: 0 !important;
+}
+
+.philgen-home-cta-band__ghost {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+}
+
+.philgen-home-pillars {
+  padding: 48px 0 20px;
+}
+
+.philgen-home-pillars__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .philgen-home-pillars__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .philgen-home-pillars__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.philgen-home-pillars__card {
+  background: #fff;
+  border: 1px solid rgba(3, 15, 39, 0.08);
+  padding: 22px 18px;
+  box-shadow: 0 10px 24px rgba(3, 15, 39, 0.05);
+  height: 100%;
+}
+
+.philgen-home-pillars__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(253, 190, 51, 0.16);
+  color: #030f27;
+  margin-bottom: 12px;
+}
+
+.philgen-home-pillars__icon i {
+  color: #c48a00;
+}
+
+.philgen-home-pillars__card h3 {
+  color: #030f27;
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+.philgen-home-pillars__card p {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .philgen-team-card {

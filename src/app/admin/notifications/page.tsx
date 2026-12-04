@@ -1,12 +1,28 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { AdminPageTitle } from "@/components/admin/admin-page-title";
 import { EmptyState, QueryErrorBanner } from "@/components/ui/empty-state";
+import { AdminNotificationsList } from "@/components/admin/admin-notifications-list";
 
 export default async function AdminNotificationsPage() {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return (
+      <div>
+        <AdminPageTitle title="Notifications" />
+        <QueryErrorBanner message="Sign in required." />
+      </div>
+    );
+  }
+
   const { data: rows, error } = await supabase
     .from("philgen_notifications")
-    .select("id, title, body, href, read_at, created_at, user_id")
+    .select("id, title, body, href, read_at, created_at")
+    .eq("user_id", user.id)
     .order("created_at", { ascending: false })
     .limit(100);
 
@@ -14,32 +30,22 @@ export default async function AdminNotificationsPage() {
     <div>
       <AdminPageTitle
         title="Notifications"
-        description="Recent in-app notifications across staff and clients."
+        description="Your staff inbox — leads, tickets, and system alerts."
+        actions={
+          <Link href="/admin/leads" className="text-sm font-semibold underline">
+            Open CRM
+          </Link>
+        }
       />
       {error ? <QueryErrorBanner message={error.message} /> : null}
 
-      <div className="mt-8 admin-card-list">
-        {rows && rows.length > 0 ? (
-          rows.map((n) => (
-            <article
-              key={n.id}
-              className={`admin-card-list__item ${n.read_at ? "" : "border-l-4 border-l-orange"}`}
-            >
-              <h2 className="font-bold">{n.title}</h2>
-              <p className="mt-1 text-sm text-muted">{n.body}</p>
-              {n.href ? (
-                <p className="mt-1 text-xs font-semibold text-navy">{n.href}</p>
-              ) : null}
-              <p className="mt-2 text-xs text-muted">
-                {new Date(n.created_at).toLocaleString()}
-                {n.read_at ? " · read" : " · unread"}
-              </p>
-            </article>
-          ))
-        ) : !error ? (
+      {rows && rows.length > 0 ? (
+        <AdminNotificationsList items={rows} />
+      ) : !error ? (
+        <div className="mt-8">
           <EmptyState title="No notifications" description="The queue is empty." />
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </div>
   );
 }

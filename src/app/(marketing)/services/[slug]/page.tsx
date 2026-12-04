@@ -1,9 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/marketing/page-header";
+import { ConvertSection } from "@/components/marketing/convert-sections";
 import { ServiceInquiryForm } from "@/components/marketing/service-inquiry-form";
+import {
+  SERVICE_SLUG_REDIRECTS,
+  servicePath,
+} from "@/lib/service-urls";
 import { coreServices, getServiceBySlug, siteConfig } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 
@@ -20,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: `${core.title} in Nairobi`,
       description: `${core.description} ${core.priceNote}`,
-      alternates: { canonical: `/services/${slug}` },
+      alternates: { canonical: servicePath(core.slug) },
       openGraph: {
         title: `${core.title} · ${siteConfig.name}`,
         description: core.short,
@@ -43,8 +48,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: "Service" };
 }
 
+function deliverablesFor(title: string, description: string): string[] {
+  return [
+    `Scoped ${title.toLowerCase()} plan aligned to your site`,
+    description.length > 120 ? description.slice(0, 120).trim() + "…" : description,
+    "Written guide pricing before you commit",
+    "Named Philgen contact for questions and site updates",
+    "Clear next step after the first consultation",
+  ];
+}
+
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
+
+  const legacy = SERVICE_SLUG_REDIRECTS[slug];
+  if (legacy) {
+    redirect(servicePath(legacy));
+  }
+
   const core = getServiceBySlug(slug);
 
   let service = core
@@ -89,10 +110,20 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   if (!service) notFound();
 
+  const path = servicePath(service.slug);
+  const deliverables = deliverablesFor(service.title, service.description);
+  const related = coreServices
+    .filter((s) => s.slug !== service!.slug)
+    .slice(0, 3);
+
   const faqs = [
     {
       q: `What does ${service.title} typically include?`,
       a: service.description,
+    },
+    {
+      q: "Who is this service for?",
+      a: service.target_customer,
     },
     {
       q: "How fast do you respond?",
@@ -119,6 +150,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     "@type": "Service",
     name: service.title,
     description: service.description,
+    url: `${siteConfig.url}${path}`,
     provider: {
       "@type": "HomeAndConstructionBusiness",
       name: siteConfig.legalName,
@@ -140,115 +172,171 @@ export default async function ServiceDetailPage({ params }: Props) {
       />
       <PageHeader title={service.title} crumb="Service" />
 
-      <div className="about philgen-service-hero">
-        <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-5">
-              <div className="about-img philgen-service-hero__media">
-                <Image
-                  src={service.image}
-                  alt={`${service.title} — Philgen construction service in Nairobi`}
-                  width={800}
-                  height={600}
-                  className="philgen-service-hero__img"
-                  priority
-                />
-              </div>
-            </div>
-            <div className="col-lg-7">
-              <div className="section-header text-left">
-                <p>Service Detail</p>
-                <h2>{service.title}</h2>
-              </div>
-              <div className="about-text">
-                <p>
-                  <strong>{service.short || service.description.slice(0, 160)}</strong>
-                </p>
-                <p>{service.description}</p>
-                <p>
-                  <strong>Who it is for:</strong> {service.target_customer}
-                </p>
-                <p>
-                  <strong>Problem solved:</strong> {service.problem_solved}
-                </p>
-                <p
-                  style={{
-                    background: "#030f27",
-                    color: "#fdbe33",
-                    padding: "12px 16px",
-                    fontWeight: 600,
-                  }}
-                >
-                  Guide pricing: {service.price_note}
-                </p>
-                <p className="philgen-service-trust">
-                  Transparent process · {siteConfig.responseTime}
-                </p>
-                <div className="philgen-service-cta-row">
-                  <Link
-                    className="btn"
-                    href={`/contact?service=${encodeURIComponent(service.slug)}`}
-                  >
-                    Get a Free Consultation
-                  </Link>
-                  <Link
-                    className="btn philgen-btn-secondary"
-                    href={`/contact?service=${encodeURIComponent(service.slug)}&intent=quote`}
-                  >
-                    Request a Quote
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="service" style={{ paddingTop: 40 }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-7 mb-4">
-              <div className="section-header text-left">
-                <p>Related work</p>
-                <h2>See our projects</h2>
-              </div>
-              <p>
-                Completed work spans builds, renovations, maintenance, and
-                drainage across Greater Nairobi. Browse the portfolio for
-                examples, then tell us about your site.
-              </p>
-              <Link className="btn" href="/portfolio">
-                View portfolio
-              </Link>
-            </div>
-            <div className="col-lg-5 mb-4">
-              <ServiceInquiryForm
-                serviceSlug={service.slug}
-                serviceTitle={service.title}
+      {/* 1 — Promise */}
+      <ConvertSection id="promise" className="philgen-service-hero" align="left">
+        <div className="row align-items-center">
+          <div className="col-lg-5 mb-4 mb-lg-0">
+            <div className="about-img philgen-service-hero__media">
+              <Image
+                src={service.image}
+                alt={`${service.title} — Philgen construction service in Nairobi`}
+                width={800}
+                height={600}
+                className="philgen-service-hero__img"
+                priority
               />
             </div>
           </div>
-        </div>
-      </div>
-
-      <div className="faqs" style={{ paddingBottom: 60 }}>
-        <div className="container">
-          <div className="section-header text-center">
-            <p>FAQ</p>
-            <h2>{service.title} questions</h2>
-          </div>
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              {faqs.map((f) => (
-                <div key={f.q} className="philgen-service-faq">
-                  <h3>{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
+          <div className="col-lg-7">
+            <span className="philgen-convert__path">{path}</span>
+            <div className="section-header text-left" style={{ marginBottom: 12 }}>
+              <p>Service</p>
+              <h2 id="heading-promise">{service.title}</h2>
+            </div>
+            <p>
+              <strong>{service.short}</strong>
+            </p>
+            <p>{service.description}</p>
+            <p
+              style={{
+                background: "#030f27",
+                color: "#fdbe33",
+                padding: "12px 16px",
+                fontWeight: 600,
+              }}
+            >
+              Guide pricing: {service.price_note}
+            </p>
+            <p className="philgen-service-trust">
+              Transparent process · {siteConfig.responseTime}
+            </p>
+            <div className="philgen-service-cta-row">
+              <Link
+                className="btn"
+                href={`/contact?service=${encodeURIComponent(service.slug)}`}
+              >
+                Get a Free Consultation
+              </Link>
+              <Link
+                className="btn philgen-btn-secondary"
+                href={`/contact?service=${encodeURIComponent(service.slug)}&intent=quote`}
+              >
+                Request a Quote
+              </Link>
             </div>
           </div>
         </div>
-      </div>
+      </ConvertSection>
+
+      {/* 2 — Fit */}
+      <ConvertSection id="fit" eyebrow="Fit" title="Who this is for">
+        <div className="row">
+          <div className="col-md-6">
+            <div className="philgen-convert__card">
+              <h3>Ideal clients</h3>
+              <p>{service.target_customer}</p>
+            </div>
+          </div>
+          <div className="col-md-6">
+            <div className="philgen-convert__card">
+              <h3>Problem we solve</h3>
+              <p>{service.problem_solved}</p>
+            </div>
+          </div>
+        </div>
+      </ConvertSection>
+
+      {/* 3 — Delivery */}
+      <ConvertSection
+        id="delivery"
+        eyebrow="Delivery"
+        title="What you get"
+      >
+        <div className="row">
+          <div className="col-lg-7 mb-4">
+            <ul className="philgen-convert__list">
+              {deliverables.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p>
+              Pricing model: <strong>{service.pricing_model}</strong>
+            </p>
+            <Link className="btn" href="/process">
+              See how we work
+            </Link>
+          </div>
+          <div className="col-lg-5 mb-4">
+            <div className="philgen-convert__card" style={{ background: "#030f27", color: "#ddd", borderColor: "#030f27" }}>
+              <h3 style={{ color: "#fdbe33" }}>Related paths</h3>
+              <ul className="philgen-convert__list">
+                {related.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={servicePath(s.slug)} style={{ color: "#fff" }}>
+                      {s.title}
+                    </Link>{" "}
+                    <code style={{ color: "#fdbe33", background: "transparent" }}>
+                      /services/{s.slug}
+                    </code>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/services" style={{ color: "#fdbe33" }}>
+                All services →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </ConvertSection>
+
+      {/* 4 — Proof */}
+      <ConvertSection id="proof" eyebrow="Proof & pricing" title={`${service.title} FAQ`}>
+        <div className="row justify-content-center mb-4">
+          <div className="col-lg-8">
+            <p className="text-center philgen-convert__price" style={{ fontSize: "1.15rem" }}>
+              {service.price_note}
+            </p>
+            {faqs.map((f) => (
+              <div key={f.q} className="philgen-service-faq philgen-convert__card">
+                <h3>{f.q}</h3>
+                <p className="mb-0">{f.a}</p>
+              </div>
+            ))}
+            <p className="text-center">
+              <Link href="/portfolio">View portfolio examples →</Link>
+            </p>
+          </div>
+        </div>
+      </ConvertSection>
+
+      {/* 5 — Close */}
+      <ConvertSection id="close" eyebrow="Start here" title={`Request ${service.title}`}>
+        <div className="row align-items-start">
+          <div className="col-lg-5 mb-4">
+            <p className="philgen-convert__lead" style={{ marginLeft: 0, color: "#fff" }}>
+              Share your site location and scope. We reply with a clear next
+              step — usually within 24 hours.
+            </p>
+            <div className="philgen-convert__cta-row" style={{ justifyContent: "flex-start" }}>
+              <Link
+                className="btn"
+                href={`/contact?service=${encodeURIComponent(service.slug)}`}
+              >
+                Contact Philgen
+              </Link>
+              <Link className="btn philgen-btn-secondary" href="/estimator">
+                Cost estimator
+              </Link>
+            </div>
+          </div>
+          <div className="col-lg-7 mb-4">
+            <ServiceInquiryForm
+              serviceSlug={service.slug}
+              serviceTitle={service.title}
+            />
+          </div>
+        </div>
+      </ConvertSection>
     </>
   );
 }

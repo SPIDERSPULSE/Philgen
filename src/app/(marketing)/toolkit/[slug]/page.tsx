@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
+import {
+  ConvertCloseCta,
+  ConvertSection,
+} from "@/components/marketing/convert-sections";
 import { ToolkitLeadGate } from "@/components/marketing/toolkit-lead-gate";
 import { fallbackToolkit } from "@/lib/marketing-content";
 import { createClient } from "@/lib/supabase/server";
@@ -38,24 +41,46 @@ export default async function ToolkitDetailPage({ params }: Props) {
   return (
     <>
       <PageHeader title={asset.title} crumb="Toolkit" />
-      <AboveFoldCta
-        title={asset.title}
-        body={asset.description}
-        primaryHref="/toolkit"
-        primaryLabel="All toolkit items"
-      />
-      <div className="about">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <ToolkitLeadGate slug={slug} title={asset.title} fileUrl={fileUrl} />
-              <p style={{ fontSize: 14 }}>
-                By downloading you agree to our <Link href="/privacy">privacy policy</Link>.
-              </p>
-            </div>
+
+      <ConvertSection id="promise" eyebrow="Toolkit" title={asset.title}>
+        <p className="philgen-convert__lead text-center">{asset.description}</p>
+        <div className="philgen-convert__cta-row text-center">
+          <Link className="btn philgen-btn-secondary" href="/toolkit">
+            All toolkit items
+          </Link>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="fit" eyebrow="Audience" title="Who this helps">
+        <p className="text-center mb-0">
+          Owners and site leads planning Kenyan builds — use before breaking
+          ground or during weekly site reviews.
+        </p>
+      </ConvertSection>
+
+      <ConvertSection id="delivery" eyebrow="Download" title="Get your copy">
+        <div className="row justify-content-center">
+          <div className="col-lg-8">
+            <ToolkitLeadGate slug={slug} title={asset.title} fileUrl={fileUrl} />
+            <p style={{ fontSize: 14 }}>
+              By downloading you agree to our <Link href="/privacy">privacy policy</Link>.
+            </p>
           </div>
         </div>
-      </div>
+      </ConvertSection>
+
+      <ConvertSection id="proof" eyebrow="Trust" title="After you download">
+        <p className="text-center mb-0">
+          <Link href="/services/consultation">Book consultation</Link> ·{" "}
+          <Link href="/toolkit/planning-checklist">Planning checklist</Link> ·{" "}
+          <Link href="/faq">FAQ</Link>
+        </p>
+      </ConvertSection>
+
+      <ConvertCloseCta
+        title="Need hands-on help with this checklist?"
+        body="Send your site details — we can walk through the document on a short call."
+      />
     </>
   );
 }

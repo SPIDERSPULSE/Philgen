@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
+import {
+  ConvertCloseCta,
+  ConvertSection,
+} from "@/components/marketing/convert-sections";
 import { fallbackSpecialties } from "@/lib/marketing-content";
 import { createClient } from "@/lib/supabase/server";
 
@@ -35,37 +38,55 @@ export default async function SpecialtyDetailPage({ params }: Props) {
   return (
     <>
       <PageHeader title={specialty.title} crumb="Specialty" />
-      <AboveFoldCta
-        title={specialty.title}
-        body={specialty.description}
-        primaryHref="/contact"
-        primaryLabel="Enquire"
-      />
-      <div className="about">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-4 mb-4">
-              <h3 style={{ color: "#030f27" }}>Who it&apos;s for</h3>
-              <p>{specialty.who_for}</p>
-            </div>
-            <div className="col-md-4 mb-4">
-              <h3 style={{ color: "#030f27" }}>Problem we solve</h3>
-              <p>{specialty.problem_solved}</p>
-            </div>
-            <div className="col-md-4 mb-4">
-              <h3 style={{ color: "#030f27" }}>What&apos;s included</h3>
-              <p>{specialty.whats_included}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="service" style={{ paddingBottom: 45 }}>
-        <div className="container text-center">
-          <Link className="btn" href="/specialties">
+
+      <ConvertSection id="promise" eyebrow="Specialty" title={specialty.title}>
+        <p className="philgen-convert__lead text-center">{specialty.description}</p>
+        <div className="philgen-convert__cta-row text-center">
+          <Link className="btn" href="/contact">
+            Enquire
+          </Link>
+          <Link className="btn philgen-btn-secondary" href="/specialties">
             All specialties
           </Link>
         </div>
-      </div>
+      </ConvertSection>
+
+      <ConvertSection id="fit" eyebrow="Audience" title="Who it's for">
+        <div className="philgen-convert__card text-center">
+          <p className="mb-0">{specialty.who_for}</p>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="delivery" eyebrow="Delivery" title="What you get">
+        <div className="row">
+          <div className="col-md-6 mb-4">
+            <div className="philgen-convert__card h-100">
+              <h3>Problem we solve</h3>
+              <p className="mb-0">{specialty.problem_solved}</p>
+            </div>
+          </div>
+          <div className="col-md-6 mb-4">
+            <div className="philgen-convert__card h-100">
+              <h3>What&apos;s included</h3>
+              <p className="mb-0">{specialty.whats_included}</p>
+            </div>
+          </div>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="proof" eyebrow="Next" title="Pair with a service">
+        <p className="text-center mb-0">
+          <Link href="/services/consultation">Consultation</Link> ·{" "}
+          <Link href="/services/supervision">Supervision</Link> ·{" "}
+          <Link href="/process">Our process</Link> ·{" "}
+          <Link href="/guarantee">Guarantee</Link>
+        </p>
+      </ConvertSection>
+
+      <ConvertCloseCta
+        title={`Start a ${specialty.title} conversation`}
+        body="Share location, scope, and timing — we reply with clear next steps."
+      />
     </>
   );
 }

@@ -3,7 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { heroSlides } from "@/lib/site";
+import { heroSlides, siteConfig } from "@/lib/site";
+
+const trustPoints = [
+  "Engineer-led delivery",
+  `${siteConfig.stats.completedProjects}+ projects completed`,
+  "Weekly site proof",
+  "Clear fixed-scope quotes",
+] as const;
 
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
@@ -43,12 +50,32 @@ export function HeroCarousel() {
               />
               <div className="philgen-hero__overlay" aria-hidden />
             </div>
-            <div className="carousel-caption">
-              <p className="animated fadeInRight">{slide.eyebrow}</p>
-              <h1 className="animated fadeInLeft">{slide.title}</h1>
-              <Link className="btn animated fadeInUp" href="/contact">
-                Get A Quote
-              </Link>
+            <div className="carousel-caption philgen-hero__caption">
+              <div className="philgen-hero__copy">
+                <p className="animated fadeInRight philgen-hero__eyebrow">
+                  {slide.eyebrow}
+                </p>
+                <h1 className="animated fadeInLeft philgen-hero__title">
+                  {slide.title}
+                </h1>
+                <p className="animated fadeInUp philgen-hero__body">{slide.body}</p>
+                <div className="philgen-hero__actions animated fadeInUp">
+                  <Link className="btn philgen-hero__btn philgen-hero__btn--primary" href="/contact">
+                    Build With Us
+                  </Link>
+                  <Link className="btn philgen-hero__btn philgen-hero__btn--ghost" href="/projects">
+                    View Our Work
+                  </Link>
+                </div>
+                <ul className="philgen-hero__trust animated fadeInUp">
+                  {trustPoints.map((point) => (
+                    <li key={point}>
+                      <i className="fas fa-check" aria-hidden />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         ))}

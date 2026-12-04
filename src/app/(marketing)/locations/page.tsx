@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
+import {
+  ConvertCloseCta,
+  ConvertSection,
+} from "@/components/marketing/convert-sections";
 import { fallbackLocations } from "@/lib/marketing-content";
 import { siteConfig } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
@@ -24,46 +27,87 @@ export default async function LocationsPage() {
   return (
     <>
       <PageHeader title="Locations" crumb="Locations" />
-      <AboveFoldCta
+
+      <ConvertSection
+        id="promise"
+        eyebrow="Locations"
         title="Kenya-wide project support"
-        body={`Home base in Juja — active in ${siteConfig.serviceArea} and growing.`}
-        primaryHref="/contact"
-        primaryLabel="Confirm coverage"
-      />
-      <div className="service">
-        <div className="container">
-          <div className="section-header text-center">
-            <p>Cities</p>
-            <h2>Where we work</h2>
-          </div>
-          <div className="row">
-            {items.map((loc) => (
-              <div className="col-md-4 mb-4" key={loc.slug}>
-                <div
-                  className="p-4 h-100"
-                  style={{ background: "#fff", borderTop: "3px solid #fdbe33" }}
-                >
-                  <h3 style={{ fontSize: 20 }}>
-                    <Link href={`/locations/${loc.slug}`}>{loc.city}</Link>
-                  </h3>
-                  <p className="mb-1">{loc.intro}</p>
-                  <p className="mb-0" style={{ fontSize: 13 }}>
-                    <i className="fa fa-map-marker-alt" /> {loc.nap_address}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="about" style={{ paddingBottom: 45 }}>
-        <div className="container text-center">
-          <p>Outside these cities? {siteConfig.responseTime}</p>
+      >
+        <p className="philgen-convert__lead text-center">
+          Home base in Juja — active in {siteConfig.serviceArea} and growing.
+        </p>
+        <div className="philgen-convert__cta-row text-center">
           <Link className="btn" href="/contact">
-            Ask about travel
+            Confirm coverage
+          </Link>
+          <Link className="btn philgen-btn-secondary" href="/estimator">
+            Estimate cost
           </Link>
         </div>
-      </div>
+      </ConvertSection>
+
+      <ConvertSection id="fit" eyebrow="Cities" title="Where we work">
+        <div className="row">
+          {items.map((loc) => (
+            <div className="col-md-4 mb-4" key={loc.slug}>
+              <div className="philgen-convert__card h-100">
+                <h3>
+                  <Link href={`/locations/${loc.slug}`}>{loc.city}</Link>
+                </h3>
+                <p className="mb-1">{loc.intro}</p>
+                <p className="mb-0" style={{ fontSize: 13 }}>
+                  <i className="fa fa-map-marker-alt" /> {loc.nap_address}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="delivery" eyebrow="Services" title="Available in every city">
+        <div className="row">
+          <div className="col-md-4 mb-3">
+            <div className="philgen-convert__card">
+              <span className="philgen-convert__path">/services/supervision</span>
+              <h3>Supervision</h3>
+              <p className="mb-0">
+                <Link href="/services/supervision">Open →</Link>
+              </p>
+            </div>
+          </div>
+          <div className="col-md-4 mb-3">
+            <div className="philgen-convert__card">
+              <span className="philgen-convert__path">/services/project-management</span>
+              <h3>Project management</h3>
+              <p className="mb-0">
+                <Link href="/services/project-management">Open →</Link>
+              </p>
+            </div>
+          </div>
+          <div className="col-md-4 mb-3">
+            <div className="philgen-convert__card">
+              <span className="philgen-convert__path">/services/consultation</span>
+              <h3>Consultation</h3>
+              <p className="mb-0">
+                <Link href="/services/consultation">Open →</Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="proof" eyebrow="Travel" title="Outside these cities?">
+        <p className="philgen-convert__lead text-center mb-0">
+          {siteConfig.responseTime}
+        </p>
+      </ConvertSection>
+
+      <ConvertCloseCta
+        title="Ask about travel to your site"
+        body="Share the county or town — we confirm whether supervision or PM is practical."
+        secondaryHref="/locations"
+        secondaryLabel="Browse cities"
+      />
     </>
   );
 }

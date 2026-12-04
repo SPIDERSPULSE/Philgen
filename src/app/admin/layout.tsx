@@ -2,15 +2,31 @@ import Link from "next/link";
 import "@/styles/admin-mobile.css";
 import { AdminBreadcrumbs } from "@/components/admin/admin-breadcrumbs";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { createClient } from "@/lib/supabase/server";
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let unreadNotifications = 0;
+  if (user) {
+    const { count } = await supabase
+      .from("philgen_notifications")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .is("read_at", null);
+    unreadNotifications = count ?? 0;
+  }
+
   return (
     <div className="admin-shell philgen-panel-shell">
-      <AdminNav />
+      <AdminNav unreadNotifications={unreadNotifications} />
       <div className="philgen-panel-main">
         <header className="philgen-panel-header">
           <div>

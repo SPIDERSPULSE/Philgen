@@ -52,9 +52,23 @@ export function SiteFooter() {
       <div className="philgen-footer-cta-band">
         <div className="container">
           <div className="philgen-footer-cta-band__inner">
-            <div>
-              <p className="philgen-footer-cta-band__eyebrow">Ready to build?</p>
-              <h2>Get a clear quote and a site visit plan this week.</h2>
+            <div className="philgen-footer-cta-band__copy">
+              <p className="philgen-footer-cta-band__eyebrow">Let’s build something worth coming home to</p>
+              <h2>Tell us about your project — we’ll reply with clear next steps.</h2>
+              <ul className="philgen-footer-cta-band__meta">
+                <li>
+                  <i className="fas fa-phone-alt" aria-hidden />
+                  {siteConfig.phoneDisplay}
+                </li>
+                <li>
+                  <i className="fas fa-envelope" aria-hidden />
+                  {siteConfig.email}
+                </li>
+                <li>
+                  <i className="fas fa-clock" aria-hidden />
+                  {siteConfig.responseTime}
+                </li>
+              </ul>
             </div>
             <div className="philgen-footer-cta-band__actions">
               <Link className="btn philgen-footer-cta philgen-footer-cta--primary" href="/contact">
@@ -63,79 +77,84 @@ export function SiteFooter() {
               <Link className="btn philgen-footer-cta philgen-footer-cta--ghost" href="/estimator">
                 Try Cost Estimator
               </Link>
+              <a
+                className="btn philgen-footer-cta philgen-footer-cta--ghost"
+                href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+              >
+                Call Now
+              </a>
             </div>
           </div>
         </div>
       </div>
 
       <div className="container philgen-footer-main">
-        <div className="row philgen-footer-grid">
-          <div className="col-lg-4 col-12 philgen-footer-brand-col">
+        <div className="philgen-footer-grid">
+          <div className="philgen-footer-brand-col">
             <div className="philgen-footer-brand">
               <BrandMark />
               <p className="philgen-footer-mission">{siteConfig.mission}</p>
               <p className="philgen-footer-area">
                 <i className="fas fa-map-marker-alt" aria-hidden /> {siteConfig.serviceArea}
               </p>
+              <p className="philgen-footer-hours">
+                <i className="fas fa-business-time" aria-hidden /> {siteConfig.hours}
+              </p>
               <SocialLinks className="philgen-footer-social" />
             </div>
           </div>
 
-          <div className="col-lg-8 col-12">
-            <div className="row philgen-footer-links-row">
-              <div className="col-lg-3 col-6 philgen-footer-link-col">
-                <div className="footer-link">
-                  <h2>Services</h2>
-                  <Link href="/services">All Services</Link>
-                  {featuredServices.map((s) => (
-                    <Link key={s.slug} href={`/services/${s.slug}`}>
-                      {s.title}
-                    </Link>
-                  ))}
-                  <Link href="/specialties">Specialties</Link>
-                </div>
-              </div>
+          <div className="philgen-footer-link-col">
+            <div className="footer-link">
+              <h2>Services</h2>
+              <Link href="/services">All Services</Link>
+              {featuredServices.map((s) => (
+                <Link key={s.slug} href={`/services/${s.slug}`}>
+                  {s.title}
+                </Link>
+              ))}
+              <Link href="/specialties">Specialties</Link>
+            </div>
+          </div>
 
-              <div className="col-lg-3 col-6 philgen-footer-link-col">
-                <div className="footer-link">
-                  <h2>Projects</h2>
-                  {projectLinks.map((l) => (
-                    <Link key={l.href} href={l.href}>
-                      {l.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+          <div className="philgen-footer-link-col">
+            <div className="footer-link">
+              <h2>Projects</h2>
+              {projectLinks.map((l) => (
+                <Link key={l.href} href={l.href}>
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
 
-              <div className="col-lg-3 col-6 philgen-footer-link-col">
-                <div className="footer-link">
-                  <h2>Company</h2>
-                  {companyLinks.map((l) => (
-                    <Link key={l.href} href={l.href}>
-                      {l.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+          <div className="philgen-footer-link-col">
+            <div className="footer-link">
+              <h2>Company</h2>
+              {companyLinks.map((l) => (
+                <Link key={l.href} href={l.href}>
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
 
-              <div className="col-lg-3 col-6 philgen-footer-link-col">
-                <div className="footer-contact">
-                  <h2>Talk to us</h2>
-                  <p>
-                    <i className="fa fa-phone-alt" /> {siteConfig.phoneDisplay}
-                  </p>
-                  <p>
-                    <i className="fa fa-envelope" /> {siteConfig.email}
-                  </p>
-                  <p>
-                    <i className="fa fa-clock" /> {siteConfig.hours}
-                  </p>
-                  <p className="philgen-footer-hours">{siteConfig.responseTime}</p>
-                  <Link className="btn philgen-footer-cta" href="/contact">
-                    Get A Quote
-                  </Link>
-                </div>
-              </div>
+          <div className="philgen-footer-link-col philgen-footer-link-col--contact">
+            <div className="footer-contact">
+              <h2>Talk to us</h2>
+              <p>
+                <i className="fa fa-phone-alt" /> {siteConfig.phoneDisplay}
+              </p>
+              <p>
+                <i className="fa fa-envelope" /> {siteConfig.email}
+              </p>
+              <p>
+                <i className="fa fa-clock" /> {siteConfig.hours}
+              </p>
+              <p className="philgen-footer-hours">{siteConfig.responseTime}</p>
+              <Link className="btn philgen-footer-cta" href="/contact">
+                Get A Quote
+              </Link>
             </div>
           </div>
         </div>

@@ -1,7 +1,12 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useCallback, useState } from "react";
+import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { siteConfig } from "@/lib/site";
+
+const turnstileEnabled = Boolean(
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim(),
+);
 
 export function ServiceInquiryForm({
   serviceSlug,
@@ -12,11 +17,20 @@ export function ServiceInquiryForm({
 }) {
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [message, setMessage] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const onTurnstileToken = useCallback((token: string | null) => {
+    setTurnstileToken(token);
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
     setMessage("");
+    if (turnstileEnabled && !turnstileToken) {
+      setStatus("err");
+      setMessage("Please complete the security check.");
+      return;
+    }
     const form = new FormData(e.currentTarget);
     try {
       const res = await fetch("/api/leads", {
@@ -29,15 +43,23 @@ export function ServiceInquiryForm({
           message: form.get("message"),
           service_interested: serviceSlug,
           budget_range: "Not sure yet",
+          source: "service-inquiry",
+          cf_turnstile_response: turnstileToken ?? undefined,
         }),
       });
-      if (!res.ok) throw new Error("Failed");
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) throw new Error(data.error || "Failed");
       setStatus("ok");
       setMessage("Thanks — we respond within 24 hours.");
       e.currentTarget.reset();
-    } catch {
+      setTurnstileToken(null);
+    } catch (err) {
       setStatus("err");
-      setMessage(`Could not send. Call ${siteConfig.phoneDisplay} or email ${siteConfig.email}.`);
+      setMessage(
+        err instanceof Error && err.message
+          ? err.message
+          : `Could not send. Call ${siteConfig.phoneDisplay} or email ${siteConfig.email}.`,
+      );
     }
   }
 
@@ -61,6 +83,7 @@ export function ServiceInquiryForm({
         Project description
         <textarea name="message" rows={4} required />
       </label>
+      <TurnstileWidget onToken={onTurnstileToken} />
       {message ? (
         <p className={status === "ok" ? "philgen-service-inquiry__ok" : "philgen-service-inquiry__err"}>
           {message}

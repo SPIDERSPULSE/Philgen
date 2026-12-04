@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
+import {
+  ConvertCloseCta,
+  ConvertSection,
+} from "@/components/marketing/convert-sections";
 import { fallbackLocations, locationSlugs } from "@/lib/marketing-content";
 import { siteConfig } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
@@ -39,55 +42,75 @@ export default async function LocationCityPage({ params }: Props) {
   return (
     <>
       <PageHeader title={`Philgen in ${loc.city}`} crumb={loc.city} />
-      <AboveFoldCta
+
+      <ConvertSection
+        id="promise"
+        eyebrow={loc.city}
         title={`Construction support in ${loc.city}`}
-        body={loc.intro}
-        primaryHref="/contact"
-        primaryLabel="Start in this city"
-        secondaryHref="/estimator"
-        secondaryLabel="Estimate cost"
-      />
-      <div className="about">
-        <div className="container">
-          <p>
+      >
+        <p className="philgen-convert__lead text-center">{loc.intro}</p>
+        <div className="philgen-convert__cta-row text-center">
+          <Link className="btn" href="/contact">
+            Start in this city
+          </Link>
+          <Link className="btn philgen-btn-secondary" href="/estimator">
+            Estimate cost
+          </Link>
+        </div>
+      </ConvertSection>
+
+      <ConvertSection id="fit" eyebrow="Coverage" title="Local presence">
+        <div className="philgen-convert__card">
+          <p className="mb-1">
             <strong>NAP:</strong> {loc.nap_address}
           </p>
-          <p>
+          <p className="mb-0">
             National desk: {siteConfig.phoneDisplay} · {siteConfig.email}
           </p>
         </div>
-      </div>
-      <div className="service">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-4 mb-3">
-              <h3 style={{ color: "#030f27" }}>Site supervision</h3>
-              <p>
-                <Link href="/services/site-supervision">Oversight packages</Link>
+      </ConvertSection>
+
+      <ConvertSection id="delivery" eyebrow="Services" title="What we deliver here">
+        <div className="row">
+          <div className="col-md-4 mb-3">
+            <div className="philgen-convert__card">
+              <h3>Site supervision</h3>
+              <p className="mb-0">
+                <Link href="/services/supervision">Oversight packages</Link>
               </p>
             </div>
-            <div className="col-md-4 mb-3">
-              <h3 style={{ color: "#030f27" }}>Project management</h3>
-              <p>
+          </div>
+          <div className="col-md-4 mb-3">
+            <div className="philgen-convert__card">
+              <h3>Project management</h3>
+              <p className="mb-0">
                 <Link href="/services/project-management">Programme control</Link>
               </p>
             </div>
-            <div className="col-md-4 mb-3">
-              <h3 style={{ color: "#030f27" }}>Consultation</h3>
-              <p>
+          </div>
+          <div className="col-md-4 mb-3">
+            <div className="philgen-convert__card">
+              <h3>Consultation</h3>
+              <p className="mb-0">
                 <Link href="/services/consultation">Feasibility & costing</Link>
               </p>
             </div>
           </div>
         </div>
-      </div>
-      <div className="about" style={{ paddingBottom: 45 }}>
-        <div className="container text-center">
-          <Link className="btn" href="/locations">
-            All locations
-          </Link>
-        </div>
-      </div>
+      </ConvertSection>
+
+      <ConvertSection id="proof" eyebrow="Trust" title="Know before you commit">
+        <p className="text-center mb-0">
+          <Link href="/locations">All locations</Link> ·{" "}
+          <Link href="/projects">Our projects</Link> ·{" "}
+          <Link href="/guarantee">Guarantee</Link>
+        </p>
+      </ConvertSection>
+
+      <ConvertCloseCta
+        title={`Start your ${loc.city} project`}
+        body="Tell us the location, scope, and timeline — we reply with clear next steps."
+      />
     </>
   );
 }

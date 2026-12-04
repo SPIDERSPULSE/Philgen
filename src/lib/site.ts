@@ -1,3 +1,5 @@
+import { resolveServiceSlug } from "./service-urls";
+
 export const siteConfig = {
   name: "Philgen",
   legalName: "Philgen Constructions Ltd",
@@ -100,7 +102,7 @@ export const coreServices: readonly PhilgenService[] = [
     isCore: true,
   },
   {
-    slug: "site-supervision",
+    slug: "supervision",
     title: "Site Supervision",
     short: "On-site oversight, quality control, and progress tracking.",
     description:
@@ -132,7 +134,7 @@ export const coreServices: readonly PhilgenService[] = [
     isCore: true,
   },
   {
-    slug: "construction-renovation",
+    slug: "construction",
     title: "Construction & Renovation",
     short: "Build and renovate residential, commercial, and light industrial spaces.",
     description:
@@ -145,7 +147,7 @@ export const coreServices: readonly PhilgenService[] = [
     image: "/img/service-1.jpg",
   },
   {
-    slug: "architectural-structural-design",
+    slug: "design",
     title: "Architectural & Structural Design",
     short: "Plans, detailing, and structural thinking before you build.",
     description:
@@ -158,7 +160,7 @@ export const coreServices: readonly PhilgenService[] = [
     image: "/img/service-3.jpg",
   },
   {
-    slug: "interior-exterior-finishing",
+    slug: "finishing",
     title: "Interior & Exterior Finishing",
     short: "Premium finishes that last in Kenyan climate.",
     description:
@@ -171,7 +173,7 @@ export const coreServices: readonly PhilgenService[] = [
     image: "/img/service-4.jpg",
   },
   {
-    slug: "civil-structural-engineering",
+    slug: "civil",
     title: "Civil & Structural Engineering",
     short: "Infrastructure and structural coordination support.",
     description:
@@ -184,7 +186,7 @@ export const coreServices: readonly PhilgenService[] = [
     image: "/img/service-5.jpg",
   },
   {
-    slug: "landscaping-outdoor",
+    slug: "landscaping",
     title: "Landscaping & Outdoor Development",
     short: "Outdoor spaces, paving, and soft landscaping.",
     description:
@@ -197,7 +199,7 @@ export const coreServices: readonly PhilgenService[] = [
     image: "/img/service-6.jpg",
   },
   {
-    slug: "electrical-mechanical",
+    slug: "mep",
     title: "Electrical & Mechanical Installations",
     short: "Coordinated MEP installation oversight.",
     description:
@@ -225,7 +227,7 @@ export const coreServices: readonly PhilgenService[] = [
     image: "/img/service-2.jpg",
   },
   {
-    slug: "water-drainage",
+    slug: "drainage",
     title: "Water & Drainage Systems",
     short: "Drainage, sewer, and water system installation and remediation.",
     description:
@@ -240,7 +242,7 @@ export const coreServices: readonly PhilgenService[] = [
     image: "/img/service-5.jpg",
   },
   {
-    slug: "road-pavement",
+    slug: "roads",
     title: "Road & Pavement Works",
     short: "Access roads, driveways, and pavement finishing.",
     description:
@@ -253,7 +255,7 @@ export const coreServices: readonly PhilgenService[] = [
     image: "/img/service-6.jpg",
   },
   {
-    slug: "steel-fabrication",
+    slug: "steel",
     title: "Steel Fabrication",
     short: "Structural and architectural steel fabricated to site needs.",
     description:
@@ -276,7 +278,8 @@ export const showcaseServices = coreServices.map((s) => ({
 }));
 
 export function getServiceBySlug(slug: string) {
-  return coreServices.find((s) => s.slug === slug);
+  const canonical = resolveServiceSlug(slug);
+  return coreServices.find((s) => s.slug === canonical);
 }
 
 export type TeamPastProject = {
@@ -466,17 +469,20 @@ export const budgetRanges = [
 export const heroSlides = [
   {
     image: "/img/carousel-1.jpg",
-    eyebrow: "We Are Professional",
-    title: "For Your Dream Project",
+    eyebrow: "Philgen Constructions · Nairobi",
+    title: "Turn your dream project into reality",
+    body: "Engineer-led builds with clear quotes, weekly site proof, and one accountable team from first conversation to handover.",
   },
   {
     image: "/img/carousel-2.jpg",
-    eyebrow: "Professional Builder",
-    title: "We Build Your Home",
+    eyebrow: "Design · Build · Deliver",
+    title: "More than construction — we build what lasts",
+    body: "Residential, commercial, and industrial work planned in detail before ground is broken — then delivered on schedule.",
   },
   {
     image: "/img/carousel-3.jpg",
-    eyebrow: "We Are Trusted",
-    title: "For Your Dream Home",
+    eyebrow: "Trusted across Greater Nairobi",
+    title: "Craftsmanship with the accountability of a general contractor",
+    body: "Thoughtful planning, disciplined supervision, and finishing that still looks sharp years later.",
   },
 ] as const;

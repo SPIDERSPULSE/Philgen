@@ -27,6 +27,27 @@ npm run dev
 
 Push to `master` on this repository. Vercel project `phillgen` deploys production to **philgen.vercel.app**.
 
+## Keep-alive cron (Supabase Free pause prevention)
+
+Free Supabase projects pause after ~7 days of low DB activity. Philgen uses two layers:
+
+1. **Vercel Cron** — `GET /api/cron/keep-alive` daily at 03:00 UTC (`vercel.json`)
+2. **Supabase pg_cron** — `philgen-keepalive` every 12 hours writing to `philgen_keepalive`
+
+Required env (local + Vercel):
+
+```bash
+CRON_SECRET=…   # same value Vercel Cron sends as Authorization: Bearer …
+```
+
+Manual ping:
+
+```bash
+npm run cron:keep-alive
+```
+
+SQL lives in `supabase/migrations/20260303_philgen_keepalive*.sql`.
+
 ## Branches
 
 | Branch | Purpose |
