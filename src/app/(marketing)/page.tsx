@@ -16,16 +16,17 @@ import {
   homeTransformations,
   homeTrustMarquee,
 } from "@/lib/home-content";
+import { resolveBlogCoverImage } from "@/lib/blog-images";
+import { getTeamMembersView } from "@/lib/team";
 import {
   showcaseServices,
   siteConfig,
-  teamMembers,
 } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function HomePage() {
   const supabase = await createClient();
-  const [{ data: dbTestimonials }, { data: blogPosts }] = await Promise.all([
+  const [{ data: dbTestimonials }, { data: blogPosts }, teamMembers] = await Promise.all([
     supabase
       .from("philgen_testimonials")
       .select("id, client_name, quote")
@@ -37,6 +38,7 @@ export default async function HomePage() {
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .limit(6),
+    getTeamMembersView(),
   ]);
 
   const testimonials =
@@ -82,7 +84,7 @@ export default async function HomePage() {
     blogPosts && blogPosts.length > 0
       ? blogPosts.map((p) => ({
           href: `/blog/${p.slug}`,
-          img: p.cover_image || "/img/blog-1.jpg",
+          img: resolveBlogCoverImage(p.cover_image, p.slug),
           title: p.title,
           body: p.excerpt || "",
           category: p.category || "Insights",
@@ -532,9 +534,14 @@ export default async function HomePage() {
                   over both — so the build stays predictable.
                 </blockquote>
                 <div className="philgen-home-quote__person">
-                  <TeamMemberPhoto src={founder.image} alt={founder.name} />
+                  <TeamMemberPhoto
+                    src={founder.image}
+                    fallback={founder.imageFallback}
+                    alt={founder.name}
+                  />
                   <div>
                     <strong>{founder.name}</strong>
+                    {founder.title ? <span>{founder.title}</span> : null}
                     <span>{founder.role}</span>
                   </div>
                 </div>
@@ -608,6 +615,9 @@ export default async function HomePage() {
                   </div>
                   <div className="philgen-team-card__body">
                     <h2>{member.name}</h2>
+                    {"title" in member && member.title ? (
+                      <p className="philgen-team-card__title">{member.title}</p>
+                    ) : null}
                     <p>{member.role}</p>
                     <span className="philgen-team-card__cta">
                       View profile <i className="fas fa-arrow-right" aria-hidden />

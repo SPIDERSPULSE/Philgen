@@ -5,8 +5,10 @@ import {
   ConvertCloseCta,
   ConvertSection,
 } from "@/components/marketing/convert-sections";
+import { SocialLinks } from "@/components/marketing/social-links";
 import { TeamMemberPhoto } from "@/components/marketing/team-member-photo";
-import { siteConfig, teamMembers } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
+import { getTeamMembersView } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: "Our Team",
@@ -14,7 +16,9 @@ export const metadata: Metadata = {
     "Meet Philgen’s project leads and learn how our specialist ground team supports every build.",
 };
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const members = await getTeamMembersView();
+
   return (
     <>
       <PageHeader title="Our Team" />
@@ -39,12 +43,12 @@ export default function TeamPage() {
           className="text-center mb-4"
           style={{ maxWidth: 720, margin: "0 auto 1.5rem" }}
         >
-          Civil engineering diplomas (Class of 2022) and hands-on site
-          experience — trades, drainage, maintenance, and related works deployed
-          per job without bloating overhead.
+          Practicing civil &amp; structural engineering leadership with hands-on site
+          experience — trades, drainage, maintenance, surveys, BQs, and related works
+          deployed per job without bloating overhead.
         </p>
         <div className="row justify-content-center team">
-          {teamMembers.map((member) => (
+          {members.map((member) => (
             <div className="col-lg-4 col-md-6" key={member.slug}>
               <Link
                 href={`/team/${member.slug}`}
@@ -60,10 +64,14 @@ export default function TeamPage() {
                   </div>
                   <div className="team-text">
                     <h2>{member.name}</h2>
+                    {member.title ? <p className="philgen-team-card__title">{member.title}</p> : null}
                     <p>{member.role}</p>
                   </div>
                 </div>
               </Link>
+              <div className="text-center mt-3">
+                <SocialLinks className="philgen-team-socials" social={member.social} />
+              </div>
               <p className="text-center mt-3 px-3">{member.bio}</p>
               <p className="text-center">
                 <Link href={`/team/${member.slug}`} className="philgen-team-view-profile">
@@ -78,23 +86,15 @@ export default function TeamPage() {
       <ConvertSection id="delivery" eyebrow="Ground team" title="How specialists plug in">
         <ul className="philgen-convert__list">
           <li>Named project lead on every supervision or PM package</li>
-          <li>Licensed trades for MEP, steel, drainage, and finishing when needed</li>
-          <li>Weekly reporting and snag tracking through handover</li>
+          <li>Specialists engaged by skill for the active phase only</li>
+          <li>Weekly photo reports and clear escalation paths</li>
+          <li>Quality and safety checkpoints before handover</li>
         </ul>
       </ConvertSection>
 
-      <ConvertSection id="proof" eyebrow="Proof" title="See how we work">
-        <p className="text-center mb-0">
-          <Link href="/process">Our process</Link> ·{" "}
-          <Link href="/projects/site-reports">Site reports</Link> ·{" "}
-          <Link href="/guarantee">Guarantee</Link> ·{" "}
-          <Link href="/careers">Careers</Link>
-        </p>
-      </ConvertSection>
-
       <ConvertCloseCta
-        title="Talk to a project lead"
-        body="Share location, scope, and timing — we reply with clear next steps."
+        title="Want to meet a lead before you commit?"
+        body="Book a short call — we’ll map scope, timeline, and the right engineer for your site."
       />
     </>
   );

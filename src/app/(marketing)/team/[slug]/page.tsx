@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/marketing/page-header";
+import { SocialLinks } from "@/components/marketing/social-links";
 import { TeamMemberPhoto } from "@/components/marketing/team-member-photo";
-import { getTeamMemberBySlug, siteConfig, teamMembers } from "@/lib/site";
+import { siteConfig, teamMembers } from "@/lib/site";
+import { getTeamMemberViewBySlug, getTeamMembersView } from "@/lib/team";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,12 +15,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const member = getTeamMemberBySlug(slug);
+  const member = await getTeamMemberViewBySlug(slug);
   if (!member) {
     return { title: "Team member" };
   }
   return {
-    title: `${member.name} · ${member.role}`,
+    title: `${member.name} · ${member.title || member.role}`,
     description: `${member.headline} ${member.bio}`,
     alternates: { canonical: `/team/${slug}` },
     openGraph: {
@@ -31,19 +33,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function TeamMemberPage({ params }: Props) {
   const { slug } = await params;
-  const member = getTeamMemberBySlug(slug);
+  const member = await getTeamMemberViewBySlug(slug);
   if (!member) notFound();
+  const others = (await getTeamMembersView()).filter((m) => m.slug !== slug);
 
   const personLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: member.name,
-    jobTitle: member.role,
+    jobTitle: member.title || member.role,
     worksFor: {
       "@type": "Organization",
       name: siteConfig.legalName,
     },
     knowsLanguage: member.languages,
+    sameAs: Object.values(member.social).filter(Boolean),
   };
 
   return (
@@ -74,6 +78,9 @@ export default async function TeamMemberPage({ params }: Props) {
                 <h2>{member.name}</h2>
               </div>
               <div className="about-text">
+                {member.title ? (
+                  <p className="philgen-team-title">{member.title}</p>
+                ) : null}
                 <p
                   style={{
                     color: "#fdbe33",
@@ -93,6 +100,10 @@ export default async function TeamMemberPage({ params }: Props) {
                   <i className="flaticon-worker" style={{ marginRight: 8 }} />
                   <strong>Engineering focus:</strong> {member.engineeringFocus}
                 </p>
+                <div className="philgen-team-social-block">
+                  <p className="philgen-team-social-block__label">Connect with {member.name.split(" ")[0]}</p>
+                  <SocialLinks className="philgen-team-socials" social={member.social} />
+                </div>
                 <p className="philgen-service-trust">
                   <i className="fas fa-clock" style={{ marginRight: 6 }} />
                   {siteConfig.responseTime}
@@ -247,6 +258,23 @@ export default async function TeamMemberPage({ params }: Props) {
               </blockquote>
             </div>
           </div>
+          {others.length > 0 ? (
+            <div className="philgen-team-others">
+              <h3>Also on the delivery team</h3>
+              <div className="philgen-team-others__row">
+                {others.map((o) => (
+                  <Link key={o.slug} href={`/team/${o.slug}`} className="philgen-team-others__card">
+                    <TeamMemberPhoto
+                      src={o.image}
+                      fallback={o.imageFallback}
+                      alt={o.name}
+                    />
+                    <span>{o.name}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
           <div className="text-center philgen-service-cta-row justify-content-center">
             <Link
               className="btn"

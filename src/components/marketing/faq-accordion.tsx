@@ -41,21 +41,34 @@ export function FaqAccordion() {
           </div>
 
           <aside className="philgen-home-faq__aside">
-            <p className="philgen-home-faq__aside-eyebrow">Still have questions?</p>
-            <h3>Our estimating team is ready to help.</h3>
-            <p>
-              Not answered here? Tell us the location and scope — we reply within{" "}
-              {siteConfig.responseTime.toLowerCase().replace(/\.$/, "")}.
-            </p>
-            <Link className="btn philgen-home-faq__aside-btn" href="/contact">
-              Contact our team
-            </Link>
-            <a className="philgen-home-faq__aside-link" href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>
-              <i className="fas fa-phone-alt" aria-hidden /> {siteConfig.phoneDisplay}
-            </a>
-            <Link className="philgen-home-faq__aside-link" href="/estimator">
-              <i className="fas fa-calculator" aria-hidden /> Try the cost estimator
-            </Link>
+            <div className="philgen-home-faq__visual">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/img/about.jpg"
+                alt=""
+                className="philgen-home-faq__blend"
+              />
+            </div>
+            <div className="philgen-home-faq__aside-card">
+              <p className="philgen-home-faq__aside-eyebrow">Still have questions?</p>
+              <h3>Our estimating team is ready to help.</h3>
+              <p>
+                Not answered here? Tell us the location and scope — we reply within{" "}
+                {siteConfig.responseTime.toLowerCase().replace(/\.$/, "")}.
+              </p>
+              <Link className="btn philgen-home-faq__aside-btn" href="/contact">
+                Contact our team
+              </Link>
+              <a
+                className="philgen-home-faq__aside-link"
+                href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+              >
+                <i className="fas fa-phone-alt" aria-hidden /> {siteConfig.phoneDisplay}
+              </a>
+              <Link className="philgen-home-faq__aside-link" href="/estimator">
+                <i className="fas fa-calculator" aria-hidden /> Try the cost estimator
+              </Link>
+            </div>
           </aside>
         </div>
       </div>

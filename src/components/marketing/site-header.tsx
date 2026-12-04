@@ -59,7 +59,6 @@ export function SiteHeader() {
     return () => document.body.classList.remove("philgen-menu-open");
   }, [open]);
 
-  // Home hero: transparent over carousel until scroll; all other pages keep sticky brand bar.
   const overHero = pathname === "/" && !scrolled;
   const nav = mainNav as readonly NavItem[];
 
@@ -172,8 +171,8 @@ export function SiteHeader() {
       </div>
 
       <div
-        className={`nav-bar${
-          overHero ? " philgen-nav--over-hero" : " nav-sticky philgen-nav--solid"
+        className={`nav-bar philgen-nav-fixed${
+          overHero ? " philgen-nav--over-hero" : " philgen-nav--solid"
         }`}
       >
         <div className="container-fluid philgen-nav-shell">
@@ -208,25 +207,23 @@ export function SiteHeader() {
             </div>
 
             <div className="philgen-desktop-nav">
-              <div className="philgen-desktop-nav__bar">
-                <div className="philgen-desktop-nav__brand">
-                  <BrandMark compact showTagline={false} />
-                </div>
-                <div className="philgen-desktop-nav__actions">
-                  <SocialLinks className="philgen-header-social" />
-                  <div className="philgen-cta-cluster">
-                    <HeaderAuthLinks
-                      onNavigate={() => setOpen(false)}
-                      variant="parallelogram"
-                    />
-                    <Link className="btn philgen-header-cta" href="/contact">
-                      Get A Quote
-                    </Link>
-                  </div>
-                </div>
+              <div className="philgen-desktop-nav__brand">
+                <BrandMark compact showTagline={false} />
               </div>
               <div className="navbar-nav philgen-desktop-nav__links">
                 {navLinks(false)}
+              </div>
+              <div className="philgen-desktop-nav__actions">
+                <SocialLinks className="philgen-header-social" />
+                <div className="philgen-cta-cluster">
+                  <HeaderAuthLinks
+                    onNavigate={() => setOpen(false)}
+                    variant="parallelogram"
+                  />
+                  <Link className="btn philgen-header-cta" href="/contact">
+                    Get A Quote
+                  </Link>
+                </div>
               </div>
             </div>
 

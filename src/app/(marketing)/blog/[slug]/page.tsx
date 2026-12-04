@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/marketing/page-header";
+import { resolveBlogCoverImage } from "@/lib/blog-images";
 import { siteConfig } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return { title: "Article" };
   const title = data.meta_title || data.title;
   const description = data.meta_description || data.excerpt || siteConfig.description;
-  const image = data.cover_image || "/og.jpg";
+  const image = resolveBlogCoverImage(data.cover_image, slug);
   return {
     title,
     description,
@@ -64,12 +65,10 @@ export default async function BlogPostPage({ params }: Props) {
       <PageHeader title={post.title} crumb="Blog" />
       <article className="philgen-post print-friendly">
         <div className="container philgen-post__shell">
-          {post.cover_image ? (
-            <div className="philgen-post__hero">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.cover_image} alt="" />
-            </div>
-          ) : null}
+          <div className="philgen-post__hero">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={resolveBlogCoverImage(post.cover_image, post.slug)} alt="" />
+          </div>
 
           <header className="philgen-post__header">
             <div className="philgen-post__meta">

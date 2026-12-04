@@ -5917,3 +5917,254 @@ html[data-philgen-font-size="lg"] .philgen-template {
 .philgen-home-lead__msg.is-err {
   color: #b42318;
 }
+
+/* —— Fixed stylish header (desktop + mobile) —— */
+.philgen-template .nav-bar.philgen-nav-fixed {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  width: 100%;
+  margin: 0;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+@media (min-width: 992px) {
+  .philgen-template .top-bar {
+    position: relative;
+    z-index: 1040;
+  }
+
+  .philgen-template {
+    padding-top: 0;
+  }
+
+  .philgen-template .nav-bar.philgen-nav-fixed {
+    top: 0;
+  }
+
+  .philgen-template body,
+  body.philgen-template {
+    padding-top: 0;
+  }
+
+  /* Reserve space under fixed nav on non-home pages */
+  .philgen-template .page-header {
+    padding-top: calc(78px + 1.5rem) !important;
+  }
+
+  .philgen-desktop-nav {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: minmax(140px, 200px) minmax(0, 1fr) minmax(240px, auto);
+    align-items: center;
+    gap: 12px 16px;
+    padding: 8px 4px !important;
+  }
+
+  .philgen-desktop-nav__brand {
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .philgen-desktop-nav__links {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center !important;
+    gap: 2px;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .philgen-desktop-nav__actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .philgen-desktop-nav__bar {
+    display: none !important;
+  }
+
+  .philgen-header-social {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    margin: 0 !important;
+  }
+
+  .philgen-header-social a {
+    width: 30px !important;
+    height: 30px !important;
+    flex: 0 0 30px;
+    font-size: 12px;
+  }
+
+  .philgen-template .nav-bar.philgen-nav--over-hero .philgen-navbar-frame {
+    background: linear-gradient(
+      180deg,
+      rgba(3, 15, 39, 0.88) 0%,
+      rgba(3, 15, 39, 0.55) 70%,
+      rgba(3, 15, 39, 0.2) 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(8px);
+  }
+
+  .philgen-template .nav-bar.philgen-nav--solid .philgen-navbar-frame {
+    background: rgba(3, 15, 39, 0.97) !important;
+    border: 1px solid rgba(253, 190, 51, 0.28);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  }
+
+  .philgen-template .philgen-navbar-frame {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 6px 18px !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .philgen-template .nav-bar.philgen-nav-fixed {
+    position: fixed !important;
+  }
+
+  .philgen-template .page-header {
+    padding-top: calc(56px + 1.25rem) !important;
+  }
+
+  .philgen-template .philgen-hero {
+    padding-top: 56px;
+  }
+}
+
+/* Homepage FAQ section 6 — blend image panel, no flat dark bg */
+.philgen-home-faq {
+  background: transparent !important;
+  padding: 48px 0;
+}
+
+.philgen-home-faq__aside {
+  position: relative;
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: hidden;
+  min-height: 420px;
+  border: 1px solid rgba(3, 15, 39, 0.08);
+}
+
+.philgen-home-faq__visual {
+  position: absolute;
+  inset: 0;
+}
+
+.philgen-home-faq__blend {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1.06);
+  filter: saturate(1.05) contrast(1.02);
+  mix-blend-mode: normal;
+}
+
+.philgen-home-faq__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 15, 39, 0.15) 0%,
+    rgba(3, 15, 39, 0.72) 55%,
+    rgba(3, 15, 39, 0.88) 100%
+  );
+}
+
+.philgen-home-faq__aside-card {
+  position: relative;
+  z-index: 1;
+  padding: 28px 22px;
+  color: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 420px;
+}
+
+.philgen-home-faq__aside-card h3,
+.philgen-home-faq__aside-card p {
+  color: inherit;
+}
+
+.philgen-team-title,
+.philgen-team-card__title {
+  color: #c48a00 !important;
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px !important;
+}
+
+.philgen-team-social-block {
+  margin: 14px 0 10px;
+}
+
+.philgen-team-social-block__label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.philgen-team-socials {
+  justify-content: flex-start !important;
+}
+
+.philgen-team-others {
+  margin: 28px 0 12px;
+  text-align: center;
+}
+
+.philgen-team-others h3 {
+  margin-bottom: 14px;
+}
+
+.philgen-team-others__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.philgen-team-others__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #030f27;
+  font-weight: 700;
+}
+
+.philgen-team-others__card img {
+  width: 72px !important;
+  height: 72px !important;
+  object-fit: cover !important;
+  border-radius: 50%;
+  border: 2px solid #fdbe33;
+}

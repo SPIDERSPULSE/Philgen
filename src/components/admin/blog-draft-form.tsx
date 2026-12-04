@@ -28,14 +28,21 @@ export function BlogDraftForm({ compact }: { compact?: boolean }) {
     const title = String(form.get("title"));
     const slugInput = String(form.get("slug") || "");
     const supabase = createClient();
+    const slug = slugInput || slugify(title);
+    const coverInput = String(form.get("cover_image") || "").trim();
+    const coverFallback =
+      ["/img/blog-1.jpg", "/img/blog-2.jpg", "/img/blog-3.jpg"][
+        Math.abs(slug.split("").reduce((a, c) => a + c.charCodeAt(0), 0)) % 3
+      ]!;
     const { error: insertError } = await supabase.from("philgen_blog_posts").insert({
       title,
-      slug: slugInput || slugify(title),
+      slug,
       content: String(form.get("content") || ""),
       excerpt: String(form.get("excerpt") || ""),
       meta_title: String(form.get("meta_title") || title),
       meta_description: String(form.get("meta_description") || ""),
       focus_keyword: String(form.get("focus_keyword") || ""),
+      cover_image: coverInput || coverFallback,
       status: String(form.get("status") || "draft"),
     });
     setLoading(false);
@@ -73,6 +80,14 @@ export function BlogDraftForm({ compact }: { compact?: boolean }) {
       <div>
         <Label htmlFor="excerpt">Excerpt</Label>
         <Textarea id="excerpt" name="excerpt" rows={2} />
+      </div>
+      <div>
+        <Label htmlFor="cover_image">Cover image URL</Label>
+        <Input
+          id="cover_image"
+          name="cover_image"
+          placeholder="/img/blog-1.jpg (auto if empty)"
+        />
       </div>
       <div>
         <Label htmlFor="content">Content</Label>

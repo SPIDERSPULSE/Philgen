@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { BlogPagination } from "@/components/marketing/blog-pagination";
 import { PageHeader } from "@/components/marketing/page-header";
+import { resolveBlogCoverImage } from "@/lib/blog-images";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -65,7 +66,7 @@ export default async function BlogPage({ searchParams }: Props) {
                       <Link href={`/blog/${post.slug}`} className="philgen-blog-preview__media">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={post.cover_image || "/img/blog-1.jpg"}
+                          src={resolveBlogCoverImage(post.cover_image, post.slug)}
                           alt=""
                         />
                         <span className="philgen-blog-preview__badge">

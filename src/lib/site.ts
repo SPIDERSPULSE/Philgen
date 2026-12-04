@@ -315,13 +315,20 @@ export const teamMembers: readonly TeamMember[] = [
   {
     slug: "phillip-kihara",
     name: "Phillip Kihara",
-    role: "Founding Engineer · CEO & Delivery Lead",
-    image: "/img/user.jpg",
+    role: "Practicing Civil & Structural Engineer · CEO & Delivery Lead",
+    image: "/img/team/phillip.jpg",
+    imageFallback: "/img/user.jpg",
     bio: "Owns client relationships, scope clarity, and end-to-end delivery accountability from first call to handover.",
     headline: "Engineer-led delivery with one accountable lead on every engagement.",
     engineeringFocus:
-      "Client-facing project leadership, construction programming, cost-aware scope design, and coordination between owners, specialists, and site teams across Greater Nairobi.",
+      "Civil & structural design leadership, architectural coordination, surveys and BQs, soil investigation liaison, road works programming, and end-to-end delivery across Greater Nairobi.",
     capabilities: [
+      "Structural design & detailing",
+      "Architectural design coordination",
+      "Topographical & building surveys",
+      "Bills of Quantities (BQ) preparation & review",
+      "Soil tests & geotechnical liaison",
+      "Road works, pavement & access design support",
       "Construction consultation & feasibility",
       "End-to-end project management",
       "Budget tracking & transparent client updates",
@@ -371,7 +378,7 @@ export const teamMembers: readonly TeamMember[] = [
   {
     slug: "gideon-matito",
     name: "Gideon Matito",
-    role: "Co-Founding Engineer · Site & Programme Lead",
+    role: "Practicing Civil Engineer · Site & Programme Lead",
     image: "/img/team/gideon.jpg",
     imageFallback: "/img/team-4.jpg",
     bio: "Runs site programmes, specialist rosters, and quality checkpoints so every trade moves in step.",

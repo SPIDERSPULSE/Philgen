@@ -15,6 +15,7 @@ const links = [
   { href: "/admin/canned-replies", label: "Canned replies" },
   { href: "/admin/services", label: "Services" },
   { href: "/admin/content", label: "Content" },
+  { href: "/admin/team", label: "Team" },
   { href: "/admin/blog", label: "Blog" },
   { href: "/admin/blog/calendar", label: "Blog calendar" },
   { href: "/admin/media", label: "Media" },

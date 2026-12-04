@@ -6,14 +6,16 @@ import {
   ConvertCloseCta,
   ConvertSection,
 } from "@/components/marketing/convert-sections";
-import { siteConfig, teamMembers } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
+import { getTeamMembersView } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: "About",
   description: "About PhilGen Constructions — experience, values, and team.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const teamMembers = await getTeamMembersView();
   return (
     <>
       <PageHeader title="About Us" crumb="About" />
@@ -118,6 +120,7 @@ export default function AboutPage() {
                 </div>
                 <div className="team-text">
                   <h2>{member.name}</h2>
+                  {member.title ? <p className="philgen-team-card__title">{member.title}</p> : null}
                   <p>{member.role}</p>
                 </div>
               </div>
