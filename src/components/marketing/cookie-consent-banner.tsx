@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "philgen_cookie_consent";
-const AUTO_MS = 5000;
 
 export function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
-  const interacted = useRef(false);
 
   useEffect(() => {
     try {
@@ -19,14 +17,6 @@ export function CookieConsentBanner() {
       setVisible(true);
     }
   }, []);
-
-  useEffect(() => {
-    if (!visible) return;
-    const timer = window.setTimeout(() => {
-      if (!interacted.current) setVisible(false);
-    }, AUTO_MS);
-    return () => window.clearTimeout(timer);
-  }, [visible]);
 
   function accept() {
     try {
@@ -44,9 +34,6 @@ export function CookieConsentBanner() {
       className="philgen-cookie-banner"
       role="dialog"
       aria-label="Cookie consent"
-      onPointerDown={() => {
-        interacted.current = true;
-      }}
     >
       <p>
         We use cookies and similar tech to run this site and improve your

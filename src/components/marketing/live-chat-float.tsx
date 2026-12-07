@@ -1,18 +1,20 @@
 "use client";
 
-import Link from "next/link";
+import { siteConfig } from "@/lib/site";
 
-/** Live chat — left stack, above Get a Quote. */
+/** One-tap call float — high-converting for mobile visitors. */
 export function LiveChatFloat() {
+  const telHref = `tel:${siteConfig.phone.replace(/[\s-]/g, "")}`;
+
   return (
-    <Link
-      href="/contact?intent=chat"
-      className="philgen-livechat-float"
-      aria-label="Start live chat"
-      title="Live chat"
+    <a
+      href={telHref}
+      className="philgen-livechat-float philgen-call-float"
+      aria-label={`Call Philgen at ${siteConfig.phoneDisplay}`}
+      title={`Call ${siteConfig.phoneDisplay}`}
     >
-      <i className="fas fa-comments" aria-hidden />
-      <span className="philgen-livechat-float__label">Chat</span>
-    </Link>
+      <i className="fas fa-phone-alt" aria-hidden />
+      <span className="philgen-livechat-float__label">Call</span>
+    </a>
   );
 }

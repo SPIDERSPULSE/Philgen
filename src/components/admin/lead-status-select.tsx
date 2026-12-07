@@ -16,7 +16,14 @@ export function LeadStatusSelect({
 
   async function onChange(value: string) {
     const supabase = createClient();
-    await supabase.from("philgen_leads").update({ status: value }).eq("id", id);
+    const { error } = await supabase
+      .from("philgen_leads")
+      .update({ status: value })
+      .eq("id", id);
+    if (error) {
+      window.alert(`Could not update status: ${error.message}`);
+      return;
+    }
     router.refresh();
   }
 

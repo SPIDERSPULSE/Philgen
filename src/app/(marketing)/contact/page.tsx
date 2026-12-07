@@ -7,30 +7,70 @@ import {
 } from "@/components/marketing/convert-sections";
 import { ContactForm } from "@/components/forms/contact-form";
 import { siteConfig } from "@/lib/site";
+import { whatsappHref } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Contact PhilGen Constructions for a quote or consultation.",
 };
 
+const telHref = `tel:${siteConfig.phone.replace(/[\s-]/g, "")}`;
+
+const intentCopy: Record<
+  string,
+  { title: string; lead: string; formTitle: string }
+> = {
+  quote: {
+    title: "Request a free quote",
+    lead: `Share the location, scope, and timeline — ${siteConfig.responseTime}`,
+    formTitle: "Project details",
+  },
+  "site-visit": {
+    title: "Book a site visit",
+    lead: `Tell us when and where — ${siteConfig.responseTime}`,
+    formTitle: "Site visit details",
+  },
+  chat: {
+    title: "Ask Philgen a question",
+    lead: `Message the team — ${siteConfig.responseTime} Or WhatsApp us now for a faster reply.`,
+    formTitle: "Your question",
+  },
+};
+
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ service?: string; intent?: string }>;
 }) {
-  const { service } = await searchParams;
+  const { service, intent: rawIntent } = await searchParams;
+  const intent = rawIntent?.trim().toLowerCase() || undefined;
+  const copy = (intent && intentCopy[intent]) || {
+    title: "For any query",
+    lead: `Tell us the location, scope, and timeline — ${siteConfig.responseTime}`,
+    formTitle: "Send your details",
+  };
 
   return (
     <>
       <PageHeader title="Contact Us" />
 
-      <ConvertSection id="promise" eyebrow="Contact" title="For any query">
-        <p className="philgen-convert__lead text-center">
-          Tell us the location, scope, and timeline — {siteConfig.responseTime}.
-        </p>
+      <ConvertSection id="promise" eyebrow="Contact" title={copy.title}>
+        <p className="philgen-convert__lead text-center">{copy.lead}</p>
         <div className="philgen-convert__cta-row text-center">
-          <a className="btn" href={`tel:${siteConfig.phone}`}>
+          <a className="btn" href={telHref}>
             Call {siteConfig.phoneDisplay}
+          </a>
+          <a
+            className="btn philgen-btn-secondary"
+            href={whatsappHref(
+              intent === "site-visit"
+                ? "Hi Philgen — I’d like to book a site visit."
+                : "Hi Philgen — I’d like a quote for my project.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp us
           </a>
           <Link className="btn philgen-btn-secondary" href="/estimator">
             Estimate cost
@@ -46,7 +86,7 @@ export default async function ContactPage({
         </ul>
       </ConvertSection>
 
-      <ConvertSection id="delivery" eyebrow="Form" title="Send your details">
+      <ConvertSection id="delivery" eyebrow="Form" title={copy.formTitle}>
         <div className="contact">
           <div className="row">
             <div className="col-md-6">
@@ -62,14 +102,18 @@ export default async function ContactPage({
                   <i className="flaticon-call" />
                   <div className="contact-text">
                     <h2>Phone</h2>
-                    <p>{siteConfig.phoneDisplay}</p>
+                    <p>
+                      <a href={telHref}>{siteConfig.phoneDisplay}</a>
+                    </p>
                   </div>
                 </div>
                 <div className="contact-item">
                   <i className="flaticon-send-mail" />
                   <div className="contact-text">
                     <h2>Email</h2>
-                    <p>{siteConfig.email}</p>
+                    <p>
+                      <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                    </p>
                   </div>
                 </div>
                 <div className="contact-item">
@@ -83,7 +127,7 @@ export default async function ContactPage({
             </div>
             <div className="col-md-6">
               <div className="contact-form">
-                <ContactForm defaultService={service} />
+                <ContactForm defaultService={service} intent={intent} />
               </div>
             </div>
           </div>

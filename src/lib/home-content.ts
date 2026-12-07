@@ -24,9 +24,9 @@ export const homeAudiencePaths = [
   },
   {
     href: "/for-developers",
-    label: "For developers",
+    label: "For developers & investors",
     title: "Programme discipline for multi-unit sites",
-    body: "Pre-construction clarity, supervision depth, and handover documentation you can scale.",
+    body: "Pre-construction clarity, supervision depth, and handover documentation you can scale — including investor-ready reporting.",
     icon: "fa-city",
   },
 ] as const;

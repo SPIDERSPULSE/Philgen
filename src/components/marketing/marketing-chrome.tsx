@@ -10,7 +10,7 @@ import { WelcomeOverlay } from "@/components/marketing/welcome-overlay";
 import { WhatsAppFloat } from "@/components/marketing/whatsapp-float";
 
 /**
- * Left: live chat above Get a Quote.
+ * Left: Call + Get a Quote.
  * Right: back-to-top above WhatsApp.
  */
 export function MarketingChrome() {

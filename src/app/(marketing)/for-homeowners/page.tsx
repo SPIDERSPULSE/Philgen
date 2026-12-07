@@ -26,11 +26,14 @@ export default function ForHomeownersPage() {
           budgets visible — even when you cannot be on site every day.
         </p>
         <div className="philgen-convert__cta-row">
-          <Link className="btn" href="/estimator">
+          <Link className="btn" href="/contact?intent=quote">
+            Get a free quote
+          </Link>
+          <Link className="btn philgen-btn-secondary" href="/estimator">
             Estimate cost
           </Link>
-          <Link className="btn philgen-btn-secondary" href="/contact">
-            Get quote
+          <Link className="btn philgen-btn-secondary" href="/contact?intent=site-visit">
+            Book a site visit
           </Link>
         </div>
       </ConvertSection>
@@ -112,6 +115,10 @@ export default function ForHomeownersPage() {
       <ConvertCloseCta
         title="Tell us about your home project"
         body="Share location, scope, and timing — we reply with a clear next step."
+        primaryHref="/contact?intent=quote"
+        primaryLabel="Get a free quote"
+        secondaryHref="/contact?intent=site-visit"
+        secondaryLabel="Book a site visit"
       />
     </>
   );

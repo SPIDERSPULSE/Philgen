@@ -56,8 +56,8 @@ export function FaqAccordion() {
                 Not answered here? Tell us the location and scope — we reply within{" "}
                 {siteConfig.responseTime.toLowerCase().replace(/\.$/, "")}.
               </p>
-              <Link className="btn philgen-home-faq__aside-btn" href="/contact">
-                Contact our team
+              <Link className="btn philgen-home-faq__aside-btn" href="/contact?intent=quote">
+                Get a free quote
               </Link>
               <a
                 className="philgen-home-faq__aside-link"

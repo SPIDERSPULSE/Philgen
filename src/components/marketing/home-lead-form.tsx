@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { siteConfig } from "@/lib/site";
 
@@ -10,6 +11,7 @@ const turnstileEnabled = Boolean(
 
 /** Compact homepage close-form (Ferrovant-style). */
 export function HomeLeadForm() {
+  const router = useRouter();
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [message, setMessage] = useState("");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
@@ -36,7 +38,7 @@ export function HomeLeadForm() {
           email: form.get("email"),
           phone: form.get("phone") || "",
           message: form.get("message"),
-          service_interested: "general",
+          service_interested: "Other / not sure",
           budget_range: "Not sure yet",
           source: "homepage-close",
           cf_turnstile_response: turnstileToken ?? undefined,
@@ -44,10 +46,9 @@ export function HomeLeadForm() {
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || "Failed");
-      setStatus("ok");
-      setMessage("Thanks — we respond within 24 hours.");
       e.currentTarget.reset();
       setTurnstileToken(null);
+      router.push("/thank-you?from=home");
     } catch (err) {
       setStatus("err");
       setMessage(
@@ -61,7 +62,7 @@ export function HomeLeadForm() {
   return (
     <form className="philgen-home-lead" onSubmit={onSubmit}>
       <h3>Tell us about your project</h3>
-      <p className="philgen-home-lead__promise">{siteConfig.responseTime}</p>
+      <p className="philgen-home-lead__promise">{siteConfig.responseTime} No obligation.</p>
       <label>
         Name
         <input name="name" required autoComplete="name" />
@@ -78,9 +79,9 @@ export function HomeLeadForm() {
         Project notes
         <textarea name="message" rows={3} required placeholder="Location, scope, timeline…" />
       </label>
-      <TurnstileWidget onToken={onTurnstileToken} />
+      {turnstileEnabled ? <TurnstileWidget onToken={onTurnstileToken} /> : null}
       <button type="submit" className="btn" disabled={status === "loading"}>
-        {status === "loading" ? "Sending…" : "Request a quote"}
+        {status === "loading" ? "Sending…" : "Get my free quote"}
       </button>
       {message ? (
         <p className={`philgen-home-lead__msg${status === "err" ? " is-err" : ""}`} role="status">

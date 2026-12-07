@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
-import { budgetRanges, coreServices } from "@/lib/site";
+import { budgetRanges, coreServices, siteConfig } from "@/lib/site";
 
 const turnstileEnabled = Boolean(
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim(),
@@ -22,7 +23,35 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
-export function ContactForm({ defaultService }: { defaultService?: string }) {
+function resolveServiceOption(raw?: string) {
+  if (!raw?.trim()) return "";
+  const value = raw.trim();
+  const bySlug = coreServices.find((s) => s.slug === value);
+  if (bySlug) return bySlug.title;
+  const byTitle = coreServices.find(
+    (s) => s.title.toLowerCase() === value.toLowerCase(),
+  );
+  if (byTitle) return byTitle.title;
+  if (value.toLowerCase() === "other" || value.toLowerCase() === "other / not sure") {
+    return "Other / not sure";
+  }
+  return value;
+}
+
+const intentPlaceholders: Record<string, string> = {
+  quote: "Location, scope, timeline, and any drawings you already have…",
+  "site-visit": "Preferred visit window, site location, and what you want reviewed…",
+  chat: "Ask anything — budget questions, timing, or how we work…",
+};
+
+export function ContactForm({
+  defaultService,
+  intent,
+}: {
+  defaultService?: string;
+  intent?: string;
+}) {
+  const router = useRouter();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle",
   );
@@ -32,6 +61,11 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
     setTurnstileToken(token);
   }, []);
 
+  const resolvedService = useMemo(
+    () => resolveServiceOption(defaultService),
+    [defaultService],
+  );
+
   const {
     register,
     handleSubmit,
@@ -40,9 +74,10 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
-      service_interested: defaultService ?? "",
+      service_interested: resolvedService,
       budget_range: "",
       phone: "",
+      message: "",
     },
   });
 
@@ -60,30 +95,23 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
+          source: intent ? `contact-${intent}` : "contact",
           cf_turnstile_response: turnstileToken ?? undefined,
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to send");
-      setStatus("success");
       reset();
+      router.push("/thank-you?from=contact");
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Something went wrong");
     }
   }
 
-  if (status === "success") {
-    return (
-      <div className="p-4" style={{ background: "#fff" }}>
-        <h3 style={{ color: "#030f27" }}>Message received</h3>
-        <p>Thanks for reaching out. We typically respond within 1 business day.</p>
-        <button className="btn" type="button" onClick={() => setStatus("idle")}>
-          Send another message
-        </button>
-      </div>
-    );
-  }
+  const messagePlaceholder =
+    (intent && intentPlaceholders[intent]) ||
+    "Location, scope, timeline, and any drawings you already have…";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -91,6 +119,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         <input
           className="form-control"
           placeholder="Your Name"
+          autoComplete="name"
           {...register("name")}
         />
         {errors.name && (
@@ -102,6 +131,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
           className="form-control"
           type="email"
           placeholder="Your Email"
+          autoComplete="email"
           {...register("email")}
         />
         {errors.email && (
@@ -112,6 +142,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         <input
           className="form-control"
           placeholder="Your Phone"
+          autoComplete="tel"
           {...register("phone")}
         />
       </div>
@@ -147,7 +178,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       <div className="control-group">
         <textarea
           className="form-control"
-          placeholder="Message"
+          placeholder={messagePlaceholder}
           {...register("message")}
         />
         {errors.message && (
@@ -164,8 +195,11 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       )}
       <div>
         <button className="btn" type="submit" disabled={status === "loading"}>
-          {status === "loading" ? "Sending..." : "Send Message"}
+          {status === "loading" ? "Sending..." : "Get my free quote"}
         </button>
+        <p className="philgen-form-reassure" style={{ marginTop: 10, fontSize: 13, opacity: 0.85 }}>
+          {siteConfig.responseTime} No obligation.
+        </p>
       </div>
     </form>
   );

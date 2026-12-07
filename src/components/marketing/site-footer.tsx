@@ -58,11 +58,13 @@ export function SiteFooter() {
               <ul className="philgen-footer-cta-band__meta">
                 <li>
                   <i className="fas fa-phone-alt" aria-hidden />
-                  {siteConfig.phoneDisplay}
+                  <a href={`tel:${siteConfig.phone.replace(/[\s-]/g, "")}`}>
+                    {siteConfig.phoneDisplay}
+                  </a>
                 </li>
                 <li>
                   <i className="fas fa-envelope" aria-hidden />
-                  {siteConfig.email}
+                  <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
                 </li>
                 <li>
                   <i className="fas fa-clock" aria-hidden />
@@ -143,10 +145,14 @@ export function SiteFooter() {
             <div className="footer-contact">
               <h2>Talk to us</h2>
               <p>
-                <i className="fa fa-phone-alt" /> {siteConfig.phoneDisplay}
+                <i className="fa fa-phone-alt" />{" "}
+                <a href={`tel:${siteConfig.phone.replace(/[\s-]/g, "")}`}>
+                  {siteConfig.phoneDisplay}
+                </a>
               </p>
               <p>
-                <i className="fa fa-envelope" /> {siteConfig.email}
+                <i className="fa fa-envelope" />{" "}
+                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
               </p>
               <p>
                 <i className="fa fa-clock" /> {siteConfig.hours}

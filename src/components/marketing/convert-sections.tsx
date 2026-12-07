@@ -60,8 +60,8 @@ export function ConvertSection({
 export function ConvertCloseCta({
   title = "Ready to talk about your site?",
   body = "Tell us the location, scope, and timeline — we reply with clear next steps.",
-  primaryHref = "/contact",
-  primaryLabel = "Get a free consultation",
+  primaryHref = "/contact?intent=quote",
+  primaryLabel = "Get a free quote",
   secondaryHref = "/estimator",
   secondaryLabel = "Estimate cost",
 }: {

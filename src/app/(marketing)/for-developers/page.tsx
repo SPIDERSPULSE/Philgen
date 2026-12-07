@@ -7,27 +7,35 @@ import {
 } from "@/components/marketing/convert-sections";
 
 export const metadata: Metadata = {
-  title: "For Developers",
-  description: "Technical oversight and PM for property developers.",
+  title: "For Developers & Investors",
+  description:
+    "Technical oversight, PM, and investor-ready reporting for property developers and investors.",
 };
 
 export default function ForDevelopersPage() {
   return (
     <>
-      <PageHeader title="For Developers" crumb="Developers" />
+      <PageHeader title="For Developers & Investors" crumb="Developers" />
 
       <ConvertSection
         id="promise"
-        eyebrow="Developers"
+        eyebrow="Developers · Investors"
         title="Scale delivery without losing control"
       >
         <p className="philgen-convert__lead text-center">
           Multi-unit oversight, contractor alignment, and investor-grade
-          reporting — especially when your team is spread across sites.
+          reporting — especially when your team is spread across sites or buying
+          into an active build.
         </p>
         <div className="philgen-convert__cta-row">
-          <Link className="btn" href="/contact">
+          <Link className="btn" href="/contact?intent=quote">
             Partner with us
+          </Link>
+          <Link
+            className="btn philgen-btn-secondary"
+            href="/specialties/pre-purchase-assessment"
+          >
+            Pre-purchase assessment
           </Link>
           <Link className="btn philgen-btn-secondary" href="/locations">
             Service areas
@@ -103,10 +111,10 @@ export default function ForDevelopersPage() {
       <ConvertCloseCta
         title="Brief us on your pipeline"
         body="Tell us units, locations, and programme pressure — we propose the right oversight model."
-        primaryHref="/contact"
+        primaryHref="/contact?intent=quote"
         primaryLabel="Partner with us"
-        secondaryHref="/projects/site-reports"
-        secondaryLabel="Site reports"
+        secondaryHref="/specialties/pre-purchase-assessment"
+        secondaryLabel="Investor due diligence"
       />
     </>
   );

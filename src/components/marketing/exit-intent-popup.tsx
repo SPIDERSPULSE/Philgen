@@ -267,6 +267,12 @@ export function ExitIntentPopup() {
                 <button type="submit" className="philgen-exit-intent__submit" disabled={busy}>
                   {busy ? "Sending…" : "Send me the pack"}
                 </button>
+                <p className="philgen-exit-intent__alt">
+                  Ready now?{" "}
+                  <a href="/contact?intent=quote" onClick={close}>
+                    Request a free quote
+                  </a>
+                </p>
               </form>
             </>
           )}

@@ -28,10 +28,14 @@ export function LeadAssignSelect({
 
   async function onChange(value: string) {
     const supabase = createClient();
-    await supabase
+    const { error } = await supabase
       .from("philgen_leads")
       .update({ assigned_to: value || null })
       .eq("id", leadId);
+    if (error) {
+      window.alert(`Could not assign lead: ${error.message}`);
+      return;
+    }
     router.refresh();
   }
 

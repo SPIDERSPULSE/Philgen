@@ -4,12 +4,25 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/portal";
+  let next = searchParams.get("next") ?? "";
 
   if (code) {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
+      if (!next) {
+        next = "/portal";
+        if (data.user) {
+          const { data: profile } = await supabase
+            .from("philgen_profiles")
+            .select("role")
+            .eq("id", data.user.id)
+            .maybeSingle();
+          if (profile?.role === "admin" || profile?.role === "superadmin") {
+            next = "/admin";
+          }
+        }
+      }
       return NextResponse.redirect(`${origin}${next}`);
     }
   }

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site";
+import { whatsappHref } from "@/lib/whatsapp";
 
 export type SocialHrefMap = {
   facebook?: string;
@@ -18,6 +19,21 @@ const ICONS = [
   { key: "whatsapp", label: "WhatsApp", icon: "fa-whatsapp" },
 ] as const;
 
+/** Hide placeholder platform roots that look like broken brand socials. */
+function isConfiguredSocial(key: string, href: string | undefined) {
+  if (!href?.trim()) return false;
+  if (key === "whatsapp") return true;
+  try {
+    const u = new URL(href);
+    const path = u.pathname.replace(/\/+$/, "");
+    // Bare homepage with no profile path → skip
+    if (!path || path === "") return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function SocialLinks({
   className = "",
   social,
@@ -32,12 +48,16 @@ export function SocialLinks({
     instagram: social?.instagram || siteConfig.social.instagram,
     linkedin: social?.linkedin || siteConfig.social.linkedin,
     youtube: social?.youtube || siteConfig.social.youtube,
-    whatsapp: social?.whatsapp || siteConfig.social.whatsapp,
+    whatsapp: social?.whatsapp || whatsappHref(),
   };
+
+  const items = ICONS.filter((item) => isConfiguredSocial(item.key, map[item.key]));
+
+  if (items.length === 0) return null;
 
   return (
     <div className={`philgen-social-links ${className}`.trim()}>
-      {ICONS.map((item) => (
+      {items.map((item) => (
         <a
           key={item.key}
           href={map[item.key]}

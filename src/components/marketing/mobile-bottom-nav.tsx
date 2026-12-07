@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site";
+import { whatsappHref } from "@/lib/whatsapp";
 
-const telHref = `tel:${siteConfig.phone.replace(/\s/g, "")}`;
+const telHref = `tel:${siteConfig.phone.replace(/[\s-]/g, "")}`;
+const waHref = whatsappHref("Hi Philgen — I’d like help with a project.");
 
 const items = [
   { href: "/", label: "Home", icon: "fa-home", type: "link" as const },
-  { href: "/services", label: "Services", icon: "fa-tools", type: "link" as const },
+  { href: "/contact?intent=quote", label: "Quote", icon: "fa-file-invoice", type: "link" as const },
   { href: telHref, label: "Call", icon: "fa-phone-alt", type: "tel" as const },
-  { href: "/contact", label: "Contact", icon: "fa-envelope", type: "link" as const },
+  { href: waHref, label: "WhatsApp", icon: "fa-brands fa-whatsapp", type: "ext" as const },
 ] as const;
 
 export function MobileBottomNav() {
@@ -19,18 +21,33 @@ export function MobileBottomNav() {
   return (
     <nav className="philgen-mobile-bottom-nav d-lg-none" aria-label="Mobile site navigation">
       {items.map((item) => {
-        if (item.type === "tel") {
+        if (item.type === "tel" || item.type === "ext") {
           return (
-            <a key={item.label} href={item.href} className="philgen-bottom-call">
-              <i className={`fas ${item.icon}`} aria-hidden />
+            <a
+              key={item.label}
+              href={item.href}
+              className={item.type === "tel" ? "philgen-bottom-call" : "philgen-bottom-wa"}
+              {...(item.type === "ext"
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              <i
+                className={
+                  item.icon.startsWith("fa-brands")
+                    ? item.icon
+                    : `fas ${item.icon}`
+                }
+                aria-hidden
+              />
               <span>{item.label}</span>
             </a>
           );
         }
+        const pathOnly = item.href.split("?")[0];
         const active =
-          item.href === "/"
+          pathOnly === "/"
             ? pathname === "/"
-            : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            : pathname === pathOnly || pathname.startsWith(`${pathOnly}/`);
         return (
           <Link
             key={item.href}

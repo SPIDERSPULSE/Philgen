@@ -119,9 +119,14 @@ export function EstimatorCalculator({ rates }: { rates: EstimatorRate[] }) {
                     Midpoint reference: {formatKes(range.mid)}. Subject to site visit
                     and scope.
                   </p>
-                  <Link className="btn" href="/contact">
+                  <Link className="btn" href="/contact?intent=quote">
                     Request formal quote
                   </Link>
+                  <p style={{ fontSize: 13, marginTop: 12, marginBottom: 0 }}>
+                    Prefer chat?{" "}
+                    <Link href="/contact?intent=chat">Ask a question</Link> or we
+                    can book a <Link href="/contact?intent=site-visit">site visit</Link>.
+                  </p>
                 </>
               ) : (
                 <form onSubmit={unlockEstimate}>

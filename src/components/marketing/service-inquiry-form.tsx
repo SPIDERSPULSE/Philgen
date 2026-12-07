@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { siteConfig } from "@/lib/site";
 
@@ -15,6 +16,7 @@ export function ServiceInquiryForm({
   serviceSlug: string;
   serviceTitle: string;
 }) {
+  const router = useRouter();
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [message, setMessage] = useState("");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
@@ -41,18 +43,18 @@ export function ServiceInquiryForm({
           email: form.get("email"),
           phone: form.get("phone") || "",
           message: form.get("message"),
-          service_interested: serviceSlug,
+          // Store human title so admin lead lists stay readable (slug still in source)
+          service_interested: serviceTitle,
           budget_range: "Not sure yet",
-          source: "service-inquiry",
+          source: `service-inquiry:${serviceSlug}`,
           cf_turnstile_response: turnstileToken ?? undefined,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || "Failed");
-      setStatus("ok");
-      setMessage("Thanks — we respond within 24 hours.");
       e.currentTarget.reset();
       setTurnstileToken(null);
+      router.push(`/thank-you?from=service&service=${encodeURIComponent(serviceSlug)}`);
     } catch (err) {
       setStatus("err");
       setMessage(
@@ -66,7 +68,9 @@ export function ServiceInquiryForm({
   return (
     <form className="philgen-service-inquiry" onSubmit={onSubmit}>
       <h3>Inquire about {serviceTitle}</h3>
-      <p className="philgen-service-inquiry__promise">{siteConfig.responseTime}</p>
+      <p className="philgen-service-inquiry__promise">
+        {siteConfig.responseTime} No obligation.
+      </p>
       <label>
         Name
         <input name="name" required autoComplete="name" />
@@ -81,16 +85,16 @@ export function ServiceInquiryForm({
       </label>
       <label>
         Project description
-        <textarea name="message" rows={4} required />
+        <textarea name="message" rows={4} required placeholder="Location, scope, timeline…" />
       </label>
-      <TurnstileWidget onToken={onTurnstileToken} />
+      {turnstileEnabled ? <TurnstileWidget onToken={onTurnstileToken} /> : null}
       {message ? (
         <p className={status === "ok" ? "philgen-service-inquiry__ok" : "philgen-service-inquiry__err"}>
           {message}
         </p>
       ) : null}
       <button type="submit" className="btn" disabled={status === "loading"}>
-        {status === "loading" ? "Sending…" : "Send inquiry"}
+        {status === "loading" ? "Sending…" : "Get a free quote"}
       </button>
     </form>
   );

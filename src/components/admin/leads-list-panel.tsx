@@ -60,11 +60,15 @@ export function LeadsListPanel({
     if (selected.size === 0) return;
     setLoading(true);
     const supabase = createClient();
-    await supabase
+    const { error } = await supabase
       .from("philgen_leads")
       .update({ status: bulkStatus })
       .in("id", Array.from(selected));
     setLoading(false);
+    if (error) {
+      window.alert(`Could not update leads: ${error.message}`);
+      return;
+    }
     setSelected(new Set());
     router.refresh();
   }
@@ -117,8 +121,37 @@ export function LeadsListPanel({
               <div className="min-w-0 flex-1">
                 <h2 className="text-lg font-bold">{lead.name}</h2>
                 <p className="text-sm text-muted">
-                  {lead.email} · {lead.phone || "No phone"}
+                  <a className="underline" href={`mailto:${lead.email}`}>
+                    {lead.email}
+                  </a>
+                  {" · "}
+                  {lead.phone ? (
+                    <a
+                      className="underline"
+                      href={`tel:${lead.phone.replace(/[\s-]/g, "")}`}
+                    >
+                      {lead.phone}
+                    </a>
+                  ) : (
+                    "No phone"
+                  )}
                 </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <a
+                    className="inline-flex h-8 items-center rounded-md border border-line bg-white px-2 text-xs font-semibold"
+                    href={`mailto:${lead.email}?subject=${encodeURIComponent(`Re: your Philgen enquiry`)}`}
+                  >
+                    Email
+                  </a>
+                  {lead.phone ? (
+                    <a
+                      className="inline-flex h-8 items-center rounded-md border border-line bg-white px-2 text-xs font-semibold"
+                      href={`tel:${lead.phone.replace(/[\s-]/g, "")}`}
+                    >
+                      Call
+                    </a>
+                  ) : null}
+                </div>
               </div>
               <LeadStatusSelect id={lead.id} status={lead.status} />
             </div>

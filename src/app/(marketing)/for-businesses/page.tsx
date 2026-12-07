@@ -26,7 +26,7 @@ export default function ForBusinessesPage() {
           fit-outs — one accountable lead for trades, landlord rules, and risk.
         </p>
         <div className="philgen-convert__cta-row">
-          <Link className="btn" href="/contact">
+          <Link className="btn" href="/contact?intent=quote">
             Discuss programme
           </Link>
           <Link className="btn philgen-btn-secondary" href="/services/project-management">
@@ -94,7 +94,7 @@ export default function ForBusinessesPage() {
       <ConvertCloseCta
         title="Plan your fit-out with Philgen"
         body="Share location, landlord constraints, and target open date."
-        primaryHref="/contact"
+        primaryHref="/contact?intent=quote"
         primaryLabel="Discuss programme"
       />
     </>

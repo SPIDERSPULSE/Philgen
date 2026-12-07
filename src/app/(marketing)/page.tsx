@@ -394,14 +394,14 @@ export default async function HomePage() {
               <h3>We’ll start with a conversation — then a clear quote.</h3>
             </div>
             <div className="philgen-home-cta-inline__actions">
-              <Link className="btn philgen-home-cta-band__primary" href="/contact">
+              <Link className="btn philgen-home-cta-band__primary" href="/contact?intent=quote">
                 Start Your Project
               </Link>
               <Link className="btn philgen-home-cta-band__ghost" href="/projects/case-studies">
                 View case studies
               </Link>
               <Link className="btn philgen-home-cta-band__ghost" href="/projects">
-                Download portfolio view
+                Browse all projects
               </Link>
             </div>
           </div>
