@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { safeRelativePath } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/client";
 
-export function GoogleAuthButton() {
+export function GoogleAuthButton({ nextPath }: { nextPath?: string }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -12,11 +13,13 @@ export function GoogleAuthButton() {
     setLoading(true);
     try {
       const supabase = createClient();
+      const safeNext = safeRelativePath(nextPath, "");
+      const redirectTo = safeNext
+        ? `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
+        : `${window.location.origin}/auth/callback`;
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-        },
+        options: { redirectTo },
       });
       if (oauthError) {
         setError("Google sign-in not configured yet");

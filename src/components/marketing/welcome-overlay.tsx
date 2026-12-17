@@ -120,7 +120,7 @@ export function WelcomeOverlay() {
           {siteConfig.tagline}
         </p>
         <Link
-          href="/contact"
+          href="/contact?intent=quote"
           className="philgen-welcome__cta philgen-welcome__cta--primary"
           onClick={dismiss}
         >

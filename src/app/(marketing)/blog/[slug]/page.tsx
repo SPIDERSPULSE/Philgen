@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/marketing/page-header";
 import { resolveBlogCoverImage } from "@/lib/blog-images";
+import { plainTextToSafeHtml } from "@/lib/sanitize-html";
 import { siteConfig } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 
@@ -67,7 +68,10 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="container philgen-post__shell">
           <div className="philgen-post__hero">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={resolveBlogCoverImage(post.cover_image, post.slug)} alt="" />
+            <img
+              src={resolveBlogCoverImage(post.cover_image, post.slug)}
+              alt={post.title}
+            />
           </div>
 
           <header className="philgen-post__header">
@@ -81,14 +85,14 @@ export default async function BlogPostPage({ params }: Props) {
 
           <div
             className="philgen-post__content about-text"
-            dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, "<br />") }}
+            dangerouslySetInnerHTML={{ __html: plainTextToSafeHtml(post.content ?? "") }}
           />
 
           <footer className="philgen-post__footer">
             <Link className="btn philgen-post__back" href="/blog">
               <i className="fas fa-arrow-left" aria-hidden /> All articles
             </Link>
-            <Link className="btn philgen-post__cta" href="/contact">
+            <Link className="btn philgen-post__cta" href="/contact?intent=quote">
               Talk to an engineer <i className="fas fa-arrow-right" aria-hidden />
             </Link>
           </footer>

@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
+import { safeRelativePath } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  let next = searchParams.get("next") ?? "";
+  const requestedNext = searchParams.get("next");
 
   if (code) {
     const supabase = await createClient();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
+      let next = safeRelativePath(requestedNext, "");
       if (!next) {
         next = "/portal";
         if (data.user) {

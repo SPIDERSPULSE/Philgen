@@ -12,6 +12,26 @@ const serviceRedirects = Object.entries(SERVICE_SLUG_REDIRECTS).map(
 const nextConfig: NextConfig = {
   // Slow network FS + turbopack typecheck can hang; lint still runs in CI/dev.
   eslint: { ignoreDuringBuilds: true },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/sitemap", destination: "/html-sitemap" },

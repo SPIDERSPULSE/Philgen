@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
+import { safeRelativePath } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/client";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/portal";
+  const next = safeRelativePath(searchParams.get("next"), "/portal");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -41,7 +42,7 @@ function LoginForm() {
       }
     }
     setLoading(false);
-    router.push(dest);
+    router.push(safeRelativePath(dest, "/portal"));
     router.refresh();
   }
 
@@ -50,16 +51,22 @@ function LoginForm() {
       <h1>Sign in</h1>
       <p>Access your Philgen client or admin portal.</p>
 
-      <GoogleAuthButton />
+      <GoogleAuthButton nextPath={next} />
       <div className="philgen-auth__divider" role="separator">
         <span>or</span>
       </div>
 
       <form onSubmit={onSubmit}>
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" required />
+        <input id="email" name="email" type="email" required autoComplete="email" />
         <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" required />
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          autoComplete="current-password"
+        />
         <p className="philgen-auth__forgot">
           <Link href="/forgot-password">Forgot password?</Link>
         </p>

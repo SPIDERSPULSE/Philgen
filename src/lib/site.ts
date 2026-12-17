@@ -16,14 +16,21 @@ export const siteConfig = {
   serviceArea: "Nairobi · Juja · Kiambu · Greater Nairobi metro",
   responseTime: "We respond within 24 hours.",
   hours: "Mon - Fri, 8:00 am - 9:00 pm",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "https://philgen.vercel.app"),
   domain: "www.philgenconstructions.co.ke",
   social: {
-    facebook: "https://www.facebook.com/",
-    twitter: "https://twitter.com/",
-    instagram: "https://www.instagram.com/",
-    linkedin: "https://www.linkedin.com/",
-    youtube: "https://www.youtube.com/",
+    // Leave empty until real profile URLs exist — SocialLinks hides bare roots
+    facebook: "",
+    twitter: "",
+    instagram: "",
+    linkedin: "",
+    youtube: "",
     whatsapp: "https://wa.me/254208009494",
   },
   mission:

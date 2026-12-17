@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
+import { safeRelativePath } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/server";
 import { notifyStaffAdmins } from "@/lib/notifications";
 
@@ -9,7 +11,7 @@ const schema = z.object({
   href: z.string().max(500).optional().default("/admin"),
 });
 
-/** Authenticated client → staff in-app notifications. */
+/** Authenticated portal client → staff in-app notifications (rate-limited). */
 export async function POST(request: Request) {
   try {
     const session = await createClient();
@@ -20,11 +22,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    const ip = clientIpFromRequest(request);
+    const limited = rateLimit(`staff-notify:${user.id}:${ip}`, 8, 10 * 60 * 1000);
+    if (!limited.ok) {
+      return NextResponse.json(
+        { error: "Too many notifications. Try again shortly." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limited.retryAfterSec) },
+        },
+      );
+    }
+
     const parsed = schema.parse(await request.json());
+    const href = safeRelativePath(parsed.href, "/admin");
+
     const { error, count } = await notifyStaffAdmins(
       parsed.title,
       parsed.body ?? "",
-      parsed.href ?? "/admin",
+      href,
       user.id,
     );
 

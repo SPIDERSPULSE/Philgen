@@ -374,7 +374,7 @@ export default async function HomePage() {
               <Link key={project.href} href={project.href} className="philgen-home-project-card">
                 <div className="philgen-home-project-card__media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={project.image} alt="" />
+                  <img src={project.image} alt={project.title} />
                   <span>{project.type}</span>
                 </div>
                 <div className="philgen-home-project-card__body">
@@ -420,12 +420,12 @@ export default async function HomePage() {
                 <div className="philgen-home-transform__pair">
                   <figure>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.during} alt="" />
+                    <img src={item.during} alt={`${item.title} — during works`} />
                     <figcaption>During works</figcaption>
                   </figure>
                   <figure>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.after} alt="" />
+                    <img src={item.after} alt={`${item.title} — after delivery`} />
                     <figcaption>Delivery</figcaption>
                   </figure>
                 </div>
@@ -446,7 +446,7 @@ export default async function HomePage() {
             <p>{homeCapacity.body}</p>
           </div>
           <div className="philgen-home-cta-band__actions">
-            <Link className="btn philgen-home-cta-band__primary" href="/contact">
+            <Link className="btn philgen-home-cta-band__primary" href="/contact?intent=site-visit">
               Reserve a site visit
             </Link>
             <Link className="btn philgen-home-cta-band__ghost" href={homeCapacity.guaranteeHref}>
