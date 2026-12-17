@@ -78,7 +78,10 @@ export default async function TeamMemberPage({ params }: Props) {
                 <h2>{member.name}</h2>
               </div>
               <div className="about-text">
-                {member.title ? (
+                {member.title &&
+                !member.role
+                  .toLowerCase()
+                  .startsWith(member.title.trim().toLowerCase()) ? (
                   <p className="philgen-team-title">{member.title}</p>
                 ) : null}
                 <p

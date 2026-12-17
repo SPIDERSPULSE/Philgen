@@ -982,6 +982,21 @@ html[data-philgen-font-size="lg"] .philgen-template {
   }
 }
 
+/* Mobile already has Call / Quote / WhatsApp in the bottom nav — hide duplicate floats */
+@media (max-width: 991.98px) {
+  .philgen-float-stack-left {
+    display: none !important;
+  }
+
+  .philgen-float-stack .philgen-whatsapp-float {
+    display: none !important;
+  }
+
+  .philgen-float-stack {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+}
+
 .philgen-whatsapp-float,
 .philgen-back-to-top {
   position: relative;
@@ -3499,7 +3514,11 @@ html[data-philgen-font-size="lg"] .philgen-template {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 56px;
+  min-height: 48px;
+}
+
+.philgen-top-bar__inner--meta-only {
+  justify-content: center;
 }
 
 .philgen-top-bar .philgen-top-logo .philgen-brand-mark {
@@ -3514,6 +3533,16 @@ html[data-philgen-font-size="lg"] .philgen-template {
   flex: 1;
   justify-content: flex-end;
   min-width: 0;
+}
+
+.philgen-top-bar__inner--meta-only .philgen-top-bar__meta {
+  flex: 0 1 auto;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.philgen-top-chip--area .philgen-top-chip__value {
+  max-width: 280px;
 }
 
 .philgen-top-chip {

@@ -64,7 +64,12 @@ export default async function TeamPage() {
                   </div>
                   <div className="team-text">
                     <h2>{member.name}</h2>
-                    {member.title ? <p className="philgen-team-card__title">{member.title}</p> : null}
+                    {member.title &&
+                    !member.role
+                      .toLowerCase()
+                      .startsWith(member.title.trim().toLowerCase()) ? (
+                      <p className="philgen-team-card__title">{member.title}</p>
+                    ) : null}
                     <p>{member.role}</p>
                   </div>
                 </div>

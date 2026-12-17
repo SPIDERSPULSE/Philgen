@@ -150,10 +150,7 @@ export function SiteHeader() {
     >
       <div className="top-bar d-none d-lg-block philgen-top-bar">
         <div className="container-fluid">
-          <div className="philgen-top-bar__inner">
-            <div className="logo philgen-top-logo">
-              <BrandMark />
-            </div>
+          <div className="philgen-top-bar__inner philgen-top-bar__inner--meta-only">
             <div className="philgen-top-bar__meta">
               <div className="philgen-top-chip">
                 <i className="flaticon-calendar" aria-hidden />
@@ -176,6 +173,13 @@ export function SiteHeader() {
                   <span className="philgen-top-chip__value">{siteConfig.email}</span>
                 </div>
               </a>
+              <div className="philgen-top-chip philgen-top-chip--area">
+                <i className="fas fa-map-marker-alt" aria-hidden />
+                <div>
+                  <span className="philgen-top-chip__label">Service area</span>
+                  <span className="philgen-top-chip__value">{siteConfig.serviceArea}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

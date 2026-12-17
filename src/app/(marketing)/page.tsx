@@ -541,7 +541,12 @@ export default async function HomePage() {
                   />
                   <div>
                     <strong>{founder.name}</strong>
-                    {founder.title ? <span>{founder.title}</span> : null}
+                    {founder.title &&
+                    !founder.role
+                      .toLowerCase()
+                      .startsWith(founder.title.trim().toLowerCase()) ? (
+                      <span>{founder.title}</span>
+                    ) : null}
                     <span>{founder.role}</span>
                   </div>
                 </div>
@@ -615,7 +620,11 @@ export default async function HomePage() {
                   </div>
                   <div className="philgen-team-card__body">
                     <h2>{member.name}</h2>
-                    {"title" in member && member.title ? (
+                    {"title" in member &&
+                    member.title &&
+                    !member.role
+                      .toLowerCase()
+                      .startsWith(String(member.title).trim().toLowerCase()) ? (
                       <p className="philgen-team-card__title">{member.title}</p>
                     ) : null}
                     <p>{member.role}</p>
