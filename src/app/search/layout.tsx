@@ -12,7 +12,7 @@ export default function SearchLayout({
     <div className="philgen-template philgen-has-mobile-chrome">
       <div className="wrapper">
         <SiteHeader />
-        {children}
+        <main id="main-content">{children}</main>
         <SiteFooter />
         <StickyQuoteCta />
         <MobileBottomNav />

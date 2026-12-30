@@ -63,7 +63,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <PageHeader title={post.title} crumb="Blog" />
+      <PageHeader title="Blog" crumb="Blog" as="p" />
       <article className="philgen-post print-friendly">
         <div className="container philgen-post__shell">
           <div className="philgen-post__hero">

@@ -1,4 +1,17 @@
-const FALLBACKS = ["/img/blog-1.jpg", "/img/blog-2.jpg", "/img/blog-3.jpg"] as const;
+const LEGACY_FALLBACKS = new Set(["/img/blog-1.jpg", "/img/blog-2.jpg", "/img/blog-3.jpg"]);
+
+const FALLBACKS = [
+  "/img/pg/hero-commercial.jpg",
+  "/img/pg/construction.jpg",
+  "/img/pg/design.jpg",
+  "/img/pg/hero-interior.jpg",
+  "/img/pg/finishing.jpg",
+  "/img/pg/project-management.jpg",
+  "/img/pg/civil.jpg",
+  "/img/pg/development.jpg",
+  "/img/pg/steel.jpg",
+  "/img/pg/landscaping.jpg",
+] as const;
 
 function hashSlug(input: string) {
   let h = 0;
@@ -25,7 +38,8 @@ export function resolveBlogCoverImage(
   const raw = (coverImage || "").trim();
   if (
     (raw.startsWith("/") || raw.startsWith("http://") || raw.startsWith("https://")) &&
-    !isMissingAssetPath(raw)
+    !isMissingAssetPath(raw) &&
+    !LEGACY_FALLBACKS.has(raw)
   ) {
     return raw;
   }

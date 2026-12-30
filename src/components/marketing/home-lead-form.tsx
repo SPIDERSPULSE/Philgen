@@ -28,7 +28,8 @@ export function HomeLeadForm() {
       setMessage("Please complete the security check.");
       return;
     }
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
@@ -46,7 +47,7 @@ export function HomeLeadForm() {
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || "Failed");
-      e.currentTarget.reset();
+      formEl.reset();
       setTurnstileToken(null);
       router.push("/thank-you?from=home");
     } catch (err) {
@@ -60,9 +61,9 @@ export function HomeLeadForm() {
   }
 
   return (
-    <form className="philgen-home-lead" onSubmit={onSubmit}>
+    <form className="pg-lead-form" onSubmit={onSubmit}>
       <h3>Tell us about your project</h3>
-      <p className="philgen-home-lead__promise">{siteConfig.responseTime} No obligation.</p>
+      <p className="pg-lead-form__promise">{siteConfig.responseTime} No obligation.</p>
       <label>
         Name
         <input name="name" required autoComplete="name" />
@@ -84,7 +85,7 @@ export function HomeLeadForm() {
         {status === "loading" ? "Sending…" : "Get my free quote"}
       </button>
       {message ? (
-        <p className={`philgen-home-lead__msg${status === "err" ? " is-err" : ""}`} role="status">
+        <p className={`pg-lead-form__msg${status === "err" ? " is-err" : ""}`} role="status">
           {message}
         </p>
       ) : null}

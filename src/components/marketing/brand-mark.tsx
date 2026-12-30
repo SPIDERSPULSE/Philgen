@@ -1,9 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 
-/** Construction-styled animated Philgen wordmark + tagline */
+/** Philgen wordmark with a structural monogram. */
 export function BrandMark({
   compact = false,
   showTagline = true,
@@ -14,22 +12,16 @@ export function BrandMark({
   return (
     <Link
       href="/"
-      className={`philgen-brand-mark${compact ? " is-compact" : ""}`}
+      className={`pg-brand${compact ? " pg-brand--compact" : ""}`}
+      aria-label={`${siteConfig.name} home`}
     >
-      <span className="philgen-brand-mark__row">
-        <span className="philgen-brand-mark__beam" aria-hidden />
-        <span className="philgen-brand-mark__crane" aria-hidden>
-          <span className="philgen-brand-mark__hook" />
-        </span>
-        <span className="philgen-brand-mark__text">
-          <span className="philgen-brand-mark__phil">Phil</span>
-          <span className="philgen-brand-mark__gen">gen</span>
-        </span>
-        <span className="philgen-brand-mark__hardhat" aria-hidden />
+      <svg className="pg-brand__mark" viewBox="0 0 32 32" aria-hidden>
+        <path d="M4 28V12.5L16 4l12 8.5V28h-7.5V17.5h-9V28H4Z" fill="currentColor" />
+      </svg>
+      <span className="pg-brand__copy">
+        <span className="pg-brand__name">Philgen</span>
+        {showTagline ? <span className="pg-brand__tagline">{siteConfig.tagline}</span> : null}
       </span>
-      {showTagline ? (
-        <span className="philgen-brand-mark__tagline">{siteConfig.tagline}</span>
-      ) : null}
     </Link>
   );
 }

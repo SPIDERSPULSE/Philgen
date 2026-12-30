@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import { LocalBusinessJsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
+import "@/styles/theme.css";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -56,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       <head>
         <link
           rel="stylesheet"
@@ -69,7 +75,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/lib/flaticon/font/flaticon.css" />
         <link rel="stylesheet" href="/css/style.css" />
       </head>
-      <body className={`${poppins.variable} ${poppins.className}`}>
+      <body className={inter.className}>
         <LocalBusinessJsonLd />
         {children}
       </body>

@@ -104,13 +104,10 @@ export function EstimatorCalculator({ rates }: { rates: EstimatorRate[] }) {
             </div>
           </div>
           <div className="col-lg-6">
-            <div
-              className="p-4"
-              style={{ background: "#fff", borderTop: "3px solid #fdbe33" }}
-            >
+            <div className="pg-panel">
               {status === "done" && range ? (
                 <>
-                  <h3 style={{ color: "#030f27" }}>Your indicative range</h3>
+                  <h3 style={{ color: "#0c0c0d" }}>Your indicative range</h3>
                   <p className="mb-1">
                     <strong>{formatKes(range.low)}</strong> —{" "}
                     <strong>{formatKes(range.high)}</strong>
@@ -130,7 +127,7 @@ export function EstimatorCalculator({ rates }: { rates: EstimatorRate[] }) {
                 </>
               ) : (
                 <form onSubmit={unlockEstimate}>
-                  <h3 style={{ color: "#030f27" }}>Unlock your range</h3>
+                  <h3 style={{ color: "#0c0c0d" }}>Unlock your range</h3>
                   <p style={{ fontSize: 14 }}>
                     We use your email only to follow up on this estimate — see{" "}
                     <Link href="/privacy">privacy</Link>.

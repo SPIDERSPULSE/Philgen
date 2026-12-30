@@ -64,13 +64,10 @@ export function ToolkitLeadGate({
   const hasFile = Boolean(fileUrl);
 
   return (
-    <div
-      className="p-4 mb-4"
-      style={{ background: "#fff", borderTop: "3px solid #fdbe33" }}
-    >
+    <div className="pg-panel mb-4">
       {status === "unlocked" ? (
         <>
-          <h3 style={{ color: "#030f27" }}>Thanks — you&apos;re in</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Thanks — you&apos;re in</h3>
           {hasFile ? (
             <p>
               <Link className="btn" href={fileUrl} target="_blank" rel="noopener">
@@ -86,7 +83,7 @@ export function ToolkitLeadGate({
         </>
       ) : (
         <form onSubmit={onSubmit} className="contact-form">
-          <h3 style={{ color: "#030f27" }}>Get this resource</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Get this resource</h3>
           <p style={{ fontSize: 14 }}>
             Enter your details to access the checklist. See our{" "}
             <Link href="/privacy">privacy policy</Link>.

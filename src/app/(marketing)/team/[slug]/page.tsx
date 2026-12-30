@@ -74,8 +74,7 @@ export default async function TeamMemberPage({ params }: Props) {
             </div>
             <div className="col-lg-7">
               <div className="section-header text-left">
-                <p>Project lead</p>
-                <h2>{member.name}</h2>
+                <h2>{member.headline}</h2>
               </div>
               <div className="about-text">
                 {member.title &&
@@ -84,19 +83,9 @@ export default async function TeamMemberPage({ params }: Props) {
                   .startsWith(member.title.trim().toLowerCase()) ? (
                   <p className="philgen-team-title">{member.title}</p>
                 ) : null}
-                <p
-                  style={{
-                    color: "#fdbe33",
-                    fontWeight: 600,
-                    fontSize: "1.05rem",
-                    marginBottom: 8,
-                  }}
-                >
+                <p className="pg-meta" style={{ fontSize: "1.05rem", marginBottom: 12 }}>
                   <i className="fas fa-hard-hat" style={{ marginRight: 8 }} />
                   {member.role}
-                </p>
-                <p>
-                  <strong>{member.headline}</strong>
                 </p>
                 <p>{member.bio}</p>
                 <p className="philgen-team-focus">
@@ -179,9 +168,9 @@ export default async function TeamMemberPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="feature philgen-team-section">
-        <div className="container-fluid">
-          <div className="section-header text-center" style={{ padding: "0 15px" }}>
+      <div className="philgen-team-section">
+        <div className="container">
+          <div className="section-header text-center">
             <p>
               <i className="fas fa-clipboard-list" /> Approach
             </p>
@@ -189,14 +178,12 @@ export default async function TeamMemberPage({ params }: Props) {
           </div>
           <div className="row align-items-stretch">
             {member.approach.map((point, i) => (
-              <div className="col-lg-3 col-md-6" key={point}>
-                <div className="feature-item philgen-team-approach-item">
-                  <div className="feature-icon">
-                    <span className="philgen-team-step">{i + 1}</span>
-                  </div>
-                  <div className="feature-text">
-                    <p style={{ margin: 0 }}>{point}</p>
-                  </div>
+              <div className="col-lg-3 col-md-6 mb-4" key={point}>
+                <div className="pg-process__step pg-process__step--soft">
+                  <span className="pg-process__num" aria-hidden>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p style={{ margin: 0 }}>{point}</p>
                 </div>
               </div>
             ))}
@@ -304,7 +291,7 @@ function MotionlessList({
   return (
     <div className="philgen-team-personal-card">
       <h3>
-        <i className={iconClass} style={{ marginRight: 8, color: "#fdbe33" }} />
+        <i className={iconClass} style={{ marginRight: 8, color: "#8a5a14" }} />
         {title}
       </h3>
       <ul>

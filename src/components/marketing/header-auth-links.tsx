@@ -7,10 +7,10 @@ import { createClient } from "@/lib/supabase/client";
 
 type Props = {
   onNavigate?: () => void;
-  variant?: "default" | "parallelogram";
+  className?: string;
 };
 
-export function HeaderAuthLinks({ onNavigate, variant = "default" }: Props) {
+export function HeaderAuthLinks({ onNavigate, className = "pg-header__auth" }: Props) {
   const pathname = usePathname();
   const [loggedIn, setLoggedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -39,31 +39,9 @@ export function HeaderAuthLinks({ onNavigate, variant = "default" }: Props) {
 
   if (ready && loggedIn) {
     const href = isAdmin ? "/admin" : "/portal";
-    const label = isAdmin ? "Admin" : "Dashboard";
     return (
-      <Link
-        href={href}
-        className={`nav-item nav-link philgen-auth-link${
-          pathname.startsWith("/portal") || pathname.startsWith("/admin") ? " active" : ""
-        }${variant === "parallelogram" ? " philgen-para-btn philgen-para-btn--portal" : ""}`}
-        onClick={onNavigate}
-      >
-        <i className="fas fa-th-large philgen-nav-icon" aria-hidden />
-        <span>{label}</span>
-      </Link>
-    );
-  }
-
-  // Keep client portal entry quiet so "Get a Quote" stays the primary action
-  if (variant === "parallelogram") {
-    return (
-      <Link
-        href="/login"
-        className={`philgen-para-btn philgen-para-btn--in${pathname === "/login" ? " is-active" : ""}`}
-        onClick={onNavigate}
-        title="Client portal sign in"
-      >
-        Client login
+      <Link href={href} className={className} onClick={onNavigate}>
+        {isAdmin ? "Admin" : "Dashboard"}
       </Link>
     );
   }
@@ -71,11 +49,11 @@ export function HeaderAuthLinks({ onNavigate, variant = "default" }: Props) {
   return (
     <Link
       href="/login"
-      className={`nav-item nav-link${pathname === "/login" ? " active" : ""}`}
+      className={className}
       onClick={onNavigate}
+      title="Client portal sign in"
     >
-      <i className="fas fa-sign-in-alt philgen-nav-icon" aria-hidden />
-      <span>Client login</span>
+      Client login
     </Link>
   );
 }

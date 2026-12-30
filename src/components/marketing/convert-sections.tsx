@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { PillCta } from "@/components/marketing/pill-cta";
 
 /** Required converting sections — every marketing page uses at least these five. */
 export const CONVERT_SECTIONS = [
@@ -43,14 +44,15 @@ export function ConvertSection({
       aria-labelledby={title ? `heading-${id}` : undefined}
     >
       <div className="container">
-        {(eyebrow || title) && (
-          <div
-            className={`section-header text-${align === "left" ? "left" : "center"}`}
-          >
-            {eyebrow ? <p>{eyebrow}</p> : null}
-            {title ? <h2 id={`heading-${id}`}>{title}</h2> : null}
+        {title ? (
+          <div className={`section-header text-${align === "left" ? "left" : "center"}`}>
+            <h2 id={`heading-${id}`}>{title}</h2>
           </div>
-        )}
+        ) : eyebrow ? (
+          <div className={`section-header text-${align === "left" ? "left" : "center"}`}>
+            <h2>{eyebrow}</h2>
+          </div>
+        ) : null}
         {children}
       </div>
     </section>
@@ -73,12 +75,12 @@ export function ConvertCloseCta({
   secondaryLabel?: string;
 }) {
   return (
-    <ConvertSection id="close" eyebrow="Next step" title={title}>
+    <ConvertSection id="close" title={title}>
       <p className="philgen-convert__lead text-center">{body}</p>
       <div className="philgen-convert__cta-row text-center">
-        <Link className="btn" href={primaryHref}>
+        <PillCta href={primaryHref} tone="accent">
           {primaryLabel}
-        </Link>
+        </PillCta>
         {secondaryHref && secondaryLabel ? (
           <Link className="btn philgen-btn-secondary" href={secondaryHref}>
             {secondaryLabel}

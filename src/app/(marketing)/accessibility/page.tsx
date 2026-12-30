@@ -23,7 +23,7 @@ export default function AccessibilityPage() {
             public marketing pages. Known gaps are tracked and fixed as we ship
             updates.
           </p>
-          <h3 style={{ color: "#030f27" }}>Request assistance</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Request assistance</h3>
           <p>
             If you cannot access content, call {siteConfig.phoneDisplay} or email{" "}
             <Link href={`mailto:${siteConfig.email}`}>{siteConfig.email}</Link> with

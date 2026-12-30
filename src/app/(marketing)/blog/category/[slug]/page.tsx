@@ -52,7 +52,7 @@ export default async function BlogCategoryPage({
 
   return (
     <>
-      <PageHeader title={categoryLabel} crumb={`Blog / ${categoryLabel}`} />
+      <PageHeader title={categoryLabel} crumb="Blog" />
       <div className="service">
         <div className="container">
           <p className="mb-6 text-center text-muted">

@@ -26,10 +26,9 @@ export default async function RedirectedWelcomePage({ searchParams }: Props) {
         placeItems: "center",
         padding: "2rem",
         background:
-          "radial-gradient(circle at top left, #1f3b2c 0%, #0b1510 55%, #070b09 100%)",
-        color: "#f4f7f2",
-        fontFamily:
-          '"Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
+          "#0c0c0d",
+        color: "#fbfaf8",
+        fontFamily: "var(--font-sans), system-ui, sans-serif",
       }}
     >
       <meta httpEquiv="refresh" content={`3;url=${target}`} />
@@ -58,7 +57,7 @@ export default async function RedirectedWelcomePage({ searchParams }: Props) {
             display: "inline-block",
             padding: "12px 22px",
             borderRadius: 999,
-            background: "#c9a227",
+            background: "#d6a04a",
             color: "#111",
             fontWeight: 700,
             textDecoration: "none",

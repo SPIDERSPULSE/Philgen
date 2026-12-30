@@ -56,7 +56,6 @@ export default async function CurrentProjectsPage() {
             <div className="col-lg-6 mb-4" key={item.slug}>
               <div
                 className="row g-0 h-100 philgen-convert__card p-0 overflow-hidden"
-                style={{ borderLeft: "4px solid #fdbe33" }}
               >
                 <div className="col-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

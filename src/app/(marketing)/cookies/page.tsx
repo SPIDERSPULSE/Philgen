@@ -18,17 +18,17 @@ export default function CookiesPage() {
       />
       <div className="about">
         <div className="container about-text">
-          <h3 style={{ color: "#030f27" }}>What we use</h3>
+          <h3 style={{ color: "#0c0c0d" }}>What we use</h3>
           <p>
             Session cookies for client portal login (Supabase auth). Analytics may
             be added later with consent — we do not sell browsing data.
           </p>
-          <h3 style={{ color: "#030f27" }}>Your choices</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Your choices</h3>
           <p>
             You can clear cookies in your browser settings. Portal features require
             essential cookies to stay signed in.
           </p>
-          <h3 style={{ color: "#030f27" }}>Kenya DPA &amp; consent</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Kenya DPA &amp; consent</h3>
           <p>
             Under Kenya&apos;s Data Protection Act, 2019, essential cookies support
             security and signed-in sessions. Non-essential cookies (for example

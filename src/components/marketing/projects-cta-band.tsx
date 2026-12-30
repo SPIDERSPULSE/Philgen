@@ -31,7 +31,7 @@ function MotionSafeSectionHeader({
 }) {
   return (
     <>
-      <h2 style={{ color: "#030f27", marginBottom: 12 }}>{headline}</h2>
+      <h2 style={{ color: "#0c0c0d", marginBottom: 12 }}>{headline}</h2>
       <p style={{ maxWidth: 640, margin: "0 auto 24px" }}>{body}</p>
     </>
   );

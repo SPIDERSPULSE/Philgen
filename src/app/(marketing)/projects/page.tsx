@@ -28,7 +28,7 @@ export default async function ProjectsOverviewPage({
 
   return (
     <>
-      <PageHeader title="Our Projects" crumb="Projects" />
+      <PageHeader title="Our Projects" />
 
       <ConvertSection
         id="promise"
@@ -51,19 +51,14 @@ export default async function ProjectsOverviewPage({
       </ConvertSection>
 
       <ConvertSection id="fit" eyebrow="At a glance" title="Programme overview">
-        <div className="row text-center">
+        <dl className="pg-stats pg-stats--wide">
           {projectsOverviewStats().map((stat) => (
-            <div className="col-md-4 mb-4" key={stat.label}>
-              <span
-                className="d-block"
-                style={{ fontSize: 36, fontWeight: 700, color: "#fdbe33" }}
-              >
-                {stat.value}
-              </span>
-              <span style={{ color: "#030f27" }}>{stat.label}</span>
+            <div className="pg-stats__item" key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </ConvertSection>
 
       <ConvertSection id="delivery" eyebrow="Explore" title="How we deliver on site">

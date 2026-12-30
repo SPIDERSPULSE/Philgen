@@ -14,11 +14,10 @@ export function ProjectPortfolioGrid({
   basePath?: string;
 }) {
   return (
-    <div className="portfolio">
-      <div className="container">
+    <div className="portfolio pg-portfolio-block">
+      <div>
         <div className="section-header text-center">
-          <p>Our Projects</p>
-          <h2>Visit Our Projects</h2>
+          <h2>Visit our projects</h2>
         </div>
         <div className="row">
           <div className="col-12">

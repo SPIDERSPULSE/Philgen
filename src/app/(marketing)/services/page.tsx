@@ -5,7 +5,8 @@ import {
   ConvertCloseCta,
   ConvertSection,
 } from "@/components/marketing/convert-sections";
-import { coreServices, siteConfig } from "@/lib/site";
+import { ServicesAccordion } from "@/components/marketing/services-accordion";
+import { coreServices, siteConfig, type PhilgenService } from "@/lib/site";
 import { servicePath } from "@/lib/service-urls";
 
 export const metadata: Metadata = {
@@ -15,6 +16,28 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
+function ServiceCard({ service, white = false }: { service: PhilgenService; white?: boolean }) {
+  return (
+    <Link
+      href={servicePath(service.slug)}
+      className={`pg-card${white ? " pg-card--white" : ""}`}
+    >
+      <div className="pg-card__media">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={service.image} alt={service.title} loading="lazy" />
+      </div>
+      <div className="pg-card__body">
+        <h3>{service.title}</h3>
+        <p>{service.short}</p>
+        <p className="philgen-convert__price">{service.priceNote}</p>
+        <span className="pg-more">
+          View service <i className="fas fa-arrow-right" aria-hidden />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
 export default function ServicesPage() {
   const featured = coreServices.filter((s) => s.isCore);
   const more = coreServices.filter((s) => !s.isCore);
@@ -23,129 +46,46 @@ export default function ServicesPage() {
     <>
       <PageHeader title="Our Services" crumb="Services" />
 
-      {/* 1 — Promise */}
-      <ConvertSection
-        id="promise"
-        eyebrow="What we deliver"
-        title="Construction services with clear scope and pricing"
-        align="left"
-      >
-        <div className="row align-items-center">
-          <div className="col-lg-8">
-            <p className="philgen-convert__lead" style={{ marginLeft: 0 }}>
-              From first consultation to handover — pick a service path below.
-              Every page shows who it is for, what is included, guide pricing in
-              KES, and how to request a quote.
-            </p>
-            <p style={{ marginBottom: 16 }}>{siteConfig.responseTime}</p>
-            <div className="philgen-convert__cta-row" style={{ justifyContent: "flex-start" }}>
-              <Link className="btn" href="/contact">
-                Get a free consultation
-              </Link>
-              <Link className="btn philgen-btn-secondary" href="/estimator">
-                Estimate cost
-              </Link>
-            </div>
-          </div>
-        </div>
-      </ConvertSection>
-
-      {/* 2 — Fit / URL directory */}
-      <ConvertSection
-        id="fit"
-        eyebrow="Clear URLs"
-        title="Find the right service path"
-      >
+      <ConvertSection id="promise" title="Construction services with clear scope and pricing">
         <p className="philgen-convert__lead text-center">
-          Short, readable paths — bookmark or share the one that matches your
-          need.
+          From first consultation to handover — pick a service path below. Every page shows who it
+          is for, what is included, guide pricing in KES, and how to request a quote.{" "}
+          {siteConfig.responseTime}
         </p>
-        <div className="table-responsive">
-          <table className="philgen-url-table">
-            <thead>
-              <tr>
-                <th>Service</th>
-                <th>URL</th>
-                <th>Best for</th>
-              </tr>
-            </thead>
-            <tbody>
-              {coreServices.map((s) => (
-                <tr key={s.slug}>
-                  <td>
-                    <Link href={servicePath(s.slug)}>{s.title}</Link>
-                  </td>
-                  <td>
-                    <code>/services/{s.slug}</code>
-                  </td>
-                  <td>{s.targetCustomer.split(";")[0].trim()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="philgen-convert__cta-row">
+          <Link className="btn" href="/contact">
+            Get a free consultation
+          </Link>
+          <Link className="btn philgen-btn-secondary" href="/estimator">
+            Estimate cost
+          </Link>
         </div>
       </ConvertSection>
 
-      {/* 3 — Delivery / core offerings */}
-      <ConvertSection
-        id="delivery"
-        eyebrow="Core offerings"
-        title="Consultation · Supervision · Project management"
-      >
-        <div className="row">
+      <ConvertSection id="fit" title="Find the right service path">
+        <ServicesAccordion />
+      </ConvertSection>
+
+      <ConvertSection id="delivery" title="Consultation · Supervision · Project management">
+        <div className="pg-grid pg-grid--3">
           {featured.map((service) => (
-            <div className="col-md-4" key={service.slug}>
-              <div className="philgen-convert__card">
-                <span className="philgen-convert__path">
-                  /services/{service.slug}
-                </span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  style={{ width: "100%", marginBottom: 12 }}
-                />
-                <h3>{service.title}</h3>
-                <p>{service.short}</p>
-                <p className="philgen-convert__price">{service.priceNote}</p>
-                <Link className="btn" href={servicePath(service.slug)}>
-                  View {service.title}
-                </Link>
-              </div>
-            </div>
+            <ServiceCard key={service.slug} service={service} />
           ))}
         </div>
       </ConvertSection>
 
-      {/* 4 — Proof / full catalog */}
-      <ConvertSection
-        id="proof"
-        eyebrow="Full catalog"
-        title="Design · build · finishing · civil · MEP"
-      >
-        <div className="row">
+      <ConvertSection id="proof" title="Design · build · finishing · civil · MEP">
+        <div className="pg-grid pg-grid--3">
           {more.map((service) => (
-            <div className="col-md-6 col-lg-4" key={service.slug}>
-              <div className="philgen-convert__card">
-                <span className="philgen-convert__path">
-                  /services/{service.slug}
-                </span>
-                <h3>{service.title}</h3>
-                <p>{service.short}</p>
-                <p className="philgen-convert__price">{service.priceNote}</p>
-                <Link href={servicePath(service.slug)}>Open service page →</Link>
-              </div>
-            </div>
+            <ServiceCard key={service.slug} service={service} white />
           ))}
         </div>
-        <p className="text-center mt-2 mb-0">
-          Prefer a walkthrough? See{" "}
-          <Link href="/process">our process</Link> or{" "}
+        <p className="text-center mt-4 mb-0">
+          Prefer a walkthrough? See <Link href="/process">our process</Link> or{" "}
           <Link href="/portfolio">portfolio</Link>.
         </p>
       </ConvertSection>
 
-      {/* 5 — Close */}
       <ConvertCloseCta
         title="Not sure which service you need?"
         body="Describe the site and goal — we will map you to the right package and a clear next step."

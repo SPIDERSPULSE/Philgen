@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/marketing/brand-mark";
 import { FontSizeToggle } from "@/components/marketing/font-size-toggle";
 import { HeaderAuthLinks } from "@/components/marketing/header-auth-links";
-import { SocialLinks } from "@/components/marketing/social-links";
+import { PillCta } from "@/components/marketing/pill-cta";
 import { mainNav } from "@/lib/nav";
 import { siteConfig } from "@/lib/site";
 
@@ -27,6 +27,11 @@ type NavItem =
       children: readonly NavChild[];
     };
 
+const DARK_SECTIONS =
+  '[data-header="dark"], .philgen-convert--close, .philgen-team-section--navy';
+const CURVE =
+  "M 0 0 C 0 0 19.005 1.543 34.697 19.235 C 50.389 36.927 60.05 41 88 41 C 88 22.766 88 0 88 0 Z";
+
 function pathMatches(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -36,29 +41,59 @@ function groupActive(pathname: string, children: readonly NavChild[]) {
   return children.some((c) => pathMatches(pathname, c.href));
 }
 
+function RollLabel({ children }: { children: string }) {
+  return (
+    <span className="pg-roll">
+      <span className="pg-roll__inner" data-label={children}>
+        {children}
+      </span>
+    </span>
+  );
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [openDrop, setOpenDrop] = useState<string | null>(null);
+  const [mobileDrop, setMobileDrop] = useState<string | null>(null);
+  const [onDark, setOnDark] = useState(true);
   const [scrolled, setScrolled] = useState(false);
+  const closeTimer = useRef<number | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const next = window.scrollY > 24;
-      setScrolled(next);
-      document.documentElement.classList.toggle("philgen-chrome-scrolled", next);
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const probe = (headerRef.current?.offsetHeight ?? 60) / 2;
+      const sections = document.querySelectorAll<HTMLElement>(DARK_SECTIONS);
+      let dark = false;
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.height > 0 && rect.top <= probe && rect.bottom > probe) dark = true;
+      });
+      setOnDark(dark);
+      setScrolled(window.scrollY > 12);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure);
+    };
+    measure();
+    const settle = window.setTimeout(measure, 250);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      document.documentElement.classList.remove("philgen-chrome-scrolled");
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.clearTimeout(settle);
+      if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     setOpen(false);
     setOpenDrop(null);
+    setMobileDrop(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -66,209 +101,223 @@ export function SiteHeader() {
     return () => document.body.classList.remove("philgen-menu-open");
   }, [open]);
 
-  const overHero = pathname === "/" && !scrolled;
+  useEffect(() => {
+    if (!open && !openDrop) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      setOpenDrop(null);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setOpenDrop(null);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open, openDrop]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1100px)");
+    const onChange = () => {
+      if (mq.matches) setOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const showDrop = (id: string) => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    setOpenDrop(id);
+  };
+  const hideDrop = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpenDrop(null), 140);
+  };
+
   const nav = mainNav as readonly NavItem[];
-
-  const renderDropdownItems = (children: readonly NavChild[], closeMenu: boolean) =>
-    children.map((child) => (
-      <Link
-        key={child.href}
-        href={child.href}
-        className={`philgen-drop-item${pathMatches(pathname, child.href) ? " is-current" : ""}`}
-        onClick={() => {
-          if (closeMenu) setOpen(false);
-          setOpenDrop(null);
-        }}
-      >
-        <span className="philgen-drop-item__thumb" aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={child.thumb ?? "/img/icon.png"} alt="" />
-        </span>
-        <span className="philgen-drop-item__label">{child.label}</span>
-      </Link>
-    ));
-
-  const navLinks = (mobile: boolean) => (
-    <>
-      {nav.map((item) => {
-        if (!("children" in item) || !item.children) {
-          const href = item.href!;
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={`nav-item nav-link philgen-nav-link${pathMatches(pathname, href) ? " active" : ""}`}
-              onClick={() => setOpen(false)}
-            >
-              <i className={`fas ${item.icon} philgen-nav-icon`} aria-hidden />
-              <span>{item.label}</span>
-            </Link>
-          );
-        }
-
-        const id = item.id!;
-        const isOpen = mobile && openDrop === id;
-        const active = groupActive(pathname, item.children);
-
-        return (
-          <div
-            key={id}
-            className={`nav-item philgen-drop${active ? " is-active" : ""}${isOpen ? " is-open" : ""}${
-              mobile ? " philgen-drop--mobile" : " philgen-drop--desktop"
-            }`}
-          >
-            <button
-              type="button"
-              className={`nav-link philgen-drop-toggle${active ? " active" : ""}`}
-              aria-expanded={mobile ? isOpen : undefined}
-              aria-haspopup="true"
-              onClick={() => {
-                if (!mobile) return;
-                setOpenDrop((v) => (v === id ? null : id));
-              }}
-            >
-              <span className="philgen-drop-toggle__row">
-                <i className={`fas ${item.icon} philgen-nav-icon`} aria-hidden />
-                <span>{item.label}</span>
-              </span>
-              <i className="fas fa-chevron-down philgen-drop-caret" aria-hidden />
-            </button>
-            <div className={`philgen-drop-menu${isOpen ? " is-open" : ""}`}>
-              {renderDropdownItems(item.children, mobile)}
-            </div>
-          </div>
-        );
-      })}
-    </>
-  );
+  const tone = open ? "light" : onDark ? "dark" : "light";
 
   return (
     <header
-      className={`philgen-chrome${scrolled ? " is-scrolled" : ""}${
-        overHero ? " philgen-chrome--over-hero" : " philgen-chrome--solid"
-      }`}
+      ref={headerRef}
+      className={`pg-header pg-header--${tone}${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
     >
-      <div className="top-bar d-none d-lg-block philgen-top-bar">
-        <div className="container-fluid">
-          <div className="philgen-top-bar__inner philgen-top-bar__inner--meta-only">
-            <div className="philgen-top-bar__meta">
-              <div className="philgen-top-chip">
-                <i className="flaticon-calendar" aria-hidden />
-                <div>
-                  <span className="philgen-top-chip__label">Hours</span>
-                  <span className="philgen-top-chip__value">{siteConfig.hours}</span>
-                </div>
-              </div>
-              <a className="philgen-top-chip" href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>
-                <i className="flaticon-call" aria-hidden />
-                <div>
-                  <span className="philgen-top-chip__label">Call</span>
-                  <span className="philgen-top-chip__value">{siteConfig.phoneDisplay}</span>
-                </div>
-              </a>
-              <a className="philgen-top-chip" href={`mailto:${siteConfig.email}`}>
-                <i className="flaticon-send-mail" aria-hidden />
-                <div>
-                  <span className="philgen-top-chip__label">Email</span>
-                  <span className="philgen-top-chip__value">{siteConfig.email}</span>
-                </div>
-              </a>
-              <div className="philgen-top-chip philgen-top-chip--area">
-                <i className="fas fa-map-marker-alt" aria-hidden />
-                <div>
-                  <span className="philgen-top-chip__label">Service area</span>
-                  <span className="philgen-top-chip__value">{siteConfig.serviceArea}</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className="pg-header__bar">
+        <BrandMark compact showTagline={false} />
+
+        <nav className="pg-header__nav" aria-label="Main navigation">
+          <svg
+            className="pg-header__curve pg-header__curve--left"
+            viewBox="0 0 88 41"
+            preserveAspectRatio="none"
+            aria-hidden
+          >
+            <path d={CURVE} />
+          </svg>
+          <ul className="pg-header__links">
+            {nav.map((item) => {
+              if (!item.children) {
+                const href = item.href!;
+                const active = pathMatches(pathname, href);
+                return (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className={`pg-header__link${active ? " is-active" : ""}`}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      <RollLabel>{item.label}</RollLabel>
+                    </Link>
+                  </li>
+                );
+              }
+              const id = item.id!;
+              const active = groupActive(pathname, item.children);
+              const expanded = openDrop === id;
+              return (
+                <li
+                  key={id}
+                  className={`pg-header__group${expanded ? " is-open" : ""}`}
+                  onMouseEnter={() => showDrop(id)}
+                  onMouseLeave={hideDrop}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                      setOpenDrop((v) => (v === id ? null : v));
+                    }
+                  }}
+                >
+                  <button
+                    type="button"
+                    className={`pg-header__link${active ? " is-active" : ""}`}
+                    aria-expanded={expanded}
+                    aria-controls={`pg-drop-${id}`}
+                    onClick={() => setOpenDrop(id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowDown") {
+                        e.preventDefault();
+                        setOpenDrop(id);
+                        window.requestAnimationFrame(() =>
+                          document.querySelector<HTMLElement>(`#pg-drop-${id} a`)?.focus(),
+                        );
+                      }
+                    }}
+                  >
+                    <RollLabel>{item.label}</RollLabel>
+                  </button>
+                  <div className="pg-drop" id={`pg-drop-${id}`} hidden={!expanded}>
+                    <div className="pg-drop__panel">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          className={`pg-drop__item${pathname === child.href ? " is-current" : ""}`}
+                          onClick={() => setOpenDrop(null)}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={child.thumb ?? "/img/pg/hero-home.jpg"} alt="" loading="lazy" />
+                          <span>{child.label}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <svg
+            className="pg-header__curve pg-header__curve--right"
+            viewBox="0 0 88 41"
+            preserveAspectRatio="none"
+            aria-hidden
+          >
+            <path d={CURVE} />
+          </svg>
+        </nav>
+
+        <div className="pg-header__actions">
+          <HeaderAuthLinks />
+          <PillCta href="/contact?intent=quote" tone="header" className="pg-header__cta">
+            Get a Quote
+          </PillCta>
+          <button
+            type="button"
+            className="pg-header__toggle"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="pg-mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span />
+            <span />
+          </button>
         </div>
       </div>
 
-      <div
-        className={`nav-bar philgen-nav-fixed${
-          overHero ? " philgen-nav--over-hero" : " philgen-nav--solid"
-        }`}
-      >
-        <div className="container-fluid philgen-nav-shell">
-          <nav className="navbar navbar-expand-lg bg-dark navbar-dark philgen-navbar-frame">
-            <div className="philgen-mobile-nav-bar d-lg-none">
-              <div className="philgen-mobile-nav-bar__brand">
-                <BrandMark compact showTagline={false} />
-              </div>
-              <Link
-                className="btn philgen-mobile-nav-bar__cta"
-                href="/contact"
-                onClick={() => setOpen(false)}
-              >
-                Quote
-              </Link>
-              <div className="philgen-mobile-nav-bar__tools">
-                <FontSizeToggle />
-                <button
-                  type="button"
-                  className="navbar-toggler philgen-menu-open-btn"
-                  aria-label={open ? "Close menu" : "Open menu"}
-                  aria-expanded={open}
-                  onClick={() => setOpen((v) => !v)}
-                >
-                  {open ? (
-                    <i className="fas fa-times" aria-hidden />
-                  ) : (
-                    <span className="navbar-toggler-icon" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div className="philgen-desktop-nav">
-              <div className="philgen-desktop-nav__brand">
-                <BrandMark compact showTagline={false} />
-              </div>
-              <div className="navbar-nav philgen-desktop-nav__links">
-                {navLinks(false)}
-              </div>
-              <div className="philgen-desktop-nav__actions">
-                <SocialLinks className="philgen-header-social" />
-                <div className="philgen-cta-cluster">
-                  <HeaderAuthLinks
-                    onNavigate={() => setOpen(false)}
-                    variant="parallelogram"
-                  />
-                  <Link className="btn philgen-header-cta" href="/contact">
-                    Get A Quote
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className={`navbar-collapse philgen-nav d-lg-none${open ? " is-open" : ""}`}
-              id="navbarCollapse"
-            >
-              <div className="philgen-mobile-menu-panel">
-                <div className="navbar-nav philgen-mobile-menu-centered">
-                  {navLinks(true)}
-                  <HeaderAuthLinks onNavigate={() => setOpen(false)} />
-                </div>
-
-                <div className="philgen-mobile-menu-social">
-                  <p>Follow Philgen</p>
-                  <SocialLinks />
-                </div>
-
-                <div className="philgen-nav-cta philgen-nav-cta--pulse">
-                  <Link
-                    className="btn philgen-menu-cta-btn"
-                    href="/contact"
-                    onClick={() => setOpen(false)}
+      <div className="pg-mobile-menu" id="pg-mobile-menu" hidden={!open}>
+        <nav aria-label="Mobile navigation">
+          <ul className="pg-mobile-menu__list">
+            {nav.map((item) => {
+              if (!item.children) {
+                const href = item.href!;
+                return (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className={`pg-mobile-menu__link${pathMatches(pathname, href) ? " is-active" : ""}`}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              }
+              const id = item.id!;
+              const expanded = mobileDrop === id;
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    className={`pg-mobile-menu__link${groupActive(pathname, item.children) ? " is-active" : ""}`}
+                    aria-expanded={expanded}
+                    onClick={() => setMobileDrop(expanded ? null : id)}
                   >
-                    Get A Quote
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </nav>
+                    {item.label}
+                    <i className="fas fa-chevron-down" aria-hidden />
+                  </button>
+                  {expanded ? (
+                    <ul className="pg-mobile-menu__sub">
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            className={pathname === child.href ? "is-current" : undefined}
+                            onClick={() => setOpen(false)}
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <div className="pg-mobile-menu__foot">
+          <PillCta href="/contact?intent=quote" onClick={() => setOpen(false)}>
+            Get a Quote
+          </PillCta>
+          <div className="pg-mobile-menu__meta">
+            <HeaderAuthLinks className="pg-mobile-menu__auth" onNavigate={() => setOpen(false)} />
+            <a href={`tel:${siteConfig.phone.replace(/[\s-]/g, "")}`}>{siteConfig.phoneDisplay}</a>
+            <FontSizeToggle />
+          </div>
         </div>
       </div>
     </header>

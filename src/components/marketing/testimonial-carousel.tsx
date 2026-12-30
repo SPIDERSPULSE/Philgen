@@ -11,58 +11,73 @@ export type TestimonialItem = {
 
 export function TestimonialCarousel({ items }: { items: TestimonialItem[] }) {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (items.length < 2) return;
+    if (items.length < 2 || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
       setActive((i) => (i + 1) % items.length);
-    }, 6500);
+    }, 7000);
     return () => window.clearInterval(id);
-  }, [items.length]);
+  }, [items.length, paused]);
 
   if (items.length === 0) return null;
-  const t = items[active];
+  const t = items[active] ?? items[0]!;
 
   return (
-    <div className="philgen-testimonial-carousel">
-      <div className="philgen-testimonial-carousel__nav">
-        {items.map((item, i) => (
-          <button
-            key={item.name}
-            type="button"
-            className={`philgen-testimonial-carousel__thumb${i === active ? " is-active" : ""}`}
-            aria-label={`Show testimonial from ${item.name}`}
-            aria-pressed={i === active}
-            onClick={() => setActive(i)}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={item.image} alt="" />
-          </button>
-        ))}
+    <div
+      className="pg-testi"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="pg-testi__media">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img key={t.image + active} src={t.image} alt="" />
       </div>
-
-      <div className="philgen-testimonial-carousel__panel" key={t.name}>
-        <i className="fas fa-quote-left philgen-testimonial-carousel__quote-icon" aria-hidden />
-        <p className="philgen-testimonial-carousel__quote">{t.quote}</p>
-        <h3>{t.name}</h3>
-        <h4>{t.role}</h4>
-      </div>
-
-      <div className="philgen-testimonial-carousel__arrows">
-        <button
-          type="button"
-          aria-label="Previous testimonial"
-          onClick={() => setActive((i) => (i - 1 + items.length) % items.length)}
-        >
-          <i className="fas fa-chevron-left" aria-hidden />
-        </button>
-        <button
-          type="button"
-          aria-label="Next testimonial"
-          onClick={() => setActive((i) => (i + 1) % items.length)}
-        >
-          <i className="fas fa-chevron-right" aria-hidden />
-        </button>
+      <div className="pg-testi__body">
+        <figure key={active} className="pg-testi__figure" aria-live="polite">
+          <i className="fas fa-quote-left" aria-hidden />
+          <blockquote>{t.quote}</blockquote>
+          <figcaption>
+            <strong>{t.name}</strong>
+            <span>{t.role}</span>
+          </figcaption>
+        </figure>
+        {items.length > 1 ? (
+          <div className="pg-testi__controls">
+            <div className="pg-testi__dots">
+              {items.map((item, i) => (
+                <button
+                  key={`${item.name}-${i}`}
+                  type="button"
+                  className={i === active ? "is-active" : undefined}
+                  aria-label={`Show testimonial from ${item.name}`}
+                  aria-pressed={i === active}
+                  onClick={() => setActive(i)}
+                />
+              ))}
+            </div>
+            <div className="pg-testi__arrows">
+              <button
+                type="button"
+                aria-label="Previous testimonial"
+                onClick={() => setActive((i) => (i - 1 + items.length) % items.length)}
+              >
+                <i className="fas fa-arrow-left" aria-hidden />
+              </button>
+              <button
+                type="button"
+                aria-label="Next testimonial"
+                onClick={() => setActive((i) => (i + 1) % items.length)}
+              >
+                <i className="fas fa-arrow-right" aria-hidden />
+              </button>
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );

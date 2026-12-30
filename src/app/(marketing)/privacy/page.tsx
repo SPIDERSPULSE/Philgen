@@ -17,7 +17,7 @@ export default function PrivacyPage() {
               sell your personal information. Data is stored securely and
               accessed only by authorized Philgen staff.
             </p>
-            <h3 style={{ color: "#030f27" }}>Kenya Data Protection Act</h3>
+            <h3 style={{ color: "#0c0c0d" }}>Kenya Data Protection Act</h3>
             <p>
               We process personal data under Kenya&apos;s Data Protection Act,
               2019. Lawful bases typically include your consent (forms, cookies

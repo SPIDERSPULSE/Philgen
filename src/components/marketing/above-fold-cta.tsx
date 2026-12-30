@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PillCta } from "@/components/marketing/pill-cta";
 
 export function AboveFoldCta({
   title,
@@ -16,28 +17,19 @@ export function AboveFoldCta({
   secondaryLabel?: string;
 }) {
   return (
-    <div className="feature wow fadeInUp" style={{ paddingTop: 28, paddingBottom: 28 }}>
-      <div className="container-fluid">
-        <div className="row align-items-center">
-          <div className="col-lg-8">
-            <span className="feature-item" style={{ background: "transparent" }}>
-              <div className="feature-text">
-                <h3 style={{ color: "#030f27", marginBottom: 8 }}>{title}</h3>
-                <p className="mb-0">{body}</p>
-              </div>
-            </span>
+    <div className="pg-inline-cta-wrap">
+      <div className="pg-shell">
+        <div className="pg-inline-cta">
+          <div>
+            <h2>{title}</h2>
+            <p>{body}</p>
           </div>
-          <div className="col-lg-4 text-lg-right mt-3 mt-lg-0">
-            <Link className="btn" href={primaryHref}>
-              {primaryLabel}
-            </Link>
+          <div className="pg-actions">
+            <PillCta href={primaryHref}>{primaryLabel}</PillCta>
             {secondaryHref && secondaryLabel ? (
-              <>
-                {" "}
-                <Link className="btn" href={secondaryHref} style={{ marginLeft: 8 }}>
-                  {secondaryLabel}
-                </Link>
-              </>
+              <Link className="btn philgen-btn-secondary" href={secondaryHref}>
+                {secondaryLabel}
+              </Link>
             ) : null}
           </div>
         </div>

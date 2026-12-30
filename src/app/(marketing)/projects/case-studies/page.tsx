@@ -61,10 +61,10 @@ export default function CaseStudiesPage() {
                   />
                 </div>
                 <div className="col-md-7">
-                  <p className="mb-1" style={{ color: "#fdbe33", fontWeight: 600 }}>
+                  <p className="mb-1 pg-meta">
                     {study.location}
                   </p>
-                  <h3 style={{ color: "#030f27" }}>{study.title}</h3>
+                  <h3 style={{ color: "#0c0c0d" }}>{study.title}</h3>
                   <p>
                     <strong>Challenge:</strong> {study.challenge}
                   </p>

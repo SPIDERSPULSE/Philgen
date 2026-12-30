@@ -12,7 +12,7 @@ const items = [
   { href: "/", label: "Home", icon: "fa-home", type: "link" as const },
   { href: "/contact?intent=quote", label: "Quote", icon: "fa-file-invoice", type: "link" as const },
   { href: telHref, label: "Call", icon: "fa-phone-alt", type: "tel" as const },
-  { href: waHref, label: "WhatsApp", icon: "fa-brands fa-whatsapp", type: "ext" as const },
+  { href: waHref, label: "WhatsApp", icon: "fab fa-whatsapp", type: "ext" as const },
 ] as const;
 
 export function MobileBottomNav() {
@@ -33,7 +33,7 @@ export function MobileBottomNav() {
             >
               <i
                 className={
-                  item.icon.startsWith("fa-brands")
+                  item.icon.startsWith("fab")
                     ? item.icon
                     : `fas ${item.icon}`
                 }

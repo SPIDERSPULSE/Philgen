@@ -81,7 +81,7 @@ export function buildInvoiceHtml({
   <title>Invoice ${escapeHtml(invoice.id.slice(0, 8))}</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: Georgia, "Times New Roman", serif; color: #1a2b4a; margin: 0; padding: 32px; }
+    body { font-family: Georgia, "Times New Roman", serif; color: #1d1d1f; margin: 0; padding: 32px; }
     h1 { font-size: 28px; margin: 0 0 8px; }
     .muted { color: #5c6778; font-size: 13px; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
@@ -90,7 +90,7 @@ export function buildInvoiceHtml({
     th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #5c6778; }
     .num { text-align: right; }
     .total { margin-top: 16px; font-size: 18px; font-weight: bold; text-align: right; }
-    .note { margin-top: 24px; padding: 12px; background: #f7f4ef; border-left: 3px solid #fdbe33; font-size: 13px; }
+    .note { margin-top: 24px; padding: 12px; background: #f7f4ef; border-left: 3px solid #d6a04a; font-size: 13px; }
     @media print {
       body { padding: 0; }
       .no-print { display: none !important; }

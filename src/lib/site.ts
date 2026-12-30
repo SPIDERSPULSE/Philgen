@@ -105,7 +105,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Fixed consultation fee",
     priceFromKes: 15000,
     priceNote: "From KES 15,000 per session · Full written brief from KES 35,000",
-    image: "/img/service-2.jpg",
+    image: "/img/pg/consultation.jpg",
     isCore: true,
   },
   {
@@ -121,7 +121,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Daily / weekly site presence",
     priceFromKes: 8000,
     priceNote: "From KES 8,000 / day · Weekly packages from KES 35,000",
-    image: "/img/service-1.jpg",
+    image: "/img/pg/supervision.jpg",
     isCore: true,
   },
   {
@@ -137,7 +137,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Percentage of project or monthly retainer",
     priceFromKes: 120000,
     priceNote: "From KES 120,000 / month · or 3–6% of project value",
-    image: "/img/service-3.jpg",
+    image: "/img/pg/project-management.jpg",
     isCore: true,
   },
   {
@@ -151,7 +151,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Quoted per scope (BOQ / package)",
     priceFromKes: 4500,
     priceNote: "Indicative from KES 4,500 / sqft (shell & core varies by spec)",
-    image: "/img/service-1.jpg",
+    image: "/img/pg/construction.jpg",
   },
   {
     slug: "design",
@@ -164,7 +164,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Fixed design package",
     priceFromKes: 80000,
     priceNote: "From KES 80,000 for residential concept packs · larger scopes quoted",
-    image: "/img/service-3.jpg",
+    image: "/img/pg/design.jpg",
   },
   {
     slug: "finishing",
@@ -177,7 +177,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Package or rate card by room/area",
     priceFromKes: 2500,
     priceNote: "From KES 2,500 / sqft finishing band (spec-dependent)",
-    image: "/img/service-4.jpg",
+    image: "/img/pg/finishing.jpg",
   },
   {
     slug: "civil",
@@ -190,7 +190,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Scoped engineering support fee",
     priceFromKes: 100000,
     priceNote: "From KES 100,000 depending on site complexity",
-    image: "/img/service-5.jpg",
+    image: "/img/pg/civil.jpg",
   },
   {
     slug: "landscaping",
@@ -203,7 +203,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Quoted per outdoor package",
     priceFromKes: 150000,
     priceNote: "From KES 150,000 for modest compound upgrades",
-    image: "/img/service-6.jpg",
+    image: "/img/pg/landscaping.jpg",
   },
   {
     slug: "mep",
@@ -216,7 +216,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Supervision fee or package quote",
     priceFromKes: 45000,
     priceNote: "Supervision from KES 45,000 / week · full MEP packages quoted",
-    image: "/img/service-5.jpg",
+    image: "/img/pg/mep.jpg",
   },
   {
     slug: "maintenance",
@@ -231,7 +231,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Call-out fee or monthly retainer",
     priceFromKes: 12000,
     priceNote: "From KES 12,000 per call-out · retainers quoted by property size",
-    image: "/img/service-2.jpg",
+    image: "/img/pg/maintenance.jpg",
   },
   {
     slug: "drainage",
@@ -246,7 +246,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Quoted per system / run",
     priceFromKes: 85000,
     priceNote: "From KES 85,000 depending on length, depth, and access",
-    image: "/img/service-5.jpg",
+    image: "/img/pg/drainage.jpg",
   },
   {
     slug: "roads",
@@ -259,7 +259,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Quoted per sqm / package",
     priceFromKes: 3500,
     priceNote: "Indicative from KES 3,500 / sqm (spec and base prep dependent)",
-    image: "/img/service-6.jpg",
+    image: "/img/pg/roads.jpg",
   },
   {
     slug: "steel",
@@ -272,7 +272,7 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Quoted per piece / tonnage",
     priceFromKes: 45000,
     priceNote: "From KES 45,000 for modest gate/frame packages · larger scopes quoted",
-    image: "/img/service-1.jpg",
+    image: "/img/pg/steel.jpg",
   },
 ] as const;
 

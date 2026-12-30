@@ -93,7 +93,7 @@ export function TestimonialSubmitForm() {
               />
             </div>
             {message ? (
-              <p style={{ color: status === "fallback" ? "#c0392b" : "#030f27" }}>
+              <p style={{ color: status === "fallback" ? "#c0392b" : "#0c0c0d" }}>
                 {message}
               </p>
             ) : null}

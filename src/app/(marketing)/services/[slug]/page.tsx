@@ -188,23 +188,11 @@ export default async function ServiceDetailPage({ params }: Props) {
             </div>
           </div>
           <div className="col-lg-7">
-            <span className="philgen-convert__path">{path}</span>
-            <div className="section-header text-left" style={{ marginBottom: 12 }}>
-              <p>Service</p>
-              <h2 id="heading-promise">{service.title}</h2>
+            <div className="section-header text-left" style={{ marginBottom: 16 }}>
+              <h2 id="heading-promise">{service.short}</h2>
             </div>
-            <p>
-              <strong>{service.short}</strong>
-            </p>
             <p>{service.description}</p>
-            <p
-              style={{
-                background: "#030f27",
-                color: "#fdbe33",
-                padding: "12px 16px",
-                fontWeight: 600,
-              }}
-            >
+            <p className="pg-price-box">
               Guide pricing: {service.price_note}
             </p>
             <p className="philgen-service-trust">
@@ -267,22 +255,22 @@ export default async function ServiceDetailPage({ params }: Props) {
             </Link>
           </div>
           <div className="col-lg-5 mb-4">
-            <div className="philgen-convert__card" style={{ background: "#030f27", color: "#ddd", borderColor: "#030f27" }}>
-              <h3 style={{ color: "#fdbe33" }}>Related paths</h3>
-              <ul className="philgen-convert__list">
+            <div className="pg-related">
+              <h3>Related services</h3>
+              <ul>
                 {related.map((s) => (
                   <li key={s.slug}>
-                    <Link href={servicePath(s.slug)} style={{ color: "#fff" }}>
-                      {s.title}
-                    </Link>{" "}
-                    <code style={{ color: "#fdbe33", background: "transparent" }}>
-                      /services/{s.slug}
-                    </code>
+                    <Link href={servicePath(s.slug)}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={s.image} alt="" loading="lazy" />
+                      <span>{s.title}</span>
+                      <i className="fas fa-arrow-right" aria-hidden />
+                    </Link>
                   </li>
                 ))}
               </ul>
-              <Link href="/services" style={{ color: "#fdbe33" }}>
-                All services →
+              <Link className="pg-textlink pg-textlink--light" href="/services">
+                All services
               </Link>
             </div>
           </div>

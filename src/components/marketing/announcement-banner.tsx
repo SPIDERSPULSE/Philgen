@@ -25,7 +25,7 @@ export async function AnnouncementBanner() {
   const message = active[0]!.message;
 
   return (
-    <div className="philgen-announcement" role="status">
+    <div className="philgen-announcement" role="status" data-header="dark">
       <div className="container-fluid">
         <p>{message}</p>
       </div>

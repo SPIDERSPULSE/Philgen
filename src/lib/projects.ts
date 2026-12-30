@@ -105,13 +105,13 @@ export const projectsHubLinks = [
     href: "/projects/future",
     label: "Future Pipeline",
     desc: "Upcoming engagements and reserved programme slots.",
-    image: "/img/portfolio-5.jpg",
+    image: "/img/pg/development.jpg",
   },
   {
     href: "/projects/site-reports",
     label: "Site Reports",
     desc: "Weekly photo reports and owner-friendly transparency.",
-    image: "/img/portfolio-6.jpg",
+    image: "/img/pg/supervision.jpg",
   },
   {
     href: "/projects/quality-assurance",
@@ -198,14 +198,14 @@ export const futurePipeline = [
     title: "Residential extension — design-to-build",
     area: "Karen",
     eta: "Q1 programme slot",
-    image: "/img/portfolio-6.jpg",
+    image: "/img/pg/extension-after.jpg",
     note: "Feasibility complete; awaiting NCA submission window.",
   },
   {
     title: "Estate maintenance retainer",
     area: "Kiambu",
     eta: "Rolling start",
-    image: "/img/service-6.jpg",
+    image: "/img/pg/maintenance.jpg",
     note: "Planned reactive + preventive visits across 4 units.",
   },
   {

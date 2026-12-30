@@ -46,28 +46,44 @@ export default async function AboutPage() {
 
       {/* 2 — Fit */}
       <ConvertSection id="fit" eyebrow="Who we serve" title="Built for Kenyan sites">
-        <div className="row">
-          <div className="col-md-4">
-            <div className="philgen-convert__card">
-              <h3>Homeowners</h3>
-              <p>Extensions, renovations, and remote supervision with weekly updates.</p>
-              <Link href="/for-homeowners">For homeowners →</Link>
-            </div>
-          </div>
-          <div className="col-md-4">
-            <div className="philgen-convert__card">
-              <h3>Businesses</h3>
-              <p>Fit-outs and light commercial work with a single accountable contact.</p>
-              <Link href="/for-businesses">For businesses →</Link>
-            </div>
-          </div>
-          <div className="col-md-4">
-            <div className="philgen-convert__card">
-              <h3>Developers</h3>
-              <p>Programme control, site oversight, and clear reporting cadence.</p>
-              <Link href="/for-developers">For developers →</Link>
-            </div>
-          </div>
+        <div className="pg-grid pg-grid--3">
+          {[
+            {
+              title: "Homeowners",
+              body: "Extensions, renovations, and remote supervision with weekly updates.",
+              href: "/for-homeowners",
+              cta: "For homeowners",
+              image: "/img/pg/hero-home.jpg",
+            },
+            {
+              title: "Businesses",
+              body: "Fit-outs and light commercial work with a single accountable contact.",
+              href: "/for-businesses",
+              cta: "For businesses",
+              image: "/img/pg/fitout-after.jpg",
+            },
+            {
+              title: "Developers",
+              body: "Programme control, site oversight, and clear reporting cadence.",
+              href: "/for-developers",
+              cta: "For developers",
+              image: "/img/pg/development.jpg",
+            },
+          ].map((item) => (
+            <Link key={item.href} href={item.href} className="pg-card pg-card--white">
+              <div className="pg-card__media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.image} alt="" loading="lazy" />
+              </div>
+              <div className="pg-card__body">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+                <span className="pg-more">
+                  {item.cta} <i className="fas fa-arrow-right" aria-hidden />
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </ConvertSection>
 
@@ -120,7 +136,10 @@ export default async function AboutPage() {
                 </div>
                 <div className="team-text">
                   <h2>{member.name}</h2>
-                  {member.title ? <p className="philgen-team-card__title">{member.title}</p> : null}
+                  {member.title &&
+                  !member.role.toLowerCase().startsWith(member.title.trim().toLowerCase()) ? (
+                    <p className="philgen-team-card__title">{member.title}</p>
+                  ) : null}
                   <p>{member.role}</p>
                 </div>
               </div>

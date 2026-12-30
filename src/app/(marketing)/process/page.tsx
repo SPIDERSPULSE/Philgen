@@ -83,7 +83,7 @@ export default function ProcessPage() {
           {processSteps.map((step, i) => (
             <div className="col-md-4" key={step.title}>
               <div className="philgen-convert__card">
-                <span style={{ color: "#fdbe33", fontWeight: 700 }}>
+                <span className="pg-process__num">
                   0{i + 1}
                 </span>
                 <h3>{step.title}</h3>

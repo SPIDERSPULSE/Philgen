@@ -23,7 +23,7 @@ export default function HtmlSitemapPage() {
       />
       <div className="about">
         <div className="container">
-          <h3 style={{ color: "#030f27" }}>Company</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Company</h3>
           <p>
             <Link href="/">Home</Link> · <Link href="/about">About</Link> ·{" "}
             <Link href="/team">Team</Link> · <Link href="/careers">Careers</Link> ·{" "}
@@ -31,7 +31,7 @@ export default function HtmlSitemapPage() {
             <Link href="/why-philgen">Why Philgen</Link> ·{" "}
             <Link href="/testimonials">Testimonials</Link> · <Link href="/faq">FAQ</Link>
           </p>
-          <h3 style={{ color: "#030f27" }}>Services</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Services</h3>
           <p>
             <Link href="/services">All services</Link>
             {coreServices.map((s) => (
@@ -43,7 +43,7 @@ export default function HtmlSitemapPage() {
             {" · "}
             <Link href="/specialties">Specialties</Link>
           </p>
-          <h3 style={{ color: "#030f27" }}>Specialties</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Specialties</h3>
           <p>
             {fallbackSpecialties.map((s, i) => (
               <span key={s.slug}>
@@ -52,13 +52,13 @@ export default function HtmlSitemapPage() {
               </span>
             ))}
           </p>
-          <h3 style={{ color: "#030f27" }}>For you</h3>
+          <h3 style={{ color: "#0c0c0d" }}>For you</h3>
           <p>
             <Link href="/for-homeowners">Homeowners</Link> ·{" "}
             <Link href="/for-businesses">Businesses</Link> ·{" "}
             <Link href="/for-developers">Developers</Link>
           </p>
-          <h3 style={{ color: "#030f27" }}>Portfolio & locations</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Portfolio & locations</h3>
           <p>
             <Link href="/portfolio">Projects</Link>
             {fallbackLocations.map((l) => (
@@ -68,13 +68,13 @@ export default function HtmlSitemapPage() {
               </span>
             ))}
           </p>
-          <h3 style={{ color: "#030f27" }}>Resources</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Resources</h3>
           <p>
             <Link href="/resources">Resources hub</Link> · <Link href="/blog">Blog</Link> ·{" "}
             <Link href="/toolkit">Toolkit</Link> · <Link href="/estimator">Estimator</Link> ·{" "}
             <Link href="/process">Process</Link> · <Link href="/guarantee">Guarantee</Link>
           </p>
-          <h3 style={{ color: "#030f27" }}>Toolkit</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Toolkit</h3>
           <p>
             {fallbackToolkit.map((t, i) => (
               <span key={t.slug}>
@@ -83,7 +83,7 @@ export default function HtmlSitemapPage() {
               </span>
             ))}
           </p>
-          <h3 style={{ color: "#030f27" }}>Legal</h3>
+          <h3 style={{ color: "#0c0c0d" }}>Legal</h3>
           <p>
             <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> ·{" "}
             <Link href="/cookies">Cookies</Link> · <Link href="/accessibility">Accessibility</Link>

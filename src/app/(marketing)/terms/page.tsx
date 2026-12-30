@@ -17,7 +17,7 @@ export default function TermsPage() {
               in writing before work begins. We only accept engagements we are
               qualified to deliver.
             </p>
-            <h3 style={{ color: "#030f27" }}>Privacy and Kenya DPA</h3>
+            <h3 style={{ color: "#0c0c0d" }}>Privacy and Kenya DPA</h3>
             <p>
               How we collect and use personal data is described in our{" "}
               <a href="/privacy">Privacy Policy</a>. Processing follows Kenya&apos;s

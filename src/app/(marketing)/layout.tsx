@@ -12,9 +12,8 @@ export default function MarketingLayout({
     <div className="philgen-template philgen-has-mobile-chrome">
       <MarketingChrome />
       <div className="wrapper">
-        <AnnouncementBanner />
         <SiteHeader />
-        <div className="philgen-chrome-spacer" aria-hidden="true" />
+        <AnnouncementBanner />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>

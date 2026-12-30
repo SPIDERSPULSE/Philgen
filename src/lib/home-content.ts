@@ -14,6 +14,7 @@ export const homeAudiencePaths = [
     title: "Build or renovate with clear updates",
     body: "Fixed-scope quotes, weekly photos, and one engineer contact for your home project.",
     icon: "fa-home",
+    image: "/img/pg/hero-home.jpg",
   },
   {
     href: "/for-businesses",
@@ -21,6 +22,7 @@ export const homeAudiencePaths = [
     title: "Fit-outs and commercial works that stay open",
     body: "Coordinated trades, schedules, and reporting so your operations keep moving.",
     icon: "fa-store",
+    image: "/img/pg/fitout-after.jpg",
   },
   {
     href: "/for-developers",
@@ -28,6 +30,7 @@ export const homeAudiencePaths = [
     title: "Programme discipline for multi-unit sites",
     body: "Pre-construction clarity, supervision depth, and handover documentation you can scale — including investor-ready reporting.",
     icon: "fa-city",
+    image: "/img/pg/development.jpg",
   },
 ] as const;
 
@@ -107,22 +110,22 @@ export const homeTransformations = [
   {
     title: "Home extension oversight",
     location: "Nairobi",
-    during: "/img/portfolio-1.jpg",
-    after: "/img/portfolio-4.jpg",
+    during: "/img/pg/extension-during.jpg",
+    after: "/img/pg/extension-after.jpg",
     note: "Weekly supervision through finishing — owners saw progress every week.",
   },
   {
     title: "Commercial coordination",
     location: "Greater Nairobi",
-    during: "/img/portfolio-3.jpg",
-    after: "/img/portfolio-5.jpg",
+    during: "/img/pg/fitout-during.jpg",
+    after: "/img/pg/fitout-after.jpg",
     note: "Trades sequenced under one PM so handover stayed on programme.",
   },
   {
     title: "Civil & site works",
     location: "Juja corridor",
-    during: "/img/portfolio-5.jpg",
-    after: "/img/portfolio-6.jpg",
+    during: "/img/pg/drainage.jpg",
+    after: "/img/pg/roads.jpg",
     note: "Drainage and pavement works delivered with clear site reporting.",
   },
 ] as const;

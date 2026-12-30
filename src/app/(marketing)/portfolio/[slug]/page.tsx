@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/marketing/page-header";
+import { portfolioFallback } from "@/lib/projects";
 import { createClient } from "@/lib/supabase/server";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -65,6 +66,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   const project = data ?? samples[slug];
   if (!project) notFound();
+  const image = portfolioFallback.find((p) => p.slug === slug)?.image ?? "/img/single.jpg";
 
   return (
     <>
@@ -75,8 +77,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <div className="col-lg-8">
               <div className="single-content print-friendly">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/single.jpg" alt={project.title} />
-                <h2>{project.title}</h2>
+                <img src={image} alt={project.title} />
                 <p>
                   <strong>Client:</strong> {project.client_name}
                 </p>
