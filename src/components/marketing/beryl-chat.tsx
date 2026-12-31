@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { MessageText } from "@/components/beryl/message-text";
 import { siteConfig } from "@/lib/site";
 import { trackLead } from "@/lib/track";
+import { whatsappHref } from "@/lib/whatsapp";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -23,6 +24,10 @@ const SUGGESTIONS = [
   "Can you supervise my site while I'm abroad?",
   "I'd like to book a site visit",
 ];
+
+const WHATSAPP_HREF = whatsappHref(
+  `Hi ${siteConfig.name}, I would like to enquire about a construction project.`,
+);
 
 /** One ID per chat, so its messages stay together in the team's records. */
 function chatId(renew = false): string {
@@ -187,16 +192,33 @@ export function BerylChat({
 
   if (!open) {
     return (
-      <button
-        ref={launcherRef}
-        type="button"
-        className="pg-beryl-launch"
-        onClick={() => onOpenChange(true)}
-        aria-haspopup="dialog"
-      >
-        <i className="fas fa-comment-dots" aria-hidden />
-        <span>Ask Beryl</span>
-      </button>
+      <div className="pg-assist" role="group" aria-label="Chat with Philgen">
+        <button
+          ref={launcherRef}
+          type="button"
+          className="pg-beryl-launch"
+          onClick={() => onOpenChange(true)}
+          aria-haspopup="dialog"
+        >
+          <span className="pg-beryl-launch__mark" aria-hidden>
+            <i className="fas fa-comment-dots" />
+          </span>
+          <span className="pg-beryl-launch__copy">
+            <strong>Ask Beryl</strong>
+            <small>AI assistant</small>
+          </span>
+        </button>
+        <a
+          className="pg-assist__wa"
+          href={WHATSAPP_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          title="WhatsApp"
+        >
+          <i className="fab fa-whatsapp" aria-hidden />
+        </a>
+      </div>
     );
   }
 
@@ -214,11 +236,22 @@ export function BerylChat({
       <header className="pg-beryl__head">
         <span className="pg-beryl__avatar" aria-hidden>
           B
+          <span className="pg-beryl__live" />
         </span>
         <div>
           <strong>Beryl</strong>
-          <small>Philgen AI assistant</small>
+          <small>Online · Philgen assistant</small>
         </div>
+        <a
+          className="pg-beryl__wa-icon"
+          href={WHATSAPP_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Continue on WhatsApp"
+          title="WhatsApp"
+        >
+          <i className="fab fa-whatsapp" aria-hidden />
+        </a>
         {messages.length > 0 ? (
           <button type="button" onClick={reset} aria-label="Start a new chat" title="New chat">
             <i className="fas fa-redo" aria-hidden />
@@ -229,27 +262,58 @@ export function BerylChat({
         </button>
       </header>
 
+      <a
+        className="pg-beryl__whatsapp"
+        href={WHATSAPP_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i className="fab fa-whatsapp" aria-hidden />
+        <span>
+          <strong>Prefer a person?</strong>
+          <small>Continue the conversation on WhatsApp</small>
+        </span>
+        <i className="fas fa-arrow-right" aria-hidden />
+      </a>
+
       <div className="pg-beryl__log" ref={logRef} role="log" aria-live="polite" aria-busy={busy}>
-        <div className="pg-beryl__msg">
-          <p>{GREETING}</p>
+        <div className="pg-beryl__row">
+          <span className="pg-beryl__mini" aria-hidden>
+            B
+          </span>
+          <div className="pg-beryl__msg">
+            <p>{GREETING}</p>
+          </div>
         </div>
         {messages.map((m, i) => (
           <div
             key={i}
-            className={`pg-beryl__msg${m.role === "user" ? " pg-beryl__msg--user" : ""}`}
+            className={`pg-beryl__row${m.role === "user" ? " pg-beryl__row--user" : ""}`}
           >
-            {m.role === "user" ? (
-              <p>{m.content}</p>
-            ) : (
-              <MessageText text={m.content} onNavigate={onNavigate} />
-            )}
+            {m.role === "assistant" ? (
+              <span className="pg-beryl__mini" aria-hidden>
+                B
+              </span>
+            ) : null}
+            <div className={`pg-beryl__msg${m.role === "user" ? " pg-beryl__msg--user" : ""}`}>
+              {m.role === "user" ? (
+                <p>{m.content}</p>
+              ) : (
+                <MessageText text={m.content} onNavigate={onNavigate} />
+              )}
+            </div>
           </div>
         ))}
         {waiting ? (
-          <div className="pg-beryl__msg pg-beryl__typing" role="status" aria-label="Beryl is typing">
-            <span />
-            <span />
-            <span />
+          <div className="pg-beryl__row">
+            <span className="pg-beryl__mini" aria-hidden>
+              B
+            </span>
+            <div className="pg-beryl__msg pg-beryl__typing" role="status" aria-label="Beryl is typing">
+              <span />
+              <span />
+              <span />
+            </div>
           </div>
         ) : null}
         {error ? (
@@ -259,6 +323,7 @@ export function BerylChat({
         ) : null}
         {messages.length === 0 ? (
           <div className="pg-beryl__suggest">
+            <p>Try one of these</p>
             {SUGGESTIONS.map((s) => (
               <button key={s} type="button" onClick={() => void send(s)}>
                 {s}
@@ -276,7 +341,7 @@ export function BerylChat({
           maxLength={MAX_INPUT}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={onInputKey}
-          placeholder="Type your question"
+          placeholder="Ask about your project"
           aria-label="Your message"
         />
         <button type="submit" disabled={busy || !input.trim()} aria-label="Send message">

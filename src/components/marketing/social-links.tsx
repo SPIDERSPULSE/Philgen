@@ -37,10 +37,16 @@ function isConfiguredSocial(key: string, href: string | undefined) {
 export function SocialLinks({
   className = "",
   social,
+  alwaysShow = false,
+  omit = [],
 }: {
   className?: string;
   /** Optional per-person socials; defaults to company socials. */
   social?: SocialHrefMap;
+  /** Keep the full company set visible even before a profile URL is added. */
+  alwaysShow?: boolean;
+  /** Drop selected networks from a tight placement, such as the desktop header. */
+  omit?: ReadonlyArray<(typeof ICONS)[number]["key"]>;
 }) {
   const map = {
     facebook: social?.facebook || siteConfig.social.facebook,
@@ -51,24 +57,37 @@ export function SocialLinks({
     whatsapp: social?.whatsapp || whatsappHref(),
   };
 
-  const items = ICONS.filter((item) => isConfiguredSocial(item.key, map[item.key]));
+  const items = (alwaysShow
+    ? ICONS
+    : ICONS.filter((item) => isConfiguredSocial(item.key, map[item.key]))
+  ).filter((item) => !omit.includes(item.key));
 
   if (items.length === 0) return null;
 
   return (
     <div className={`philgen-social-links ${className}`.trim()}>
-      {items.map((item) => (
-        <a
-          key={item.key}
-          href={map[item.key]}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={item.label}
-          title={item.label}
-        >
-          <i className={`fab ${item.icon}`} aria-hidden />
-        </a>
-      ))}
+      {items.map((item) => {
+        const configured = isConfiguredSocial(item.key, map[item.key]);
+        const href = configured ? map[item.key] : "/contact";
+        const external = configured;
+        return (
+          <a
+            key={item.key}
+            href={href}
+            {...(external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            aria-label={
+              configured
+                ? item.label
+                : `${item.label} — contact Philgen`
+            }
+            title={configured ? item.label : `${item.label} · contact us`}
+          >
+            <i className={`fab ${item.icon}`} aria-hidden />
+          </a>
+        );
+      })}
     </div>
   );
 }

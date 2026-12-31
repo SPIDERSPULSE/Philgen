@@ -55,7 +55,7 @@ const columns = [
 ];
 
 const legalLinks = [
-  { href: "/login", label: "Client login" },
+  { href: "/login", label: "Client portal" },
   { href: "/terms", label: "Terms" },
   { href: "/privacy", label: "Privacy" },
   { href: "/cookies", label: "Cookies" },
@@ -78,6 +78,9 @@ export function SiteFooter() {
             <Link className="pg-textlink pg-textlink--light" href="/estimator">
               Try the cost estimator
             </Link>
+            <Link className="pg-textlink pg-textlink--light" href="/login">
+              Client portal
+            </Link>
           </div>
         </div>
 
@@ -95,7 +98,7 @@ export function SiteFooter() {
               <li>{siteConfig.hours}</li>
               <li>{siteConfig.serviceArea}</li>
             </ul>
-            <SocialLinks className="pg-footer__social" />
+            <SocialLinks className="pg-footer__social" alwaysShow />
           </div>
 
           {columns.map((col) => (
@@ -113,6 +116,7 @@ export function SiteFooter() {
         </div>
 
         <div className="pg-footer__audiences">
+          <Link href="/login">Client portal</Link>
           <Link href="/for-homeowners">For Homeowners</Link>
           <Link href="/for-businesses">For Businesses</Link>
           <Link href="/for-developers">For Developers</Link>

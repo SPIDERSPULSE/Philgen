@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
+import { AuthBackLink } from "@/components/auth/auth-back-link";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
 import { safeRelativePath } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/client";
@@ -48,6 +49,7 @@ function LoginForm() {
 
   return (
     <div className="philgen-auth__card">
+      <AuthBackLink />
       <h1>Sign in</h1>
       <p>Access your Philgen client or admin portal.</p>
 

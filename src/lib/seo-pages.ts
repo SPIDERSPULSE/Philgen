@@ -124,7 +124,7 @@ const pages: Record<string, SeoPage> = {
   "/contact": {
     title: "Contact Philgen for a Free Quote or Site Visit",
     description:
-      "Call 020-800 9494, WhatsApp 0798 436 384, email or send your project details for a free quote or site visit in Nairobi. We respond within 24 hours.",
+      "Call or WhatsApp +254798436384, email or send your project details for a free quote or site visit in Nairobi. We respond within 24 hours.",
     headline: "Get a free quote for your project",
     label: "Contact",
     image: "/img/pg/consultation.jpg",

@@ -32,7 +32,7 @@ Rendered by `src/app/(marketing)/layout.tsx`:
 |--------|-------|-------------|
 | Quote | Header CTA, floats, footer | `/contact` or `/contact?intent=quote` |
 | Site visit | Hero availability chip | `/contact?intent=site-visit` |
-| Call | Top bar, floats, bottom nav | `tel:0208009494` |
+| Call | Top bar, floats, bottom nav | `tel:+254798436384` |
 | WhatsApp | Float / bottom nav | `wa.me` via `src/lib/whatsapp.ts` |
 | Estimate | Services menu / resources | `/estimator` |
 | Portal | Header “Client login” | `/login` → `/portal` |

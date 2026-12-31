@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { AuthBackLink } from "@/components/auth/auth-back-link";
 import { GoogleAuthButton } from "@/components/auth/google-auth-button";
 import { createClient } from "@/lib/supabase/client";
 
@@ -49,6 +50,7 @@ export default function SignupPage() {
         </p>
       </aside>
       <div className="philgen-auth__card">
+        <AuthBackLink />
         <h1>Create account</h1>
         <p>Join the Philgen client portal.</p>
 

@@ -40,8 +40,9 @@ export function HeaderAuthLinks({ onNavigate, className = "pg-header__auth" }: P
   if (ready && loggedIn) {
     const href = isAdmin ? "/admin" : "/portal";
     return (
-      <Link href={href} className={className} onClick={onNavigate}>
-        {isAdmin ? "Admin" : "Dashboard"}
+      <Link href={href} className={className} onClick={onNavigate} title="Open your dashboard">
+        <i className="fas fa-chart-line" aria-hidden />
+        {isAdmin ? "Admin" : "My progress"}
       </Link>
     );
   }
@@ -53,7 +54,8 @@ export function HeaderAuthLinks({ onNavigate, className = "pg-header__auth" }: P
       onClick={onNavigate}
       title="Client portal sign in"
     >
-      Client login
+      <i className="fas fa-user" aria-hidden />
+      Client portal
     </Link>
   );
 }

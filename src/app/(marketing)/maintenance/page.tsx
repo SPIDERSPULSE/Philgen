@@ -45,7 +45,7 @@ export default function MaintenancePage() {
             <div className="philgen-convert__card">
               <h3>Phone</h3>
               <p className="mb-0">
-                <a href={`tel:${siteConfig.phone}`}>{siteConfig.phoneDisplay}</a>
+                <a href={`tel:${siteConfig.phoneE164}`}>{siteConfig.phoneDisplay}</a>
               </p>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function MaintenancePage() {
       <ConvertCloseCta
         title="Need help on an active project?"
         body={`Call ${siteConfig.phoneDisplay} or email ${siteConfig.email} — ${siteConfig.responseTime}.`}
-        primaryHref={`tel:${siteConfig.phone}`}
+        primaryHref={`tel:${siteConfig.phoneE164}`}
         primaryLabel="Call now"
         secondaryHref={`mailto:${siteConfig.email}`}
         secondaryLabel="Email"

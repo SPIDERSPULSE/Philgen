@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { AuthBackLink } from "@/components/auth/auth-back-link";
 import { createClient } from "@/lib/supabase/client";
 
 export default function ForgotPasswordPage() {
@@ -38,6 +39,7 @@ export default function ForgotPasswordPage() {
         <p>We will email you a secure link to choose a new password.</p>
       </aside>
       <form onSubmit={onSubmit} className="philgen-auth__card">
+        <AuthBackLink />
         <h1>Forgot password</h1>
         <p>Enter the email on your Philgen account.</p>
         <label htmlFor="email">Email</label>

@@ -161,7 +161,7 @@ Project hub pages project the same catalog through different lenses (current / p
 ## 10. Contact / brand constants (`siteConfig`)
 
 - **Name:** Philgen · **Legal:** Philgen Constructions Ltd  
-- **Phone:** 020-800 9494 · **Email:** info@philgenconstructions.co.ke  
+- **Phone:** +254798436384 · **Email:** info@philgenconstructions.co.ke  
 - **Service area:** Nairobi · Juja · Kiambu · Greater Nairobi metro  
 - **Hours:** Mon–Fri, 8:00 am – 9:00 pm  
 - **Stats (honest public counters):** 47 specialists · 9 happy clients · 13 completed · 2 active  

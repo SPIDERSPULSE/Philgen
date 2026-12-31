@@ -58,6 +58,6 @@ SQL lives in `supabase/migrations/20260303_philgen_keepalive*.sql`.
 
 ## Contact
 
-- Phone: 020-800 9494
+- Phone: +254798436384
 - Email: info@philgenconstructions.co.ke
 - Hours: Mon–Fri, 8:00 am – 9:00 pm

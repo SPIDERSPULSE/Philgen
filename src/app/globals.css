@@ -985,16 +985,17 @@ html[data-philgen-font-size="lg"] .philgen-template {
 
 /* Mobile already has Call / Quote / WhatsApp in the bottom nav — hide duplicate floats */
 @media (max-width: 991.98px) {
-  .philgen-float-stack-left {
-    display: none !important;
-  }
-
   .philgen-float-stack .philgen-whatsapp-float {
     display: none !important;
   }
 
   .philgen-float-stack {
     bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+
+  .philgen-float-stack-left {
+    left: 12px;
+    bottom: calc(92px + env(safe-area-inset-bottom));
   }
 }
 

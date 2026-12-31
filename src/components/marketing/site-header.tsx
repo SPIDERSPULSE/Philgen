@@ -7,6 +7,7 @@ import { BrandMark } from "@/components/marketing/brand-mark";
 import { FontSizeToggle } from "@/components/marketing/font-size-toggle";
 import { HeaderAuthLinks } from "@/components/marketing/header-auth-links";
 import { PillCta } from "@/components/marketing/pill-cta";
+import { SocialLinks } from "@/components/marketing/social-links";
 import { mainNav } from "@/lib/nav";
 import { siteConfig } from "@/lib/site";
 
@@ -148,7 +149,10 @@ export function SiteHeader() {
       className={`pg-header pg-header--${tone}${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
     >
       <div className="pg-header__bar">
-        <BrandMark />
+        <div className="pg-header__lead">
+          <BrandMark />
+          <SocialLinks className="pg-header__social" alwaysShow omit={["twitter"]} />
+        </div>
 
         <nav className="pg-header__nav" aria-label="Main navigation">
           <svg
@@ -310,14 +314,17 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="pg-mobile-menu__foot">
-          <PillCta href="/contact?intent=quote" onClick={() => setOpen(false)}>
-            Get a Quote
-          </PillCta>
+          <div className="pg-mobile-menu__actions">
+            <PillCta href="/contact?intent=quote" onClick={() => setOpen(false)}>
+              Get a Quote
+            </PillCta>
+            <HeaderAuthLinks className="pg-mobile-menu__portal" onNavigate={() => setOpen(false)} />
+          </div>
           <div className="pg-mobile-menu__meta">
-            <HeaderAuthLinks className="pg-mobile-menu__auth" onNavigate={() => setOpen(false)} />
             <a href={`tel:${siteConfig.phone.replace(/[\s-]/g, "")}`}>{siteConfig.phoneDisplay}</a>
             <FontSizeToggle />
           </div>
+          <SocialLinks className="pg-mobile-menu__social" alwaysShow />
         </div>
       </div>
     </header>
