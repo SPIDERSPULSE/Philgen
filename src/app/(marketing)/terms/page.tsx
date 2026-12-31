@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/marketing/page-header";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms of Service" };
+export const metadata = pageMeta("/terms");
 
 export default function TermsPage() {
   return (

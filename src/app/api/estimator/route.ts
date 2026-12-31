@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { apiError } from "@/lib/api-error";
 import { z } from "zod";
+import { campaignNote } from "@/lib/campaign";
 import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
 import { notifyStaffAdmins } from "@/lib/notifications";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -44,14 +46,14 @@ export async function POST(request: Request) {
         budget_range: `KES ${Math.round(parsed.estimate_low)} – ${Math.round(parsed.estimate_high)}`,
         message,
         status: "new",
-        internal_notes: "",
+        internal_notes: campaignNote(request),
         source: "estimator",
       })
       .select("id, name, service_interested")
       .maybeSingle();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
+      return apiError(error);
     }
 
     if (lead?.id) {
@@ -64,7 +66,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Invalid request";
-    return NextResponse.json({ error: message }, { status: 400 });
+    return apiError(err);
   }
 }

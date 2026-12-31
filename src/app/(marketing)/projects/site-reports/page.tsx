@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -7,13 +7,7 @@ import {
 } from "@/components/marketing/convert-sections";
 import { siteReportFeatures } from "@/lib/projects";
 
-export function generateMetadata(): Metadata {
-  return {
-    title: "Weekly Site Reports",
-    description:
-      "Philgen weekly construction site reports — geotagged photos, plain-language summaries, and owner portal access for Nairobi projects.",
-  };
-}
+export const metadata = pageMeta("/projects/site-reports");
 
 const sampleReportSections = [
   {

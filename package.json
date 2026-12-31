@@ -8,6 +8,7 @@
     "build:turbo": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
+    "og": "node --experimental-strip-types --no-warnings scripts/generate-og.mjs",
     "cron:publish-blog": "node scripts/run-publish-blog-cron.mjs",
     "cron:keep-alive": "node scripts/run-keep-alive-cron.mjs"
   },

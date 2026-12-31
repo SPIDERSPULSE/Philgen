@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { siteConfig, teamMembers, type TeamMember } from "@/lib/site";
 
 export type TeamSocials = {
@@ -69,7 +69,7 @@ export function mergeTeamMember(
 
 export async function getTeamMembersView(): Promise<TeamMemberView[]> {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data } = await supabase
       .from("philgen_team_members")
       .select(

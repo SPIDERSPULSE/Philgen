@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -6,15 +6,12 @@ import {
   ConvertSection,
 } from "@/components/marketing/convert-sections";
 import { fallbackSpecialties } from "@/lib/marketing-content";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
-export const metadata: Metadata = {
-  title: "Specialties",
-  description: "Construction specialty verticals from Philgen.",
-};
+export const metadata = pageMeta("/specialties");
 
 export default async function SpecialtiesPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("philgen_specialties")
     .select("slug, title, description, who_for")

@@ -27,7 +27,8 @@ export default function LogoutPage() {
   if (!ready) {
     return (
       <div className="philgen-logout-farewell philgen-logout-farewell--pending">
-        <p className="philgen-logout-farewell__mark">Philgen</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="philgen-logout-farewell__mark" src="/brand/philgen-lockup.webp" width={640} height={381} alt="Philgen" />
       </div>
     );
   }

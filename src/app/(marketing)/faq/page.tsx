@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { FaqAccordion } from "@/components/marketing/faq-accordion";
 import { PageHeader } from "@/components/marketing/page-header";
@@ -6,16 +6,14 @@ import {
   ConvertCloseCta,
   ConvertSection,
 } from "@/components/marketing/convert-sections";
-import { siteConfig } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { JsonLd, faqJsonLd } from "@/components/seo/json-ld";
+import { faqs, siteConfig } from "@/lib/site";
+import { createPublicClient } from "@/lib/supabase/public";
 
-export const metadata: Metadata = {
-  title: "FAQ",
-  description: "Frequently asked questions about Philgen construction services.",
-};
+export const metadata = pageMeta("/faq");
 
 export default async function FaqPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: dbFaqs } = await supabase
     .from("philgen_faqs")
     .select("question, answer, category")
@@ -24,6 +22,14 @@ export default async function FaqPage() {
 
   return (
     <>
+      <JsonLd
+        data={faqJsonLd([
+          ...faqs,
+          ...(dbFaqs ?? [])
+            .filter((f) => !faqs.some((x) => x.q === f.question))
+            .map((f) => ({ q: f.question, a: f.answer })),
+        ])}
+      />
       <PageHeader title="Frequently Asked Questions" crumb="FAQ" />
 
       <ConvertSection

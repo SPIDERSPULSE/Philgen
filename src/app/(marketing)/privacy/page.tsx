@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/marketing/page-header";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata = pageMeta("/privacy");
 
 export default function PrivacyPage() {
   return (
@@ -20,11 +20,15 @@ export default function PrivacyPage() {
             <h3 style={{ color: "#0c0c0d" }}>Beryl, our AI assistant</h3>
             <p>
               Messages you type to Beryl are sent to our AI provider, Groq, to
-              write the reply. The conversation is kept in your browser until you
-              close the tab. If you ask Beryl to pass on an enquiry, the details
-              you confirm are saved for our team in the same way as our contact
-              form. Please do not share passwords, ID numbers or payment details
-              in the chat.
+              write the reply. We save each chat so our team can follow up and
+              improve the service. Only authorised Philgen staff can read saved
+              chats, and we delete them after 12 months. If you ask Beryl to send
+              an enquiry or a booking request, the details you confirm are saved
+              in the same way as our contact form. Please do not share passwords,
+              ID numbers or payment details in the chat. To have a chat deleted
+              sooner, email us with the date and time you wrote to Beryl. When our
+              staff ask Beryl for updates, names and project details from our
+              records may also be sent to Groq to write the answer.
             </p>
             <h3 style={{ color: "#0c0c0d" }}>Kenya Data Protection Act</h3>
             <p>

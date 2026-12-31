@@ -18,6 +18,7 @@ export type LeadRow = {
   service_interested?: string;
   budget_range?: string;
   message: string;
+  internal_notes?: string | null;
   status: string;
   source?: string;
   score?: string;
@@ -104,7 +105,7 @@ export function LeadsListPanel({
           disabled={loading || selected.size === 0}
           onClick={applyBulk}
         >
-          Bulk status ({selected.size})
+          Update {selected.size} selected
         </Button>
       </div>
 
@@ -121,9 +122,13 @@ export function LeadsListPanel({
               <div className="min-w-0 flex-1">
                 <h2 className="text-lg font-bold">{lead.name}</h2>
                 <p className="text-sm text-muted">
-                  <a className="underline" href={`mailto:${lead.email}`}>
-                    {lead.email}
-                  </a>
+                  {lead.email ? (
+                    <a className="underline" href={`mailto:${lead.email}`}>
+                      {lead.email}
+                    </a>
+                  ) : (
+                    "No email"
+                  )}
                   {" · "}
                   {lead.phone ? (
                     <a
@@ -137,12 +142,14 @@ export function LeadsListPanel({
                   )}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  <a
-                    className="inline-flex h-8 items-center rounded-md border border-line bg-white px-2 text-xs font-semibold"
-                    href={`mailto:${lead.email}?subject=${encodeURIComponent(`Re: your Philgen enquiry`)}`}
-                  >
-                    Email
-                  </a>
+                  {lead.email ? (
+                    <a
+                      className="inline-flex h-8 items-center rounded-md border border-line bg-white px-2 text-xs font-semibold"
+                      href={`mailto:${lead.email}?subject=${encodeURIComponent(`Re: your Philgen enquiry`)}`}
+                    >
+                      Email
+                    </a>
+                  ) : null}
                   {lead.phone ? (
                     <a
                       className="inline-flex h-8 items-center rounded-md border border-line bg-white px-2 text-xs font-semibold"
@@ -188,7 +195,10 @@ export function LeadsListPanel({
               <span className="font-semibold">Budget:</span>{" "}
               {lead.budget_range || "—"}
             </p>
-            <p className="mt-2 text-sm text-muted">{lead.message}</p>
+            <p className="mt-2 text-sm text-muted whitespace-pre-line break-words">{lead.message}</p>
+            {lead.internal_notes ? (
+              <p className="mt-2 text-sm text-muted">{lead.internal_notes}</p>
+            ) : null}
           </article>
         ))}
       </div>

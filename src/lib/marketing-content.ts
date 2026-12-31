@@ -135,7 +135,6 @@ export const marketingStaticRoutes = [
   "/team",
   "/contact",
   "/services",
-  "/portfolio",
   "/projects",
   "/projects/case-studies",
   "/projects/current",
@@ -162,8 +161,9 @@ export const marketingStaticRoutes = [
   "/for-developers",
   "/why-philgen",
   "/blog",
-  "/sitemap",
-  "/maintenance",
+  "/html-sitemap",
+  "/construction-cost-kenya",
+  "/build-in-kenya-from-abroad",
 ] as const;
 
 export const processSteps = [

@@ -1,78 +1,71 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-
-const links = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/leads", label: "CRM / Leads" },
-  { href: "/admin/clients", label: "Clients" },
-  { href: "/admin/projects", label: "Projects" },
-  { href: "/admin/invoices", label: "Invoices" },
-  { href: "/admin/quotes", label: "Quotes" },
-  { href: "/admin/expenses", label: "Expenses" },
-  { href: "/admin/tickets", label: "Tickets" },
-  { href: "/admin/canned-replies", label: "Canned replies" },
-  { href: "/admin/services", label: "Services" },
-  { href: "/admin/content", label: "Content" },
-  { href: "/admin/team", label: "Team" },
-  { href: "/admin/blog", label: "Blog" },
-  { href: "/admin/blog/calendar", label: "Blog calendar" },
-  { href: "/admin/media", label: "Media" },
-  { href: "/admin/analytics", label: "Analytics" },
-  { href: "/admin/vendors", label: "Vendors" },
-  { href: "/admin/redirects", label: "Redirects" },
-  { href: "/admin/notifications", label: "Notifications" },
-  { href: "/admin/settings", label: "Settings" },
-  { href: "/admin/audit", label: "Audit log" },
-  { href: "/admin/users", label: "Users" },
-];
-
-function isActive(pathname: string, href: string) {
-  if (href === "/admin") return pathname === "/admin";
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+import { PanelNav, type PanelGroup } from "@/components/panel/panel-nav";
 
 export function AdminNav({
-  unreadNotifications = 0,
+  newLeads,
+  bookingsToConfirm,
+  openTickets,
+  unreadNotifications,
 }: {
-  unreadNotifications?: number;
+  newLeads: number;
+  bookingsToConfirm: number;
+  openTickets: number;
+  unreadNotifications: number;
 }) {
-  const pathname = usePathname();
-  const router = useRouter();
-
-  function signOut() {
-    router.push("/logout");
-  }
-
-  return (
-    <aside className="philgen-app-nav philgen-app-nav--admin">
-      <div className="philgen-app-nav__brand">
-        <Link href="/">Philgen</Link>
-        <p>Admin</p>
-      </div>
-      <nav className="philgen-app-nav__links">
-        {links.map((link) => {
-          const isNotifications = link.href === "/admin/notifications";
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={isActive(pathname, link.href) ? "active" : undefined}
-            >
-              {link.label}
-              {isNotifications && unreadNotifications > 0 ? (
-                <span className="ml-2 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-orange px-1.5 text-[10px] font-bold text-white">
-                  {unreadNotifications > 99 ? "99+" : unreadNotifications}
-                </span>
-              ) : null}
-            </Link>
-          );
-        })}
-        <button type="button" onClick={signOut} className="philgen-app-nav__out">
-          Sign out
-        </button>
-      </nav>
-    </aside>
-  );
+  const groups: PanelGroup[] = [
+    {
+      links: [
+        { href: "/admin", label: "Dashboard", icon: "fa-home" },
+        { href: "/admin/beryl", label: "Ask Beryl", icon: "fa-comment-dots" },
+        { href: "/admin/notifications", label: "Notifications", icon: "fa-bell", badge: unreadNotifications },
+      ],
+    },
+    {
+      title: "Sales",
+      links: [
+        { href: "/admin/bookings", label: "Bookings", icon: "fa-calendar-check", badge: bookingsToConfirm },
+        { href: "/admin/leads", label: "Leads", icon: "fa-user-plus", badge: newLeads },
+        { href: "/admin/chats", label: "Beryl chats", icon: "fa-comments" },
+        { href: "/admin/quotes", label: "Quotes", icon: "fa-file-signature" },
+      ],
+    },
+    {
+      title: "Work",
+      links: [
+        { href: "/admin/projects", label: "Projects", icon: "fa-hard-hat" },
+        { href: "/admin/clients", label: "Clients", icon: "fa-users" },
+        { href: "/admin/tickets", label: "Tickets", icon: "fa-life-ring", badge: openTickets },
+        { href: "/admin/canned-replies", label: "Saved replies", icon: "fa-reply" },
+        { href: "/admin/vendors", label: "Vendors", icon: "fa-truck" },
+      ],
+    },
+    {
+      title: "Money",
+      links: [
+        { href: "/admin/invoices", label: "Invoices", icon: "fa-file-invoice-dollar" },
+        { href: "/admin/expenses", label: "Expenses", icon: "fa-receipt" },
+        { href: "/admin/analytics", label: "Analytics", icon: "fa-chart-line" },
+      ],
+    },
+    {
+      title: "Website",
+      links: [
+        { href: "/admin/content", label: "Reviews and FAQs", icon: "fa-star" },
+        { href: "/admin/services", label: "Services", icon: "fa-tools" },
+        { href: "/admin/team", label: "Team", icon: "fa-id-badge" },
+        { href: "/admin/blog", label: "Blog", icon: "fa-pen" },
+        { href: "/admin/blog/calendar", label: "Blog calendar", icon: "fa-calendar-alt" },
+        { href: "/admin/media", label: "Media", icon: "fa-image" },
+        { href: "/admin/redirects", label: "Redirects", icon: "fa-directions" },
+      ],
+    },
+    {
+      title: "Settings",
+      links: [
+        { href: "/admin/settings", label: "Site settings", icon: "fa-cog" },
+        { href: "/admin/users", label: "Users and roles", icon: "fa-user-shield" },
+        { href: "/admin/audit", label: "Audit log", icon: "fa-history" },
+      ],
+    },
+  ];
+  return <PanelNav label="Admin" root="/admin" groups={groups} />;
 }

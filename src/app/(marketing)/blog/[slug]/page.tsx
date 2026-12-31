@@ -4,46 +4,44 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/marketing/page-header";
 import { resolveBlogCoverImage } from "@/lib/blog-images";
 import { plainTextToSafeHtml } from "@/lib/sanitize-html";
+import { JsonLd, businessId } from "@/components/seo/json-ld";
+import { isPlaceholderPost } from "@/lib/blog-status";
+import { pageMeta } from "@/lib/seo";
+import { ogImagePath } from "@/lib/seo-pages";
 import { siteConfig } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Posts are built on first visit, then cached. */
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const supabase = await createClient();
-  const { data } = await supabase
+  const { data } = await createPublicClient()
     .from("philgen_blog_posts")
-    .select("title, meta_title, meta_description, excerpt, cover_image")
+    .select("title, content, meta_title, meta_description, excerpt, published_at, updated_at")
     .eq("slug", slug)
     .eq("status", "published")
     .maybeSingle();
 
-  if (!data) return { title: "Article" };
-  const title = data.meta_title || data.title;
-  const description = data.meta_description || data.excerpt || siteConfig.description;
-  const image = resolveBlogCoverImage(data.cover_image, slug);
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      images: [{ url: image, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [image],
-    },
-  };
+  if (!data) return { title: "Article", robots: { index: false } };
+  return pageMeta(`/blog/${slug}`, {
+    // The layout adds the brand, so drop one that was typed into the title.
+    title: (data.meta_title || data.title).replace(/\s*\|\s*Philgen\s*$/i, ""),
+    description: data.meta_description || data.excerpt || undefined,
+    type: "article",
+    publishedTime: data.published_at ?? undefined,
+    modifiedTime: data.updated_at ?? undefined,
+    index: !isPlaceholderPost(data.content),
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: post } = await supabase
     .from("philgen_blog_posts")
     .select("*")
@@ -63,6 +61,20 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt || undefined,
+          image: `${siteConfig.url}${ogImagePath("/blog")}`,
+          datePublished: post.published_at ?? undefined,
+          dateModified: post.updated_at ?? post.published_at ?? undefined,
+          mainEntityOfPage: `${siteConfig.url}/blog/${post.slug}`,
+          author: { "@id": businessId },
+          publisher: { "@id": businessId },
+        }}
+      />
       <PageHeader title="Blog" crumb="Blog" as="p" />
       <article className="philgen-post print-friendly">
         <div className="container philgen-post__shell">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 function titleCase(segment: string) {
+  if (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(segment)) return "Details";
   return segment
     .replace(/-/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
@@ -21,9 +22,9 @@ export function AdminBreadcrumbs() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="admin-breadcrumbs mb-4 text-sm text-muted"
+      className="admin-breadcrumbs text-sm text-muted"
     >
-      <ol className="flex flex-wrap items-center gap-1">
+      <ol className="m-0 flex list-none flex-wrap items-center gap-1 p-0">
         <li>
           <Link href="/admin" className="font-medium text-orange hover:underline">
             Home

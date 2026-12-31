@@ -9,14 +9,21 @@ type Props = {
   searchParams: Promise<{ to?: string }>;
 };
 
-const FALLBACK = "https://philgen.vercel.app/";
+const HOME = "https://philgen.vercel.app/";
+
+/** Only ever sends people to our own site, whatever the link says. */
+function safeTarget(to: string | undefined) {
+  try {
+    const url = new URL(to ?? HOME);
+    return url.origin === new URL(HOME).origin ? url.href : HOME;
+  } catch {
+    return HOME;
+  }
+}
 
 export default async function RedirectedWelcomePage({ searchParams }: Props) {
   const params = await searchParams;
-  const target =
-    params.to && params.to.startsWith("https://philgen.vercel.app")
-      ? params.to
-      : FALLBACK;
+  const target = safeTarget(params.to);
 
   return (
     <main
@@ -66,11 +73,6 @@ export default async function RedirectedWelcomePage({ searchParams }: Props) {
           Continue to Philgen
         </a>
       </div>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `setTimeout(function(){window.location.replace(${JSON.stringify(target)});}, 2800);`,
-        }}
-      />
     </main>
   );
 }

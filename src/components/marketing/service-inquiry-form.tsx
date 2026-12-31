@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { siteConfig } from "@/lib/site";
+import { trackLead } from "@/lib/track";
 
 const turnstileEnabled = Boolean(
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim(),
@@ -33,7 +34,8 @@ export function ServiceInquiryForm({
       setMessage("Please complete the security check.");
       return;
     }
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
@@ -52,7 +54,8 @@ export function ServiceInquiryForm({
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || "Failed");
-      e.currentTarget.reset();
+      formEl.reset();
+      trackLead("service");
       setTurnstileToken(null);
       router.push(`/thank-you?from=service&service=${encodeURIComponent(serviceSlug)}`);
     } catch (err) {

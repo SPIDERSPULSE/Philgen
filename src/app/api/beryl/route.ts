@@ -1,43 +1,33 @@
-import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createBeryl, streamBeryl } from "@/lib/beryl/agent";
+import {
+  CONVERTED_MARK,
+  messagesSchema,
+  sameOrigin,
+  streamReply,
+  toHistory,
+} from "@/lib/beryl/http";
+import type { BerylContext } from "@/lib/beryl/tools";
+import { recordExchange } from "@/lib/beryl/transcripts";
+import { campaignNote } from "@/lib/campaign";
 import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
 import { siteConfig } from "@/lib/site";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const HISTORY = 16;
-
 const schema = z.object({
+  chatId: z.uuid(),
   page: z
     .string()
     .max(200)
     .regex(/^\/[\w\-/]*$/)
     .catch("/"),
-  messages: z
-    .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().trim().min(1).max(4000),
-      }),
-    )
-    .min(1)
-    .max(200),
+  messages: messagesSchema,
 });
 
 const unavailable = `Sorry, I can't answer right now. Please call ${siteConfig.phoneDisplay} or use the [contact form](/contact?intent=quote).`;
-
-function sameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  try {
-    return new URL(origin).host === request.headers.get("host");
-  } catch {
-    return false;
-  }
-}
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) {
@@ -56,7 +46,7 @@ export async function POST(request: Request) {
   }
 
   const parsed = schema.safeParse(await request.json().catch(() => null));
-  if (!parsed.success || parsed.data.messages.at(-1)?.role !== "user") {
+  if (!parsed.success) {
     return NextResponse.json({ error: "Please type a shorter message." }, { status: 400 });
   }
 
@@ -66,47 +56,30 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: unavailable }, { status: 503 });
   }
 
-  const { messages, page } = parsed.data;
-  const history = messages
-    .slice(-HISTORY)
-    .map((m) => (m.role === "user" ? new HumanMessage(m.content) : new AIMessage(m.content)));
-  const graph = createBeryl(apiKey, page, {
+  const { messages, page, chatId } = parsed.data;
+  const ctx: BerylContext = {
     ip,
     visitorText: messages
       .filter((m) => m.role === "user")
       .map((m) => m.content)
       .join("\n"),
     lastReply: messages.findLast((m) => m.role === "assistant")?.content ?? "",
-  });
+    campaign: campaignNote(request),
+  };
+  const graph = createBeryl(apiKey, page, ctx);
 
-  const abort = new AbortController();
-  const encoder = new TextEncoder();
-  const body = new ReadableStream<Uint8Array>({
-    async start(controller) {
-      let wrote = false;
-      try {
-        for await (const text of streamBeryl(graph, history, abort.signal)) {
-          wrote = true;
-          controller.enqueue(encoder.encode(text));
-        }
-        if (!wrote) controller.enqueue(encoder.encode(unavailable));
-      } catch (err) {
-        if (abort.signal.aborted) return;
-        console.error("[beryl] reply failed", err);
-        controller.enqueue(encoder.encode(wrote ? `\n\n${unavailable}` : unavailable));
-      }
-      controller.close();
+  return streamReply(
+    (signal) => streamBeryl(graph, toHistory(messages), signal),
+    unavailable,
+    async (reply) => {
+      await recordExchange({
+        chatId,
+        page,
+        question: messages.at(-1)!.content,
+        reply,
+        outcome: ctx.outcome,
+      });
+      return ctx.outcome ? CONVERTED_MARK : undefined;
     },
-    cancel() {
-      abort.abort();
-    },
-  });
-
-  return new Response(body, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store",
-      "X-Accel-Buffering": "no",
-    },
-  });
+  );
 }

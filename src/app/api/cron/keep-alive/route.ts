@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { deleteOldChats } from "@/lib/beryl/transcripts";
 import { createServiceClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -32,6 +33,9 @@ export async function GET(request: Request) {
   try {
     const supabase = createServiceClient();
     const now = new Date().toISOString();
+
+    // The privacy page promises chats are deleted after 12 months.
+    await deleteOldChats();
 
     // Prefer SQL function (same path as pg_cron).
     const { data: rpcData, error: rpcError } = await supabase.rpc(

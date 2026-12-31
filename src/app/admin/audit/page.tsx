@@ -1,3 +1,4 @@
+import { CHAT_ENTITY } from "@/lib/beryl/transcripts";
 import { createClient } from "@/lib/supabase/server";
 import { AdminPageTitle } from "@/components/admin/admin-page-title";
 import { EmptyState, QueryErrorBanner } from "@/components/ui/empty-state";
@@ -7,6 +8,8 @@ export default async function AdminAuditPage() {
   const { data: rows, error } = await supabase
     .from("philgen_activity_log")
     .select("id, action, entity, entity_id, meta, created_at, user_id")
+    // Website chats have their own page.
+    .neq("entity", CHAT_ENTITY)
     .order("created_at", { ascending: false })
     .limit(200);
 

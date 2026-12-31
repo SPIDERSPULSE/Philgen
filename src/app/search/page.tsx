@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = {
   title: "Search",
   description: "Search Philgen blog articles and portfolio projects.",
+  robots: { index: false, follow: true },
 };
 
 export default async function SearchPage({

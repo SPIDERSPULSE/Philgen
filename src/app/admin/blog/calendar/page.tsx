@@ -84,7 +84,9 @@ export default async function AdminBlogCalendarPage({
         </Link>
       </div>
 
-      <div className="mt-6 grid grid-cols-7 gap-2 text-center text-xs font-semibold uppercase text-muted">
+      <div className="mt-6 overflow-x-auto pb-2">
+      <div className="min-w-[680px]">
+      <div className="grid grid-cols-7 gap-2 text-center text-xs font-semibold uppercase text-muted">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
           <span key={d}>{d}</span>
         ))}
@@ -105,7 +107,7 @@ export default async function AdminBlogCalendarPage({
               <p className="font-bold text-navy">{day}</p>
               <ul className="mt-1 space-y-1">
                 {items.map((p) => (
-                  <li key={p.id}>
+                  <li key={p.id} className="break-words">
                     <Badge>{p.status}</Badge>{" "}
                     <span className="line-clamp-2">{p.title}</span>
                   </li>
@@ -114,6 +116,8 @@ export default async function AdminBlogCalendarPage({
             </div>
           );
         })}
+      </div>
+      </div>
       </div>
     </div>
   );

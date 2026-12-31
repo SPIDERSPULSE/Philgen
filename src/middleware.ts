@@ -20,6 +20,9 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    // Private areas are always checked, even for paths that look like image files.
+    "/admin/:path*",
+    "/portal/:path*",
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|woff2|txt|xml|webmanifest)$).*)",
   ],
 };

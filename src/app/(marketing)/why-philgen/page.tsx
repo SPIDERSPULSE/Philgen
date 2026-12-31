@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -8,10 +8,7 @@ import {
 import { coreServices, siteConfig } from "@/lib/site";
 import { servicePath } from "@/lib/service-urls";
 
-export const metadata: Metadata = {
-  title: "Why Philgen",
-  description: "Why clients choose Philgen for construction oversight and PM.",
-};
+export const metadata = pageMeta("/why-philgen");
 
 export default function WhyPhilgenPage() {
   return (

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { PLACEHOLDER_PATTERN } from "@/lib/blog-status";
 import { createServiceClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -28,6 +29,8 @@ export async function GET(request: Request) {
       .select("id, slug, title")
       .eq("status", "scheduled")
       .lte("scheduled_for", now)
+      // Unwritten drafts stay hidden until someone fills them in.
+      .not("content", "ilike", PLACEHOLDER_PATTERN)
       .limit(50);
 
     if (selectError) {

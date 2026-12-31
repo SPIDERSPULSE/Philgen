@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import Link from "next/link";
+import { trackLead } from "@/lib/track";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 
 const turnstileEnabled = Boolean(
@@ -55,6 +56,7 @@ export function ToolkitLeadGate({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not unlock");
       setStatus("unlocked");
+      trackLead("toolkit");
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Something went wrong");

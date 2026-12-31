@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { siteConfig } from "@/lib/site";
+import { trackLead } from "@/lib/track";
 
 const turnstileEnabled = Boolean(
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim(),
@@ -49,6 +50,7 @@ export function HomeLeadForm() {
       if (!res.ok) throw new Error(data.error || "Failed");
       formEl.reset();
       setTurnstileToken(null);
+      trackLead("home");
       router.push("/thank-you?from=home");
     } catch (err) {
       setStatus("err");

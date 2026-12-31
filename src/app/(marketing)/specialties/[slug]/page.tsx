@@ -6,8 +6,9 @@ import {
   ConvertCloseCta,
   ConvertSection,
 } from "@/components/marketing/convert-sections";
+import { pageMeta } from "@/lib/seo";
 import { fallbackSpecialties } from "@/lib/marketing-content";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,13 +18,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const item = fallbackSpecialties.find((s) => s.slug === slug);
-  return { title: item?.title ?? "Specialty" };
+  return pageMeta(`/specialties/${slug}`);
 }
 
 export default async function SpecialtyDetailPage({ params }: Props) {
   const { slug } = await params;
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("philgen_specialties")
     .select("*")

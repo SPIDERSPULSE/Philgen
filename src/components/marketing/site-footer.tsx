@@ -13,7 +13,7 @@ const columns = [
         .filter((s) => s.isCore)
         .map((s) => ({ href: `/services/${s.slug}`, label: s.title })),
       { href: "/specialties", label: "Specialties" },
-      { href: "/maintenance", label: "Maintenance Plans" },
+      { href: "/services/maintenance", label: "Maintenance Plans" },
     ],
   },
   {
@@ -44,6 +44,7 @@ const columns = [
     links: [
       { href: "/blog", label: "Blog" },
       { href: "/estimator", label: "Cost Estimator" },
+      { href: "/construction-cost-kenya", label: "Cost of Building in Kenya" },
       { href: "/resources", label: "Resources" },
       { href: "/toolkit", label: "Toolkit" },
       { href: "/faq", label: "FAQ" },
@@ -82,7 +83,7 @@ export function SiteFooter() {
 
         <div className="pg-footer__grid">
           <div className="pg-footer__brand">
-            <BrandMark />
+            <BrandMark variant="lockup" />
             <p>{siteConfig.description}</p>
             <ul className="pg-footer__contact">
               <li>
@@ -115,12 +116,13 @@ export function SiteFooter() {
           <Link href="/for-homeowners">For Homeowners</Link>
           <Link href="/for-businesses">For Businesses</Link>
           <Link href="/for-developers">For Developers</Link>
+          <Link href="/build-in-kenya-from-abroad">Building from Abroad</Link>
         </div>
 
         <div className="pg-footer__base">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved. Powered by
-            PhilDev
+            &copy; {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved. Website by
+            PhilDev Cloud Labs
           </p>
           <ul>
             {legalLinks.map((l) => (

@@ -148,7 +148,7 @@ export function SiteHeader() {
       className={`pg-header pg-header--${tone}${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
     >
       <div className="pg-header__bar">
-        <BrandMark compact showTagline={false} />
+        <BrandMark />
 
         <nav className="pg-header__nav" aria-label="Main navigation">
           <svg

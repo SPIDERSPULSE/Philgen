@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { EstimatorCalculator } from "@/components/marketing/estimator-calculator";
 import { PageHeader } from "@/components/marketing/page-header";
@@ -7,15 +7,12 @@ import {
   ConvertSection,
 } from "@/components/marketing/convert-sections";
 import { fallbackEstimatorRates } from "@/lib/marketing-content";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
-export const metadata: Metadata = {
-  title: "Cost Estimator",
-  description: "Indicative construction cost ranges for Kenyan projects.",
-};
+export const metadata = pageMeta("/estimator");
 
 export default async function EstimatorPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("philgen_estimator_config")
     .select("project_type, base_rate_per_sqft, label")

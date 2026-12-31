@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
+import { CookieChoicesButton } from "@/components/marketing/cookie-choices-button";
 import { PageHeader } from "@/components/marketing/page-header";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Cookie Policy" };
+export const metadata = pageMeta("/cookies");
 
 export default function CookiesPage() {
   return (
@@ -20,20 +21,25 @@ export default function CookiesPage() {
         <div className="container about-text">
           <h3 style={{ color: "#0c0c0d" }}>What we use</h3>
           <p>
-            Session cookies for client portal login (Supabase auth). Analytics may
-            be added later with consent — we do not sell browsing data.
+            Essential: session cookies for client portal login, and a note of
+            your cookie choice. With your permission only: Google and Meta tags
+            that measure visits and our adverts, and a note of which advert
+            brought you here, kept for 30 days. We do not sell browsing data.
           </p>
           <h3 style={{ color: "#0c0c0d" }}>Your choices</h3>
           <p>
-            You can clear cookies in your browser settings. Portal features require
-            essential cookies to stay signed in.
+            Choose Accept or Reject when the banner appears, and change your mind
+            here at any time. Portal features need essential cookies to keep you
+            signed in.
+          </p>
+          <p>
+            <CookieChoicesButton />
           </p>
           <h3 style={{ color: "#0c0c0d" }}>Kenya DPA &amp; consent</h3>
           <p>
             Under Kenya&apos;s Data Protection Act, 2019, essential cookies support
             security and signed-in sessions. Non-essential cookies (for example
-            analytics) are not pre-ticked and require your consent via Accept /
-            Reject / Preferences when a consent banner is shown. You may withdraw
+            analytics) stay off until you press Accept in the cookie banner. You may withdraw
             consent later and exercise ODPC rights (access, correction, deletion,
             and related requests) as described in our{" "}
             <Link href="/privacy">Privacy Policy</Link>.

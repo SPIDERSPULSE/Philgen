@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -12,13 +12,7 @@ import {
 } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
 
-export function generateMetadata(): Metadata {
-  return {
-    title: "Current Projects",
-    description:
-      "Active Philgen construction and supervision sites across Nairobi and Juja — live programmes with weekly owner reporting.",
-  };
-}
+export const metadata = pageMeta("/projects/current");
 
 export default async function CurrentProjectsPage() {
   const fromDb = await getPortfolioProjects();

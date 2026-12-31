@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { FactCounters } from "@/components/marketing/fact-counters";
 import { HeroCarousel } from "@/components/marketing/hero-carousel";
@@ -19,9 +20,12 @@ import {
   homeTrustMarquee,
 } from "@/lib/home-content";
 import { resolveBlogCoverImage } from "@/lib/blog-images";
+import { PLACEHOLDER_PATTERN } from "@/lib/blog-status";
 import { getTeamMembersView } from "@/lib/team";
 import { coreServices, siteConfig } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
+
+export const metadata = pageMeta("/");
 
 const processSteps = [
   {
@@ -85,7 +89,7 @@ function showTitle(member: { title?: string | null; role: string }) {
 }
 
 export default async function HomePage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const [{ data: dbTestimonials }, { data: blogPosts }, teamMembers] = await Promise.all([
     supabase
       .from("philgen_testimonials")
@@ -96,6 +100,7 @@ export default async function HomePage() {
       .from("philgen_blog_posts")
       .select("slug, title, excerpt, category, cover_image, published_at")
       .eq("status", "published")
+      .not("content", "ilike", PLACEHOLDER_PATTERN)
       .order("published_at", { ascending: false })
       .limit(6),
     getTeamMembersView(),

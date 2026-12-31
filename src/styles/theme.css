@@ -249,17 +249,11 @@ html[data-philgen-font-size] .philgen-template {
   text-decoration: none;
   transition: color 0.35s ease;
 }
-.pg-brand__mark { width: 28px; height: 28px; flex: 0 0 auto; }
-.pg-brand__copy { display: flex; flex-direction: column; line-height: 1; }
-.pg-brand__name {
-  font-family: var(--pg-display);
-  font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-.pg-brand--compact .pg-brand__mark { width: 24px; height: 24px; }
-.pg-brand--compact .pg-brand__name { font-size: 1.3rem; }
-.pg-brand__tagline { margin-top: 6px; font-size: 0.75rem; font-weight: 500; opacity: 0.7; line-height: 1.3; }
+.pg-brand img { display: block; width: auto; height: 26px; transition: filter 0.35s ease; }
+.pg-brand--lockup img { height: 104px; }
+/* The logo is silver, so on a light header it is darkened to stay readable. */
+.pg-header--light .pg-brand img { filter: brightness(0.16) contrast(1.15); }
+@media (max-width: 359.98px) { .pg-brand--horizontal img { height: 21px; } }
 
 /* ---------- Pill CTA ---------- */
 
@@ -1360,6 +1354,11 @@ body.philgen-menu-open .philgen-mobile-bottom-nav { visibility: hidden; }
 @media (max-width: 991.98px) {
   .philgen-has-mobile-chrome .pg-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 }
+/* Room for the floating Beryl button below the last footer links. */
+@media (min-width: 992px) {
+  .philgen-has-mobile-chrome .pg-footer { padding-bottom: 104px; }
+  .philgen-has-mobile-chrome .pg-footer__base { padding-right: 72px; }
+}
 
 .philgen-template .philgen-social-links a {
   width: 42px;
@@ -2210,6 +2209,21 @@ body.philgen-menu-open .philgen-mobile-bottom-nav { visibility: hidden; }
   box-shadow: 0 16px 40px rgba(12, 12, 13, 0.25);
 }
 .philgen-template .philgen-cookie-banner p { margin: 0; }
+.philgen-cookie-banner__actions { display: flex; gap: 10px; }
+
+.philgen-welcome__brand img { display: block; width: min(320px, 70vw); height: auto; margin: 0 auto; }
+
+/* ---------- Cost guide and answers ---------- */
+
+.pg-cost-table { overflow-x: auto; border-radius: 18px; background: #fff; }
+.pg-cost-table table { width: 100%; border-collapse: collapse; }
+.pg-cost-table th, .pg-cost-table td { padding: 14px 18px; border-top: 1px solid var(--pg-line); text-align: left; vertical-align: top; }
+.pg-cost-table thead th { border-top: 0; color: var(--pg-muted); font-size: 0.9rem; font-weight: 500; }
+.pg-cost-table tbody th { color: var(--pg-ink); font-weight: 600; }
+@media (max-width: 575.98px) { .pg-cost-table th, .pg-cost-table td { padding: 12px; font-size: 0.92rem; } }
+.pg-answers { display: grid; gap: 24px; max-width: 760px; margin: 0 auto 32px; padding: 0; list-style: none; }
+.philgen-template .pg-answers h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.philgen-template .pg-answers p { margin: 0; }
 .philgen-template .philgen-cookie-banner a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 991.98px) {
   .philgen-template .philgen-cookie-banner { bottom: calc(92px + env(safe-area-inset-bottom)); }
@@ -2243,7 +2257,7 @@ body.philgen-menu-open .philgen-mobile-bottom-nav { visibility: hidden; }
   background: linear-gradient(to top, rgba(12, 12, 13, 0.95) 15%, rgba(12, 12, 13, 0.35)), url("/img/pg/hero-home.jpg") center / cover;
   box-shadow: none;
 }
-.philgen-auth__hero-kicker { color: var(--pg-bronze); font-size: 0.85rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.philgen-auth__hero-logo { width: 176px; height: auto; margin-bottom: 20px; }
 .philgen-auth__hero h2 { font-size: 2.25rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
 .philgen-auth__card { padding: 36px 32px; border: 0; border-radius: 28px; box-shadow: 0 20px 50px rgba(12, 12, 13, 0.08); }
 @media (min-width: 960px) {
@@ -2265,7 +2279,7 @@ body.philgen-menu-open .philgen-mobile-bottom-nav { visibility: hidden; }
 .philgen-auth__trust { color: var(--pg-muted) !important; }
 .philgen-auth__forgot a:hover { color: var(--pg-bronze-deep); }
 .philgen-auth__success { border: 0; border-radius: 12px; }
-.philgen-logout-farewell__mark { color: #fff; font-family: var(--pg-display); font-weight: 600; letter-spacing: -0.04em; }
+.philgen-logout-farewell__mark { display: block; width: min(240px, 60vw); height: auto; margin: 0 auto 24px; }
 .philgen-logout-farewell__message { font-weight: 500; letter-spacing: -0.02em; }
 
 /* ---------- Admin and portal ---------- */
@@ -2273,20 +2287,94 @@ body.philgen-menu-open .philgen-mobile-bottom-nav { visibility: hidden; }
 .portal-shell, .admin-shell, .philgen-panel-main { background: var(--pg-stone); color: var(--pg-text); }
 .philgen-panel-header, .philgen-panel-footer { background: var(--pg-page); border-color: var(--pg-line); }
 .philgen-panel-header { padding: 16px 24px; }
-.philgen-panel-header__eyebrow { color: var(--pg-muted); font-size: 0.75rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .philgen-panel-header__title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
 .philgen-panel-header__link { padding: 9px 16px; border-color: var(--pg-line); border-radius: 999px; }
 .philgen-panel-header__link:hover { border-color: var(--pg-ink); }
 .philgen-panel-footer { padding: 12px 24px; color: var(--pg-muted); }
-.philgen-app-nav__brand a { color: #fff; font-family: var(--pg-display); font-size: 1.6rem; letter-spacing: -0.04em; }
-.philgen-app-nav__brand p,
-.philgen-app-nav--admin .philgen-app-nav__brand p { color: rgba(255, 255, 255, 0.6); font-size: 0.8rem; letter-spacing: 0; text-transform: none; }
-.philgen-app-nav__links { gap: 2px; }
-.philgen-app-nav__links a { border: 0; border-radius: 12px; font-size: 0.9rem; font-weight: 500; }
-.philgen-app-nav__links a:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
-.philgen-app-nav__links a.active { background: #fff; color: var(--pg-ink); }
-.philgen-app-nav__out { margin-top: 12px; padding: 10px 16px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; font-size: 0.85rem; text-transform: none; }
-.philgen-app-nav__out:hover { background: #fff; border-color: #fff; }
+.philgen-app-nav__brand { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.philgen-app-nav__brand img { display: block; width: auto; height: 22px; }
+.philgen-app-nav__brand p { margin: 0; color: rgba(255, 255, 255, 0.72); font-size: 0.8rem; letter-spacing: 0; text-transform: none; }
+.philgen-app-nav__toggle {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: auto; padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; background: transparent; color: #fff; font-size: 0.9rem; font-weight: 600;
+}
+.philgen-app-nav__dot { position: absolute; top: 4px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--pg-bronze); }
+.philgen-app-nav__links { display: none; flex-direction: column; gap: 0; max-height: calc(100dvh - 74px); padding: 4px 12px 24px; overflow-y: auto; overscroll-behavior: contain; }
+.philgen-app-nav.is-open .philgen-app-nav__links { display: flex; }
+.philgen-app-nav__group { display: grid; gap: 2px; padding: 8px 0; }
+.philgen-app-nav__group > p { margin: 6px 12px 2px; color: rgba(255, 255, 255, 0.6); font-size: 0.8rem; font-weight: 500; }
+.philgen-app-nav__group a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 12px; color: rgba(255, 255, 255, 0.88); font-size: 0.92rem; font-weight: 500; text-decoration: none; }
+.philgen-app-nav__group a i { width: 18px; opacity: 0.75; text-align: center; }
+.philgen-app-nav__group a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.philgen-app-nav__group a.active { background: #fff; color: var(--pg-ink); }
+.philgen-app-nav__links .philgen-app-nav__out { display: block; flex: 0 0 auto; margin-top: 12px; padding: 11px 16px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; background: transparent; color: #fff; font-size: 0.9rem; text-align: center; text-decoration: none; text-transform: none; }
+.philgen-app-nav__links .philgen-app-nav__out:hover { background: #fff; border-color: #fff; color: var(--pg-ink); }
+@media (min-width: 768px) {
+  .philgen-app-nav__brand { padding: 22px 20px 14px; flex-wrap: wrap; }
+  .philgen-app-nav__toggle { display: none; }
+  .philgen-app-nav__links { display: flex; max-height: none; }
+  .philgen-app-nav__group a { min-height: 38px; padding-block: 6px; }
+}
+
+/* Dashboards */
+.admin-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.admin-section-head h2, .admin-group-title { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--pg-ink); }
+.admin-group-title { margin-bottom: 12px; }
+.admin-group-title span { color: var(--pg-muted); font-weight: 500; }
+.admin-section-head a { color: var(--pg-bronze-deep); font-size: 0.9rem; font-weight: 600; }
+.admin-todo { display: grid; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.admin-todo a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 18px; border-radius: 16px; background: var(--pg-ink); color: #fff; font-weight: 600; text-decoration: none; }
+.admin-todo a:hover { background: #26262a; color: #fff; }
+.admin-todo i { color: var(--pg-bronze); }
+@media (min-width: 900px) { .admin-todo { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } }
+.admin-kpi { display: grid; gap: 6px; padding: 18px 20px; border-radius: 18px; background: #fff; color: var(--pg-ink); text-decoration: none; }
+.admin-kpi:hover { color: var(--pg-ink); box-shadow: 0 0 0 1px var(--pg-line); }
+.admin-kpi span { color: var(--pg-muted); font-size: 0.88rem; }
+.admin-kpi strong { font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+.admin-columns { display: grid; gap: 32px; margin-top: 32px; }
+@media (min-width: 1100px) { .admin-columns { grid-template-columns: 1fr 1fr; } }
+.admin-rows { display: grid; gap: 8px; margin-bottom: 0; padding: 0; list-style: none; }
+.admin-rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 14px 18px; border-radius: 16px; background: #fff; color: var(--pg-text); text-decoration: none; }
+.admin-rows a:hover { box-shadow: 0 0 0 1px var(--pg-line); color: var(--pg-text); }
+.admin-rows strong { color: var(--pg-ink); overflow-wrap: anywhere; }
+.admin-rows a > span:nth-child(2) { grid-column: 1; color: var(--pg-muted); font-size: 0.88rem; }
+.admin-rows a > :nth-child(3) { grid-column: 2; grid-row: 1 / span 2; font-size: 0.85rem; font-style: normal; font-weight: 600; }
+.admin-none { margin: 0; padding: 18px; border-radius: 16px; background: #fff; color: var(--pg-muted); }
+.admin-input { display: block; min-height: 44px; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--pg-line); background: #fff; font-size: 16px; }
+
+/* Beryl in the admin panel */
+.staff-beryl { display: flex; flex-direction: column; max-width: 860px; margin-top: 24px; border-radius: 20px; background: #fff; overflow: hidden; }
+.staff-beryl__log { display: flex; flex-direction: column; gap: 10px; height: min(52vh, 520px); padding: 18px; overflow-y: auto; }
+.staff-beryl__log--read { height: auto; max-width: 860px; margin-top: 24px; border-radius: 20px; background: #fff; }
+.staff-beryl__msg { align-self: flex-start; max-width: min(88%, 620px); padding: 11px 15px; border-radius: 16px 16px 16px 5px; background: var(--pg-stone); color: var(--pg-ink); line-height: 1.5; overflow-wrap: anywhere; }
+.staff-beryl__msg.is-user { align-self: flex-end; border-radius: 16px 16px 5px 16px; background: var(--pg-ink); color: #fff; }
+.staff-beryl__msg.is-user p { white-space: pre-wrap; }
+.staff-beryl__msg small { display: block; margin-bottom: 2px; font-size: 0.78rem; opacity: 0.75; }
+.staff-beryl__msg p, .staff-beryl__msg ul { margin: 0; }
+.staff-beryl__msg > * + p, .staff-beryl__msg > * + ul { margin-top: 8px; }
+.staff-beryl__msg small + p, .staff-beryl__msg small + ul { margin-top: 0; }
+.staff-beryl__msg ul { padding-left: 18px; list-style: disc; }
+.staff-beryl__msg a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.staff-beryl__error { margin: 0; color: #8f1d14; }
+.staff-beryl__prompts { display: flex; gap: 8px; padding: 0 18px 12px; overflow-x: auto; }
+.staff-beryl__prompts button { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border: 1px solid var(--pg-line); border-radius: 999px; background: #fff; color: var(--pg-ink); font-size: 0.88rem; }
+.staff-beryl__prompts button:hover:not(:disabled) { border-color: var(--pg-ink); }
+.staff-beryl__form { display: flex; gap: 8px; padding: 12px 18px 18px; border-top: 1px solid var(--pg-line); }
+.staff-beryl__form input { flex: 1; min-width: 0; min-height: 46px; padding: 0 16px; border: 1px solid var(--pg-line); font-size: 16px; }
+.staff-beryl__form button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--pg-ink); color: #fff; font-weight: 600; }
+.staff-beryl__form button:disabled { background: var(--pg-stone-2); color: var(--pg-muted); }
+
+/* Client portal */
+.portal-due { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 24px; padding: 16px 20px; border-radius: 18px; background: var(--pg-ink); color: #fff; text-decoration: none; }
+.portal-due:hover { color: #fff; background: #26262a; }
+.portal-due strong { color: var(--pg-bronze); }
+.portal-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+@media (min-width: 900px) { .portal-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.portal-shortcuts a { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 14px 16px; border-radius: 16px; background: #fff; color: var(--pg-ink); font-weight: 600; line-height: 1.25; text-decoration: none; }
+.portal-shortcuts a:hover { box-shadow: 0 0 0 1px var(--pg-line); color: var(--pg-ink); }
+.portal-shortcuts i { width: 20px; color: var(--pg-bronze-deep); text-align: center; }
+@media (max-width: 767.98px) { .portal-shell .philgen-panel-body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
+@media (min-width: 768px) { .portal-bottom-nav { display: none; } }
 .portal-bottom-nav a { font-size: 0.72rem; letter-spacing: 0; text-transform: none; }
 .portal-profile-complete { border: 0; border-radius: 20px; }
 .portal-profile-complete__label { letter-spacing: 0; text-transform: none; }
@@ -2300,6 +2388,7 @@ body.philgen-menu-open .philgen-mobile-bottom-nav { visibility: hidden; }
 .philgen-panel-body .admin-card-list__item,
 .philgen-panel-body .admin-data-table-wrap,
 .philgen-panel-body .admin-kanban__col { border-color: transparent; border-radius: 18px; box-shadow: 0 1px 2px rgba(12, 12, 13, 0.04); }
+.philgen-panel-body .admin-kanban__col h2 { margin: 0; font-size: 0.95rem; font-weight: 600; text-transform: capitalize; }
 .philgen-panel-body .admin-data-table thead { background: var(--pg-page); color: var(--pg-muted); letter-spacing: 0; text-transform: none; font-size: 0.8rem; }
 .philgen-panel-body .admin-data-table th,
 .philgen-panel-body .admin-data-table td { border-top-color: var(--pg-line); }
@@ -2309,9 +2398,18 @@ body.philgen-menu-open .philgen-mobile-bottom-nav { visibility: hidden; }
 .philgen-panel-body select,
 .philgen-panel-body textarea { border-radius: 12px; }
 .philgen-panel-body .text-muted { color: var(--pg-muted) !important; }
-.philgen-panel-body a.text-white, .philgen-panel-body a.text-white:hover { color: #fff; }
-.philgen-panel-body a.text-orange { color: var(--color-orange); }
-.philgen-panel-body a.text-navy { color: var(--pg-ink); }
+/* Bootstrap's unlayered link and button rules beat Tailwind utilities, so restate them here. */
+.pg-btn { border-radius: 999px; }
+button.pg-btn:not(.border) { border: 0; }
+.pg-btn.border { border: 1px solid var(--pg-line); }
+.pg-btn.bg-navy { background-color: var(--color-navy); }
+.pg-btn.bg-navy:hover { background-color: var(--color-navy-deep); }
+.pg-btn.bg-orange { background-color: var(--color-orange); }
+.pg-btn.bg-white { background-color: #fff; }
+.pg-btn.bg-white:hover { background-color: var(--pg-stone); }
+button.pg-btn--ghost { background-color: transparent; }
+button.pg-btn--ghost:hover { background-color: var(--pg-stone-2); }
+
 .philgen-panel-body a.text-white, .philgen-panel-body a.text-white:hover { color: #fff; }
 .philgen-panel-body a.text-orange { color: var(--color-orange); }
 .philgen-panel-body a.text-navy { color: var(--pg-ink); }

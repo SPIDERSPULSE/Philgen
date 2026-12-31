@@ -42,8 +42,8 @@ export default async function AdminLeadsPage() {
   return (
     <div>
       <AdminPageTitle
-        title="CRM / Leads"
-        description="Contact form inbox — pipeline: New → Contacted → Quoted → Won / Lost."
+        title="Leads"
+        description="Every enquiry from the website and Beryl. Move each one from new to contacted, quoted, then won or lost."
         actions={
           <>
             <Link

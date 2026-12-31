@@ -1,19 +1,23 @@
-import { createClient } from "@/lib/supabase/server";
+import { getStaff } from "@/lib/staff";
 
-function csvEscape(value: string) {
-  if (/[",\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
+function csvEscape(raw: string) {
+  // A leading = + - @ would run as a formula when the file is opened in Excel.
+  const value = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  if (/[",\r\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
   return value;
 }
 
 export async function GET() {
-  const supabase = await createClient();
-  const { data: leads, error } = await supabase
+  const staff = await getStaff();
+  if (!staff) return new Response("Staff only", { status: 403 });
+  const { data: leads, error } = await staff.db
     .from("philgen_leads")
     .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    return new Response(error.message, { status: 500 });
+    console.error("[leads export]", error);
+    return new Response("Could not export leads", { status: 500 });
   }
 
   const headers = [

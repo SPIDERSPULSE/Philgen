@@ -3,13 +3,14 @@ import { resolveServiceSlug } from "./service-urls";
 export const siteConfig = {
   name: "Philgen",
   legalName: "Philgen Constructions Ltd",
-  tagline: "Reliable construction, delivered.",
+  tagline: "Building a better tomorrow",
   description:
     "Youth-driven construction and engineering in Nairobi — consultation, site supervision, project management, maintenance, drainage, and full-package delivery from design to handover.",
   email: "info@philgenconstructions.co.ke",
   emailSecondary: "contact.philgen@gmail.com",
   phone: "020-800 9494",
   phoneDisplay: "020-800 9494",
+  phoneE164: "+254208009494",
   address: "P.O. Box 49605–00100, Nairobi, Kenya",
   physicalArea: "Nairobi · Juja · Surrounding counties",
   physicalNote: "Service area includes Juja and Greater Nairobi (office Phase 2).",

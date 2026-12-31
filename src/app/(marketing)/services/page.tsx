@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -9,12 +9,7 @@ import { ServicesAccordion } from "@/components/marketing/services-accordion";
 import { coreServices, siteConfig, type PhilgenService } from "@/lib/site";
 import { servicePath } from "@/lib/service-urls";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "PhilGen construction services with clear URLs and guide pricing — consultation, supervision, project management, construction, design, finishing, civil, MEP, and more.",
-  alternates: { canonical: "/services" },
-};
+export const metadata = pageMeta("/services");
 
 function ServiceCard({ service, white = false }: { service: PhilgenService; white?: boolean }) {
   return (

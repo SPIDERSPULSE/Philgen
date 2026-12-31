@@ -9,8 +9,11 @@ import {
   SERVICE_SLUG_REDIRECTS,
   servicePath,
 } from "@/lib/service-urls";
+import { JsonLd, businessId, faqJsonLd } from "@/components/seo/json-ld";
+import { pageMeta } from "@/lib/seo";
+import { ogImagePath } from "@/lib/seo-pages";
 import { coreServices, getServiceBySlug, siteConfig } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,31 +24,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const core = getServiceBySlug(slug);
-  if (core) {
-    return {
-      title: `${core.title} in Nairobi`,
-      description: `${core.description} ${core.priceNote}`,
-      alternates: { canonical: servicePath(core.slug) },
-      openGraph: {
-        title: `${core.title} · ${siteConfig.name}`,
-        description: core.short,
-        images: [core.image],
-      },
-    };
-  }
-  try {
-    const { data } = await (await createClient())
-      .from("philgen_services")
-      .select("title, description")
-      .eq("slug", slug)
-      .maybeSingle();
-    if (data?.title) {
-      return { title: data.title, description: data.description ?? undefined };
-    }
-  } catch {
-    /* DB optional */
-  }
-  return { title: "Service" };
+  if (core) return pageMeta(servicePath(core.slug));
+  const { data } = await createPublicClient()
+    .from("philgen_services")
+    .select("title, description")
+    .eq("slug", slug)
+    .maybeSingle();
+  return pageMeta(`/services/${slug}`, {
+    title: data?.title ? `${data.title} in Nairobi` : "Service",
+    description: data?.description ?? undefined,
+  });
 }
 
 function deliverablesFor(title: string, description: string): string[] {
@@ -84,7 +72,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   if (!service) {
     try {
-      const { data } = await (await createClient())
+      const { data } = await createPublicClient()
         .from("philgen_services")
         .select("*")
         .eq("slug", slug)
@@ -135,41 +123,41 @@ export default async function ServiceDetailPage({ params }: Props) {
     },
   ];
 
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.title,
     description: service.description,
     url: `${siteConfig.url}${path}`,
-    provider: {
-      "@type": "HomeAndConstructionBusiness",
-      name: siteConfig.legalName,
-      telephone: siteConfig.phone,
-      email: siteConfig.email,
-    },
-    areaServed: "Kenya",
+    image: `${siteConfig.url}${ogImagePath(path)}`,
+    serviceType: service.title,
+    provider: { "@id": businessId },
+    areaServed: [
+      { "@type": "City", name: "Nairobi" },
+      { "@type": "AdministrativeArea", name: "Kiambu County" },
+      { "@type": "Country", name: "Kenya" },
+    ],
+    ...(core
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "KES",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "KES",
+              minPrice: core.priceFromKes,
+              description: core.priceNote,
+            },
+            url: `${siteConfig.url}${path}`,
+          },
+        }
+      : {}),
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
-      />
+      <JsonLd data={serviceLd} />
+      <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader title={service.title} crumb="Service" />
 
       {/* 1 — Promise */}

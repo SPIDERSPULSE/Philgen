@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -6,15 +6,12 @@ import {
   ConvertSection,
 } from "@/components/marketing/convert-sections";
 import { fallbackToolkit } from "@/lib/marketing-content";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
-export const metadata: Metadata = {
-  title: "Toolkit",
-  description: "Free construction checklists and templates from Philgen.",
-};
+export const metadata = pageMeta("/toolkit");
 
 export default async function ToolkitPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("philgen_toolkit_assets")
     .select("slug, title, description")

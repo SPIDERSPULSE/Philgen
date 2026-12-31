@@ -374,17 +374,6 @@ body.philgen-menu-open {
   line-height: 16px;
 }
 
-.philgen-app-nav__bell {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 8px;
-}
-
-.philgen-app-nav__bell-icon {
-  font-size: 14px;
-  line-height: 1;
-}
-
 .philgen-app-nav__badge {
   margin-left: auto;
   min-width: 20px;

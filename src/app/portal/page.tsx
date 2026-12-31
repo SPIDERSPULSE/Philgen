@@ -8,7 +8,7 @@ export default async function PortalDashboardPage() {
   const { clientUserId } = await requirePortalScope();
   const supabase = await createClient();
 
-  const [{ data: projects }, { data: profile }] = await Promise.all([
+  const [{ data: projects }, { data: profile }, { data: unpaid }, { count: openTickets }] = await Promise.all([
     supabase
       .from("philgen_projects")
       .select("id, title, status, updated_at")
@@ -21,18 +21,57 @@ export default async function PortalDashboardPage() {
       )
       .eq("id", clientUserId)
       .maybeSingle(),
+    supabase
+      .from("philgen_invoices")
+      .select("id")
+      .eq("client_id", clientUserId)
+      .in("status", ["sent", "overdue"]),
+    supabase
+      .from("philgen_tickets")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", clientUserId)
+      .in("status", ["open", "pending"]),
   ]);
+  const owing = unpaid?.length ?? 0;
 
   const active = projects?.filter((p) => p.status !== "completed") ?? [];
-  const completed = projects?.filter((p) => p.status === "completed") ?? [];
   const hasProjects = Boolean(projects && projects.length > 0);
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-navy">Dashboard</h1>
+      <h1 className="text-3xl font-bold text-navy">
+        {profile?.first_name ? `Hello, ${profile.first_name}` : "Welcome"}
+      </h1>
       <p className="mt-2 text-muted">
-        Overview of your active Philgen projects and next steps.
+        {active.length
+          ? `You have ${active.length} active ${active.length === 1 ? "project" : "projects"}.`
+          : "Your projects, documents and invoices are all here."}
       </p>
+
+      {owing ? (
+        <Link href="/portal/billing" className="portal-due">
+          <span>
+            {owing} {owing === 1 ? "invoice is" : "invoices are"} waiting for payment
+          </span>
+          <strong>View and pay</strong>
+        </Link>
+      ) : null}
+
+      <div className="portal-shortcuts">
+        {[
+          { href: "/portal/messages", icon: "fa-comments", label: "Message the team" },
+          { href: "/portal/documents", icon: "fa-folder-open", label: "Documents" },
+          { href: "/portal/billing", icon: "fa-file-invoice-dollar", label: "Invoices" },
+          { href: "/portal/snags", icon: "fa-exclamation-circle", label: "Report a defect" },
+          { href: "/portal/tickets", icon: "fa-life-ring", label: openTickets ? `Tickets (${openTickets} open)` : "Get support" },
+          { href: "/portal/request-project", icon: "fa-plus", label: "Request a project" },
+        ].map((s) => (
+          <Link key={s.href} href={s.href}>
+            <i className={`fas ${s.icon}`} aria-hidden />
+            {s.label}
+          </Link>
+        ))}
+      </div>
 
       <div className="mt-6 max-w-lg">
         <ProfileCompletenessBar profile={profile} />
@@ -52,39 +91,6 @@ export default async function PortalDashboardPage() {
           </Link>
         </div>
       ) : null}
-
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-line bg-white p-5">
-          <p className="text-xs uppercase tracking-wide text-muted">Active projects</p>
-          <p className="mt-2 text-3xl font-bold text-navy">{active.length}</p>
-        </div>
-        <div className="rounded-xl border border-line bg-white p-5">
-          <p className="text-xs uppercase tracking-wide text-muted">Completed</p>
-          <p className="mt-2 text-3xl font-bold text-navy">{completed.length}</p>
-        </div>
-        <div className="rounded-xl border border-line bg-white p-5">
-          <p className="text-xs uppercase tracking-wide text-muted">Total projects</p>
-          <p className="mt-2 text-3xl font-bold text-navy">{projects?.length ?? 0}</p>
-        </div>
-      </div>
-
-      <div className="mt-6 rounded-xl border border-line bg-white p-5">
-        <p className="text-xs uppercase tracking-wide text-muted">Quick links</p>
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <Link href="/portal/messages" className="text-orange">
-            Messages
-          </Link>
-          <Link href="/portal/tickets" className="text-orange">
-            Tickets
-          </Link>
-          <Link href="/portal/billing" className="text-orange">
-            Billing
-          </Link>
-          <Link href="/portal/documents" className="text-orange">
-            Documents
-          </Link>
-        </div>
-      </div>
 
       <section className="mt-10">
         <h2 className="text-xl font-bold">Your projects</h2>

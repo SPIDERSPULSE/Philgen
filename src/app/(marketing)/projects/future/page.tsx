@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -7,13 +7,7 @@ import {
 } from "@/components/marketing/convert-sections";
 import { futurePipeline } from "@/lib/projects";
 
-export function generateMetadata(): Metadata {
-  return {
-    title: "Future Projects",
-    description:
-      "Upcoming Philgen construction and supervision pipeline — reserve programme capacity for Nairobi-area builds and renovations.",
-  };
-}
+export const metadata = pageMeta("/projects/future");
 
 export default function FutureProjectsPage() {
   return (

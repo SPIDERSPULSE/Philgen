@@ -30,10 +30,7 @@ export function PortalShell({
         <PortalNav unreadNotifications={unreadNotifications} />
         <div className="philgen-panel-main">
           <header className="philgen-panel-header">
-            <div>
-              <p className="philgen-panel-header__eyebrow">Client portal</p>
-              <h1 className="philgen-panel-header__title">Your projects</h1>
-            </div>
+            <p className="philgen-panel-header__title">Client portal</p>
             <Link href="/" className="philgen-panel-header__link">
               View site
             </Link>
@@ -53,11 +50,6 @@ export function PortalShell({
             ) : null}
             {children}
           </div>
-
-          <footer className="philgen-panel-footer">
-            <span>Philgen client portal</span>
-            <span>Secure project workspace</span>
-          </footer>
         </div>
         <PortalBottomNav messagesBadge={undefined} />
       </div>

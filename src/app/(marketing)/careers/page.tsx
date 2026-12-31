@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -7,10 +7,7 @@ import {
 } from "@/components/marketing/convert-sections";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description: "Careers and subcontractor opportunities with Philgen.",
-};
+export const metadata = pageMeta("/careers");
 
 export default function CareersPage() {
   return (

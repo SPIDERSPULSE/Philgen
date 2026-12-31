@@ -1,7 +1,7 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 export async function AnnouncementBanner() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: rows } = await supabase
     .from("philgen_announcements")
     .select("id, message, starts_at, ends_at")

@@ -27,6 +27,9 @@ export function WelcomeOverlay() {
   }, []);
 
   useEffect(() => {
+    // People arriving from a search result or an advert go straight to the page they asked for.
+    const { pathname, search } = window.location;
+    if (pathname !== "/" || search || document.referrer) return;
     try {
       if (localStorage.getItem(STORAGE_KEY) === "1") return;
     } catch {
@@ -114,7 +117,8 @@ export function WelcomeOverlay() {
 
       <div className="philgen-welcome__inner">
         <p className="philgen-welcome__brand" id={titleId}>
-          Philgen
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/philgen-lockup.webp" width={640} height={381} alt="Philgen" />
         </p>
         <p className="philgen-welcome__tagline" id={descId}>
           {siteConfig.tagline}

@@ -2,24 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Fragment,
-  useEffect,
-  useRef,
-  useState,
-  type FormEvent,
-  type KeyboardEvent,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { MessageText } from "@/components/beryl/message-text";
 import { siteConfig } from "@/lib/site";
+import { trackLead } from "@/lib/track";
 
 type Message = { role: "user" | "assistant"; content: string };
 
 const STORAGE_KEY = "philgen_beryl_chat";
+const ID_KEY = "philgen_beryl_id";
+/** The server adds this after a reply that sent an enquiry or booking. */
+const CONVERTED_MARK = "\u0003";
 const MAX_INPUT = 1500;
 
 const GREETING =
-  "Hi, I'm Beryl, Philgen's AI assistant. Ask me about services, prices or your project, and I can pass your details to the team.";
+  "Hi, I'm Beryl, Philgen's AI assistant. Ask me about services, prices or your project. I can also book a site visit or a call.";
 
 const SUGGESTIONS = [
   "How much does it cost to build a 3-bedroom house?",
@@ -27,64 +24,27 @@ const SUGGESTIONS = [
   "I'd like to book a site visit",
 ];
 
-/** Renders the small markdown subset Beryl uses, without injecting any HTML. */
-function inline(text: string, onNavigate: () => void): ReactNode[] {
-  return text
-    .split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|https?:\/\/[^\s)]+)/g)
-    .map((part, i) => {
-      const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-      const href = link?.[2] ?? (/^https?:\/\//.test(part) ? part : null);
-      const label = link?.[1] ?? part;
-      if (href && /^\/(?!\/)/.test(href)) {
-        return (
-          <Link key={i} href={href} onClick={onNavigate}>
-            {label}
-          </Link>
-        );
-      }
-      if (href && /^(https?:\/\/|tel:|mailto:)/.test(href)) {
-        const external = href.startsWith("http");
-        return (
-          <a
-            key={i}
-            href={href}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            {label}
-          </a>
-        );
-      }
-      if (link) return <Fragment key={i}>{label}</Fragment>;
-      if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
-      return <Fragment key={i}>{part}</Fragment>;
-    });
-}
-
-function MessageText({ text, onNavigate }: { text: string; onNavigate: () => void }) {
-  const blocks: ReactNode[] = [];
-  let items: string[] = [];
-  const flush = () => {
-    if (!items.length) return;
-    blocks.push(
-      <ul key={blocks.length}>
-        {items.map((item, i) => (
-          <li key={i}>{inline(item, onNavigate)}</li>
-        ))}
-      </ul>,
-    );
-    items = [];
-  };
-  for (const line of text.split("\n")) {
-    const bullet = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
-    if (bullet) {
-      items.push(bullet[1]);
-      continue;
-    }
-    flush();
-    if (line.trim()) blocks.push(<p key={blocks.length}>{inline(line, onNavigate)}</p>);
+/** One ID per chat, so its messages stay together in the team's records. */
+function chatId(renew = false): string {
+  let id = "";
+  try {
+    if (!renew) id = sessionStorage.getItem(ID_KEY) ?? "";
+  } catch {
+    /* storage is optional */
   }
-  flush();
-  return <>{blocks}</>;
+  if (!id) {
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    const h = Array.from(b, (n) => n.toString(16).padStart(2, "0")).join("");
+    id = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+  }
+  try {
+    sessionStorage.setItem(ID_KEY, id);
+  } catch {
+    /* ignore */
+  }
+  return id;
 }
 
 export function BerylChat({
@@ -103,6 +63,7 @@ export function BerylChat({
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const idRef = useRef("");
 
   useEffect(() => {
     try {
@@ -164,7 +125,7 @@ export function BerylChat({
       const res = await fetch("/api/beryl", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history, page: pathname }),
+        body: JSON.stringify({ chatId: (idRef.current ||= chatId()), messages: history, page: pathname }),
         signal: abort.signal,
       });
       if (!res.ok || !res.body) {
@@ -178,6 +139,10 @@ export function BerylChat({
         const { done, value } = await reader.read();
         if (done) break;
         reply += decoder.decode(value, { stream: true });
+        if (reply.endsWith(CONVERTED_MARK)) {
+          reply = reply.slice(0, -1);
+          trackLead("beryl");
+        }
         setMessages([...history, { role: "assistant", content: reply }]);
       }
     } catch (err) {
@@ -199,6 +164,7 @@ export function BerylChat({
     setBusy(false);
     setMessages([]);
     setError(null);
+    idRef.current = chatId(true);
     try {
       sessionStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -318,7 +284,7 @@ export function BerylChat({
         </button>
       </form>
       <p className="pg-beryl__note">
-        AI replies can be wrong. Prices are guides only.{" "}
+        AI replies can be wrong. Chats are saved for our team.{" "}
         <Link href="/privacy" onClick={onNavigate}>
           Privacy
         </Link>

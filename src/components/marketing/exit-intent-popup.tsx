@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/track";
 import Image from "next/image";
 import {
   useCallback,
@@ -166,6 +167,7 @@ export function ExitIntentPopup() {
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok) throw new Error(data.error || "Could not subscribe");
       setDone(true);
+      trackLead("planning-pack");
       setTimeout(close, 1800);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");

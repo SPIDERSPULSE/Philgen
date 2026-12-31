@@ -1,15 +1,13 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { BlogPagination } from "@/components/marketing/blog-pagination";
 import { PageHeader } from "@/components/marketing/page-header";
 import { resolveBlogCoverImage } from "@/lib/blog-images";
-import { createClient } from "@/lib/supabase/server";
+import { PLACEHOLDER_PATTERN } from "@/lib/blog-status";
+import { createPublicClient } from "@/lib/supabase/public";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Construction insights from Philgen when we publish.",
-};
+export const metadata = pageMeta("/blog");
 
 const PAGE_SIZE = 9;
 
@@ -21,11 +19,12 @@ export default async function BlogPage({ searchParams }: Props) {
   const sp = await searchParams;
   const requested = Math.max(1, Number.parseInt(sp.page ?? "1", 10) || 1);
 
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { count } = await supabase
     .from("philgen_blog_posts")
     .select("id", { count: "exact", head: true })
-    .eq("status", "published");
+    .eq("status", "published")
+    .not("content", "ilike", PLACEHOLDER_PATTERN);
 
   const total = count ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -37,6 +36,7 @@ export default async function BlogPage({ searchParams }: Props) {
     .from("philgen_blog_posts")
     .select("slug, title, excerpt, category, published_at, cover_image")
     .eq("status", "published")
+    .not("content", "ilike", PLACEHOLDER_PATTERN)
     .order("published_at", { ascending: false })
     .range(from, to);
 

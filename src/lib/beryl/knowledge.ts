@@ -93,7 +93,7 @@ function staticDocs(): KnowledgeDoc[] {
     {
       title: "Privacy and personal data",
       path: "/privacy",
-      body: "Contact details are used to respond to enquiries and deliver services and are not sold. Data is processed under Kenya's Data Protection Act, 2019. Access, correction or deletion requests go to the company email.",
+      body: "Contact details are used to respond to enquiries and deliver services and are not sold. Data is processed under Kenya's Data Protection Act, 2019. Chats with Beryl are saved for the team and deleted after 12 months. Access, correction or deletion requests go to the company email.",
     },
     ...fallbackToolkit.map((t) => ({
       title: `Toolkit: ${t.title}`,
@@ -287,5 +287,5 @@ Quotes: itemised and fixed-scope after a consultation or site visit. Every chang
 Services and guide prices (KES):
 ${services}
 
-Pages: /contact?intent=quote (quote), /contact?intent=site-visit (site visit), /estimator, /projects, /team, /faq, /process, /guarantee, /careers, /login (existing clients).`;
+Pages: /contact?intent=quote (quote), /contact?intent=site-visit (site visit), /estimator, /construction-cost-kenya (cost guide), /build-in-kenya-from-abroad (diaspora clients), /projects, /team, /faq, /process, /guarantee, /careers, /login (existing clients).`;
 }

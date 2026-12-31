@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -7,13 +7,7 @@ import {
 } from "@/components/marketing/convert-sections";
 import { caseStudies } from "@/lib/projects";
 
-export function generateMetadata(): Metadata {
-  return {
-    title: "Case Studies",
-    description:
-      "Philgen project case studies — supervision, consultation, and PM outcomes across Nairobi, Kiambu, and Juja.",
-  };
-}
+export const metadata = pageMeta("/projects/case-studies");
 
 export default function CaseStudiesPage() {
   return (

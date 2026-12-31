@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { trackLead } from "@/lib/track";
 import Link from "next/link";
 
 export type EstimatorRate = {
@@ -55,6 +56,7 @@ export function EstimatorCalculator({ rates }: { rates: EstimatorRate[] }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not save estimate");
       setStatus("done");
+      trackLead("estimator");
     } catch (err) {
       setStatus("error");
       setError(err instanceof Error ? err.message : "Something went wrong");

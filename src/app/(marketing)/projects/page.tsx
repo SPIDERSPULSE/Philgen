@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -10,13 +10,7 @@ import { ProjectsHubCards } from "@/components/marketing/projects-hub-cards";
 import { getPortfolioProjects, projectsOverviewStats } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
 
-export function generateMetadata(): Metadata {
-  return {
-    title: "Projects",
-    description:
-      "Philgen construction projects in Nairobi — supervision, PM, and build packages with transparent reporting and quality assurance.",
-  };
-}
+export const metadata = pageMeta("/projects");
 
 export default async function ProjectsOverviewPage({
   searchParams,

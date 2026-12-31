@@ -32,7 +32,8 @@ export default function ForgotPasswordPage() {
   return (
     <div className="philgen-auth">
       <aside className="philgen-auth__hero" aria-hidden>
-        <p className="philgen-auth__hero-kicker">Philgen Build</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="philgen-auth__hero-logo" src="/brand/philgen-horizontal.webp" width={605} height={96} alt="" />
         <h2>Reset your password</h2>
         <p>We will email you a secure link to choose a new password.</p>
       </aside>

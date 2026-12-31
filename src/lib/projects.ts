@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { siteConfig } from "@/lib/site";
 
 export type PortfolioProject = {
@@ -55,7 +55,7 @@ export const portfolioFallback: PortfolioProject[] = [
   },
   {
     id: "5",
-    slug: "sample-5",
+    slug: "juja-drainage-pavement",
     title: "Civil works",
     client_name: "Confidential",
     scope: "Drainage and pavement works.",
@@ -162,7 +162,7 @@ export const caseStudies = [
     metrics: ["6 trades coordinated", "Budget tracking every Friday"],
   },
   {
-    slug: "sample-5",
+    slug: "juja-drainage-pavement",
     title: "Compound drainage & pavement — civil package",
     location: "Juja",
     image: "/img/portfolio-5.jpg",
@@ -189,7 +189,7 @@ export const currentProjectsHighlight = [
     area: "Juja",
     phase: "Drainage runs & base prep",
     image: "/img/portfolio-5.jpg",
-    slug: "sample-5",
+    slug: "juja-drainage-pavement",
   },
 ] as const;
 
@@ -272,7 +272,7 @@ export const qaCheckpoints = [
 ] as const;
 
 export async function getPortfolioProjects(type?: string): Promise<PortfolioProject[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   let query = supabase
     .from("philgen_projects")
     .select("*")

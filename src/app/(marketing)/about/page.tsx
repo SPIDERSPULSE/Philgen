@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { FactCounters } from "@/components/marketing/fact-counters";
 import { PageHeader } from "@/components/marketing/page-header";
@@ -9,10 +9,7 @@ import {
 import { siteConfig } from "@/lib/site";
 import { getTeamMembersView } from "@/lib/team";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "About PhilGen Constructions — experience, values, and team.",
-};
+export const metadata = pageMeta("/about");
 
 export default async function AboutPage() {
   const teamMembers = await getTeamMembersView();

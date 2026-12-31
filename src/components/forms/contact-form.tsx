@@ -7,6 +7,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { budgetRanges, coreServices, siteConfig } from "@/lib/site";
+import { trackLead } from "@/lib/track";
 
 const turnstileEnabled = Boolean(
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim(),
@@ -102,6 +103,7 @@ export function ContactForm({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to send");
       reset();
+      trackLead("contact");
       router.push("/thank-you?from=contact");
     } catch (err) {
       setStatus("error");

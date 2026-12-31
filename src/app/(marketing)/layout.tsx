@@ -3,6 +3,10 @@ import { MarketingChrome } from "@/components/marketing/marketing-chrome";
 import { MobileBottomNav } from "@/components/marketing/mobile-bottom-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+
+/** Public pages are cached and refreshed from the database every 10 minutes. */
+export const revalidate = 600;
+
 export default function MarketingLayout({
   children,
 }: {

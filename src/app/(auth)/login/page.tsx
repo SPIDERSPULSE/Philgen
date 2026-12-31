@@ -89,7 +89,8 @@ export default function LoginPage() {
   return (
     <div className="philgen-auth">
       <aside className="philgen-auth__hero" aria-hidden>
-        <p className="philgen-auth__hero-kicker">Philgen Build</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="philgen-auth__hero-logo" src="/brand/philgen-horizontal.webp" width={605} height={96} alt="" />
         <h2>Your projects, one portal</h2>
         <p>
           Track milestones, documents, and messages with a clear view of every

@@ -63,17 +63,15 @@
 
 @media (min-width: 768px) {
   .admin-kanban {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1200px) {
-  .admin-kanban {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 8px;
   }
 }
 
 .admin-kanban__col {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: #fff;
   border: 1px solid #e5e5e5;
   border-radius: 12px;
@@ -117,10 +115,5 @@
 @media (max-width: 767.98px) {
   .admin-hide-mobile {
     display: none !important;
-  }
-
-  .philgen-app-nav__links {
-    max-height: 220px;
-    overflow-y: auto;
   }
 }

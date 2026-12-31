@@ -7,8 +7,9 @@ import {
   ConvertSection,
 } from "@/components/marketing/convert-sections";
 import { ToolkitLeadGate } from "@/components/marketing/toolkit-lead-gate";
+import { pageMeta } from "@/lib/seo";
 import { fallbackToolkit } from "@/lib/marketing-content";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,13 +19,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const item = fallbackToolkit.find((t) => t.slug === slug);
-  return { title: item?.title ?? "Toolkit" };
+  return pageMeta(`/toolkit/${slug}`);
 }
 
 export default async function ToolkitDetailPage({ params }: Props) {
   const { slug } = await params;
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("philgen_toolkit_assets")
     .select("*")

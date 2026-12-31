@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -8,10 +8,7 @@ import {
 import { processSteps } from "@/lib/marketing-content";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Our Process",
-  description: "How Philgen consults, plans, builds, and hands over projects.",
-};
+export const metadata = pageMeta("/process");
 
 const outcomes = [
   {

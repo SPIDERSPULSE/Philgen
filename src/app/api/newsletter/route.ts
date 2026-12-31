@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { apiError } from "@/lib/api-error";
 import { z } from "zod";
+import { campaignNote } from "@/lib/campaign";
 import { clientIpFromRequest, rateLimit } from "@/lib/rate-limit";
 import { createServiceClient } from "@/lib/supabase/server";
 import { notifyStaffAdmins } from "@/lib/notifications";
@@ -36,7 +38,7 @@ export async function POST(request: Request) {
       .from("philgen_newsletter_subscribers")
       .insert({ email, source });
     if (subError && subError.code !== "23505") {
-      return NextResponse.json({ error: subError.message }, { status: 400 });
+      return apiError(subError);
     }
 
     const { data: lead, error } = await supabase
@@ -49,14 +51,14 @@ export async function POST(request: Request) {
         budget_range: timeline,
         message: `Mature lead via ${source}. Timeline: ${timeline}.`,
         status: "new",
-        internal_notes: `newsletter:${source}`,
+        internal_notes: [`newsletter:${source}`, campaignNote(request)].filter(Boolean).join("\n"),
         source,
       })
       .select("id, name")
       .maybeSingle();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
+      return apiError(error);
     }
 
     if (lead?.id) {
@@ -69,7 +71,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Invalid request";
-    return NextResponse.json({ error: message }, { status: 400 });
+    return apiError(err);
   }
 }

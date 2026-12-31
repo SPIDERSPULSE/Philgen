@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -6,10 +6,7 @@ import {
   ConvertSection,
 } from "@/components/marketing/convert-sections";
 
-export const metadata: Metadata = {
-  title: "For Homeowners",
-  description: "Construction oversight and renovation support for homeowners.",
-};
+export const metadata = pageMeta("/for-homeowners");
 
 export default function ForHomeownersPage() {
   return (

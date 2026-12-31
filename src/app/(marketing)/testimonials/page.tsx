@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -7,15 +7,12 @@ import {
 } from "@/components/marketing/convert-sections";
 import { TestimonialSubmitForm } from "@/components/marketing/testimonial-submit-form";
 import { siteConfig } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
-export const metadata: Metadata = {
-  title: "Testimonials",
-  description: "Client feedback for Philgen construction and project management.",
-};
+export const metadata = pageMeta("/testimonials");
 
 export default async function TestimonialsPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: rows } = await supabase
     .from("philgen_testimonials")
     .select("id, client_name, quote, rating, created_at")

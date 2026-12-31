@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { apiError } from "@/lib/api-error";
 import { z } from "zod";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { createNotification, notifyStaffAdmins } from "@/lib/notifications";
@@ -52,7 +53,7 @@ export async function POST(request: Request, { params }: Params) {
     });
 
     if (insertError) {
-      return NextResponse.json({ error: insertError.message }, { status: 400 });
+      return apiError(insertError);
     }
 
     if (isStaff && project.user_id) {
@@ -74,7 +75,6 @@ export async function POST(request: Request, { params }: Params) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Invalid request";
-    return NextResponse.json({ error: message }, { status: 400 });
+    return apiError(err);
   }
 }

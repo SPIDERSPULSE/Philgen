@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -6,10 +6,7 @@ import {
   ConvertSection,
 } from "@/components/marketing/convert-sections";
 
-export const metadata: Metadata = {
-  title: "Resources",
-  description: "Guides, checklists, blog, and tools for construction clients.",
-};
+export const metadata = pageMeta("/resources");
 
 const hubs = [
   { href: "/blog", title: "Blog", body: "Insights when we publish — no filler posts." },

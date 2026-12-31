@@ -2,13 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/marketing/page-header";
-import { createClient } from "@/lib/supabase/server";
+import { PLACEHOLDER_PATTERN } from "@/lib/blog-status";
+import { pageMeta } from "@/lib/seo";
+import { createPublicClient } from "@/lib/supabase/public";
 
 function categoryFromSlug(slug: string) {
   return slug
     .split("-")
     .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : ""))
     .join(" ");
+}
+
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({
@@ -18,10 +24,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const label = categoryFromSlug(slug);
-  return {
-    title: `${label} articles`,
-    description: `Philgen blog posts in the ${label} category.`,
-  };
+  return pageMeta(`/blog/category/${slug}`, {
+    title: `${label} Articles`,
+    description: `Philgen articles on ${label.toLowerCase()} for construction projects in Kenya.`,
+  });
 }
 
 export default async function BlogCategoryPage({
@@ -33,11 +39,12 @@ export default async function BlogCategoryPage({
   const categoryLabel = categoryFromSlug(slug);
   const categoryLoose = slug.replace(/-/g, " ");
 
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: published } = await supabase
     .from("philgen_blog_posts")
     .select("slug, title, excerpt, category, published_at")
     .eq("status", "published")
+    .not("content", "ilike", PLACEHOLDER_PATTERN)
     .order("published_at", { ascending: false });
 
   const needle = categoryLoose.toLowerCase();

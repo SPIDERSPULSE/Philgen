@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -7,13 +7,7 @@ import {
 } from "@/components/marketing/convert-sections";
 import { qaCheckpoints } from "@/lib/projects";
 
-export function generateMetadata(): Metadata {
-  return {
-    title: "Quality Assurance",
-    description:
-      "Philgen construction QA — staged checkpoints, snag lists, and handover sign-off for Nairobi builds, renovations, and supervision clients.",
-  };
-}
+export const metadata = pageMeta("/projects/quality-assurance");
 
 const handoverItems = [
   "Snag list with photos and responsible party",

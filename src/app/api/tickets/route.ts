@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { apiError } from "@/lib/api-error";
 import { z } from "zod";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { notifyStaffAdmins } from "@/lib/notifications";
@@ -22,6 +23,17 @@ export async function POST(request: Request) {
     const parsed = schema.parse(await request.json());
     const supabase = createServiceClient();
 
+    // The service client skips database rules, so check the project belongs to this client.
+    if (parsed.project_id) {
+      const { data: project } = await session
+        .from("philgen_projects")
+        .select("id")
+        .eq("id", parsed.project_id)
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (!project) return NextResponse.json({ error: "Project not found" }, { status: 404 });
+    }
+
     const { data: ticket, error } = await supabase
       .from("philgen_tickets")
       .insert({
@@ -35,10 +47,7 @@ export async function POST(request: Request) {
       .single();
 
     if (error || !ticket) {
-      return NextResponse.json(
-        { error: error?.message ?? "Could not create ticket" },
-        { status: 400 },
-      );
+      return apiError(error, "Could not create ticket");
     }
 
     if (parsed.body?.trim()) {
@@ -58,7 +67,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, id: ticket.id });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Invalid request";
-    return NextResponse.json({ error: message }, { status: 400 });
+    return apiError(err);
   }
 }

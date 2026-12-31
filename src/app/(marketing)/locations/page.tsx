@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -7,15 +7,12 @@ import {
 } from "@/components/marketing/convert-sections";
 import { fallbackLocations } from "@/lib/marketing-content";
 import { siteConfig } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
-export const metadata: Metadata = {
-  title: "Locations",
-  description: `Philgen construction services across ${siteConfig.serviceArea}.`,
-};
+export const metadata = pageMeta("/locations");
 
 export default async function LocationsPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("philgen_locations")
     .select("slug, city, intro, nap_address")

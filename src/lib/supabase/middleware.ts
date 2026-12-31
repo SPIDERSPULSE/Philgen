@@ -40,7 +40,7 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if ((isPortal || isAdmin) && user) {
+  if (isAdmin && user) {
     const { data: profile } = await supabase
       .from("philgen_profiles")
       .select("role")
@@ -49,7 +49,7 @@ export async function updateSession(request: NextRequest) {
 
     const role = profile?.role ?? "client";
 
-    if (isAdmin && role !== "admin" && role !== "superadmin") {
+    if (role !== "admin" && role !== "superadmin") {
       const url = request.nextUrl.clone();
       url.pathname = "/portal";
       return NextResponse.redirect(url);

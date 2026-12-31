@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/marketing/page-header";
 import { SocialLinks } from "@/components/marketing/social-links";
 import { TeamMemberPhoto } from "@/components/marketing/team-member-photo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pageMeta } from "@/lib/seo";
 import { siteConfig, teamMembers } from "@/lib/site";
 import { getTeamMemberViewBySlug, getTeamMembersView } from "@/lib/team";
 
@@ -15,20 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const member = await getTeamMemberViewBySlug(slug);
-  if (!member) {
-    return { title: "Team member" };
-  }
-  return {
-    title: `${member.name} · ${member.title || member.role}`,
-    description: `${member.headline} ${member.bio}`,
-    alternates: { canonical: `/team/${slug}` },
-    openGraph: {
-      title: `${member.name} · ${siteConfig.name}`,
-      description: member.bio,
-      images: [member.image],
-    },
-  };
+  return pageMeta(`/team/${slug}`);
 }
 
 export default async function TeamMemberPage({ params }: Props) {
@@ -52,10 +41,7 @@ export default async function TeamMemberPage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
-      />
+      <JsonLd data={personLd} />
       <PageHeader title={member.name} crumb="Team" />
 
       <div className="about philgen-service-hero">

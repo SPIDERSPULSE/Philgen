@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -7,10 +7,7 @@ import {
 } from "@/components/marketing/convert-sections";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Our Guarantee",
-  description: "What Philgen commits to on every engagement.",
-};
+export const metadata = pageMeta("/guarantee");
 
 const commitments = [
   "Honest scope and budget communication before work starts.",

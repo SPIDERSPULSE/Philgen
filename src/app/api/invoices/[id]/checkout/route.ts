@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { apiError } from "@/lib/api-error";
 import { createClient } from "@/lib/supabase/server";
 import { createInvoiceCheckoutSession } from "@/lib/stripe-invoice";
 
@@ -35,10 +36,7 @@ export async function POST(
     .maybeSingle();
 
   if (error || !invoice) {
-    return NextResponse.json(
-      { error: error?.message ?? "Invoice not found" },
-      { status: 404 },
-    );
+    return apiError(error, "Invoice not found");
   }
 
   const origin =
@@ -82,7 +80,7 @@ export async function POST(
     .eq("id", invoice.id);
 
   if (updateError) {
-    return NextResponse.json({ error: updateError.message }, { status: 400 });
+    return apiError(updateError);
   }
 
   return NextResponse.json({

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
@@ -9,7 +9,7 @@ import {
 } from "@/lib/marketing-content";
 import { coreServices } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Sitemap" };
+export const metadata = pageMeta("/html-sitemap");
 
 export default function HtmlSitemapPage() {
   return (
@@ -56,7 +56,9 @@ export default function HtmlSitemapPage() {
           <p>
             <Link href="/for-homeowners">Homeowners</Link> ·{" "}
             <Link href="/for-businesses">Businesses</Link> ·{" "}
-            <Link href="/for-developers">Developers</Link>
+            <Link href="/for-developers">Developers</Link> ·{" "}
+            <Link href="/build-in-kenya-from-abroad">Building from abroad</Link> ·{" "}
+            <Link href="/construction-cost-kenya">Cost of building in Kenya</Link>
           </p>
           <h3 style={{ color: "#0c0c0d" }}>Portfolio & locations</h3>
           <p>

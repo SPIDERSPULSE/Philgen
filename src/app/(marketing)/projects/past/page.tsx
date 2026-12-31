@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -8,13 +8,7 @@ import {
 import { getPortfolioProjects, portfolioFallback } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
 
-export function generateMetadata(): Metadata {
-  return {
-    title: "Past Projects",
-    description:
-      "Completed Philgen construction, supervision, and consultation projects — Nairobi, Kiambu, Juja, and Greater Nairobi.",
-  };
-}
+export const metadata = pageMeta("/projects/past");
 
 export default async function PastProjectsPage() {
   const fromDb = await getPortfolioProjects();

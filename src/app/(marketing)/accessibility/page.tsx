@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { AboveFoldCta } from "@/components/marketing/above-fold-cta";
 import { PageHeader } from "@/components/marketing/page-header";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Accessibility" };
+export const metadata = pageMeta("/accessibility");
 
 export default function AccessibilityPage() {
   return (

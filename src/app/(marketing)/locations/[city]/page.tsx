@@ -7,8 +7,9 @@ import {
   ConvertSection,
 } from "@/components/marketing/convert-sections";
 import { fallbackLocations, locationSlugs } from "@/lib/marketing-content";
+import { pageMeta } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 type Props = { params: Promise<{ city: string }> };
 
@@ -18,16 +19,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city } = await params;
-  const loc = fallbackLocations.find((l) => l.slug === city);
-  return {
-    title: loc ? `Construction in ${loc.city}` : "Location",
-    description: loc?.intro,
-  };
+  return pageMeta(`/locations/${city}`);
 }
 
 export default async function LocationCityPage({ params }: Props) {
   const { city } = await params;
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase
     .from("philgen_locations")
     .select("*")
@@ -41,7 +38,7 @@ export default async function LocationCityPage({ params }: Props) {
 
   return (
     <>
-      <PageHeader title={`Philgen in ${loc.city}`} crumb={loc.city} />
+      <PageHeader title={`Construction Company in ${loc.city}`} crumb={loc.city} />
 
       <ConvertSection
         id="promise"
@@ -62,7 +59,7 @@ export default async function LocationCityPage({ params }: Props) {
       <ConvertSection id="fit" eyebrow="Coverage" title="Local presence">
         <div className="philgen-convert__card">
           <p className="mb-1">
-            <strong>NAP:</strong> {loc.nap_address}
+            <strong>Serving:</strong> {loc.nap_address}
           </p>
           <p className="mb-0">
             National desk: {siteConfig.phoneDisplay} · {siteConfig.email}

@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/marketing/page-header";
+import { pageMeta } from "@/lib/seo";
+import { seoPages } from "@/lib/seo-pages";
 import { portfolioFallback } from "@/lib/projects";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,23 +44,39 @@ const samples: Record<
     outcome: "Handover completed to agreed standard.",
     project_type: "project-management",
   },
+  "juja-drainage-pavement": {
+    title: "Juja compound drainage and pavement",
+    client_name: "Confidential",
+    scope: "Survey fall lines, re-grade, install drainage runs, and rebuild pavement with proper base.",
+    role: "Civil works contractor",
+    outcome: "Site sheds water correctly; owner maintenance plan handed over with as-built notes.",
+    project_type: "civil works",
+  },
 };
+
+/** Project pages are built on first visit, then cached. */
+export function generateStaticParams() {
+  return Object.keys(samples).map((slug) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const sample = samples[slug];
-  if (sample) return { title: sample.title, description: sample.scope };
-  const { data } = await (await createClient())
+  const path = `/portfolio/${slug}`;
+  if (seoPages[path]) return pageMeta(path);
+  const { data } = await createPublicClient()
     .from("philgen_projects")
     .select("title, scope")
     .eq("slug", slug)
     .maybeSingle();
-  return { title: data?.title ?? "Project", description: data?.scope };
+  return pageMeta(path, {
+    title: data?.title ?? "Project",
+    description: data?.scope ?? undefined,
+  });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
-  const { data } = await (await createClient())
+  const { data } = await createPublicClient()
     .from("philgen_projects")
     .select("*")
     .eq("slug", slug)

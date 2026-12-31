@@ -40,7 +40,8 @@ export default function SignupPage() {
   return (
     <div className="philgen-auth">
       <aside className="philgen-auth__hero" aria-hidden>
-        <p className="philgen-auth__hero-kicker">Philgen Build</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="philgen-auth__hero-logo" src="/brand/philgen-horizontal.webp" width={605} height={96} alt="" />
         <h2>Join the client portal</h2>
         <p>
           Secure access to timelines, billing, and support for your renovation

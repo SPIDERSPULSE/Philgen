@@ -19,9 +19,8 @@ export function LogoutFarewell() {
   return (
     <div className="philgen-logout-farewell" role="status" aria-live="polite">
       <div className="philgen-logout-farewell__inner">
-        <p className="philgen-logout-farewell__mark" aria-hidden>
-          Philgen
-        </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="philgen-logout-farewell__mark" src="/brand/philgen-lockup.webp" width={640} height={381} alt="Philgen" />
         <h1 className="philgen-logout-farewell__message">
           You&apos;re signed out. See you soon.
         </h1>

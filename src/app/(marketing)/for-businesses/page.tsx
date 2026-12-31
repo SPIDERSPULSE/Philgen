@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/marketing/page-header";
 import {
@@ -6,10 +6,7 @@ import {
   ConvertSection,
 } from "@/components/marketing/convert-sections";
 
-export const metadata: Metadata = {
-  title: "For Businesses",
-  description: "Commercial fit-out and project management for businesses.",
-};
+export const metadata = pageMeta("/for-businesses");
 
 export default function ForBusinessesPage() {
   return (
