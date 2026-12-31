@@ -17,6 +17,15 @@ export default function PrivacyPage() {
               sell your personal information. Data is stored securely and
               accessed only by authorized Philgen staff.
             </p>
+            <h3 style={{ color: "#0c0c0d" }}>Beryl, our AI assistant</h3>
+            <p>
+              Messages you type to Beryl are sent to our AI provider, Groq, to
+              write the reply. The conversation is kept in your browser until you
+              close the tab. If you ask Beryl to pass on an enquiry, the details
+              you confirm are saved for our team in the same way as our contact
+              form. Please do not share passwords, ID numbers or payment details
+              in the chat.
+            </p>
             <h3 style={{ color: "#0c0c0d" }}>Kenya Data Protection Act</h3>
             <p>
               We process personal data under Kenya&apos;s Data Protection Act,

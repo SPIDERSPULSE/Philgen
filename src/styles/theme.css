@@ -2031,6 +2031,174 @@ body.philgen-menu-open .philgen-mobile-bottom-nav { visibility: hidden; }
   .philgen-template .philgen-float-stack .philgen-call-float { display: none; }
 }
 
+/* ---------- Beryl chat ---------- */
+
+.pg-beryl-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pg-bronze);
+  color: var(--pg-ink);
+  font-family: var(--pg-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(12, 12, 13, 0.22);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.pg-beryl-launch i { font-size: 1.15rem; }
+.pg-beryl-launch:hover { background: var(--pg-ink); color: #fff; }
+
+.pg-beryl {
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 32px));
+  height: min(620px, calc(100dvh - var(--pg-header-h) - 64px));
+  overflow: hidden;
+  border-radius: var(--pg-radius);
+  background: var(--pg-page);
+  color: var(--pg-text);
+  box-shadow: 0 24px 70px rgba(12, 12, 13, 0.3), 0 0 0 1px rgba(12, 12, 13, 0.06);
+  animation: pg-rise 0.25s var(--pg-ease) both;
+}
+.pg-beryl__head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 18px; background: var(--pg-ink); color: #fff; }
+.pg-beryl__head > div { flex: 1; min-width: 0; }
+.pg-beryl__head strong { display: block; font-family: var(--pg-display); font-size: 1.05rem; line-height: 1.25; }
+.pg-beryl__head small { display: block; color: rgba(255, 255, 255, 0.72); font-size: 0.78rem; line-height: 1.35; }
+.pg-beryl__avatar {
+  flex: 0 0 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--pg-bronze);
+  color: var(--pg-ink);
+  font-family: var(--pg-display);
+  font-weight: 700;
+}
+.pg-beryl__head button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.pg-beryl__head button:hover { background: rgba(255, 255, 255, 0.12); }
+
+.pg-beryl__log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pg-beryl__msg {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 11px 15px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--pg-stone);
+  color: var(--pg-ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.pg-beryl__msg--user { align-self: flex-end; border-radius: 18px 18px 6px 18px; background: var(--pg-ink); color: #fff; white-space: pre-wrap; }
+.pg-beryl__msg p, .pg-beryl__msg ul, .pg-beryl__error p { margin: 0; }
+.philgen-template .pg-beryl__msg > * + * { margin-top: 10px; }
+.pg-beryl__msg ul { padding-left: 18px; list-style: disc; }
+.pg-beryl__msg li + li { margin-top: 4px; }
+.philgen-template .pg-beryl__msg a,
+.philgen-template .pg-beryl__error a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--pg-bronze);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.philgen-template .pg-beryl__msg a:hover { color: var(--pg-bronze-deep); }
+.pg-beryl__error { padding: 11px 15px; border-radius: 16px; background: #fdecea; color: #8f1d14; font-size: 0.875rem; line-height: 1.5; }
+
+.pg-beryl__typing { display: inline-flex; gap: 5px; padding: 16px; }
+.pg-beryl__typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--pg-muted); animation: pg-beryl-dot 1.1s ease-in-out infinite; }
+.pg-beryl__msg.pg-beryl__typing > * + * { margin-top: 0; }
+.pg-beryl__typing span:nth-child(2) { animation-delay: 0.15s; }
+.pg-beryl__typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pg-beryl-dot { 0%, 60%, 100% { opacity: 0.35; } 30% { opacity: 1; } }
+
+.pg-beryl__suggest { display: grid; gap: 8px; justify-items: start; margin-top: 6px; }
+.pg-beryl__suggest button {
+  padding: 10px 15px;
+  border: 1px solid var(--pg-line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--pg-ink);
+  font-family: var(--pg-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.pg-beryl__suggest button:hover { border-color: var(--pg-ink); }
+
+.pg-beryl__form { display: flex; align-items: flex-end; gap: 8px; padding: 12px 14px 8px; border-top: 1px solid var(--pg-line); }
+.philgen-template .pg-beryl__form textarea {
+  flex: 1;
+  field-sizing: content;
+  min-width: 0;
+  min-height: 46px;
+  max-height: 120px;
+  padding: 11px 15px;
+  border: 1px solid var(--pg-line);
+  border-radius: 23px;
+  background: #fff;
+  color: var(--pg-ink);
+  font-family: var(--pg-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  resize: none;
+}
+.philgen-template .pg-beryl__form textarea:focus { outline: none; border-color: var(--pg-ink); box-shadow: 0 0 0 3px rgba(214, 160, 74, 0.35); }
+.pg-beryl__form button {
+  flex: 0 0 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pg-ink);
+  color: #fff;
+  cursor: pointer;
+}
+.pg-beryl__form button:disabled { background: var(--pg-stone-2); color: var(--pg-muted); cursor: default; }
+.philgen-template .pg-beryl__note { margin: 0; padding: 0 18px 12px; color: var(--pg-muted); font-size: 0.75rem; line-height: 1.4; text-align: center; }
+.philgen-template .pg-beryl__note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (min-width: 992px) {
+  .philgen-template .philgen-float-stack.is-chatting { bottom: 24px; }
+}
+@media (max-width: 640px) {
+  .philgen-template .philgen-float-stack.is-chatting { inset: 0; z-index: 1070; }
+  .pg-beryl { width: 100%; height: 100dvh; border-radius: 0; box-shadow: none; }
+  .pg-beryl__form { padding-bottom: 6px; }
+  .philgen-template .pg-beryl__note { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+}
+@media print { .philgen-float-stack { display: none !important; } }
+
 .philgen-template .philgen-cookie-banner {
   left: 16px;
   right: auto;
