@@ -32,7 +32,7 @@ export const siteConfig = {
     instagram: "",
     linkedin: "",
     youtube: "",
-    whatsapp: "https://wa.me/254208009494",
+    whatsapp: "https://wa.me/254798436384",
   },
   mission:
     "To deliver high-quality, affordable, and technologically advanced construction solutions that exceed client expectations while fostering integrity, excellence, and sustainable development.",

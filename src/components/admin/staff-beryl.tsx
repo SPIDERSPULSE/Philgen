@@ -105,7 +105,7 @@ export function StaffBeryl() {
           value={input}
           maxLength={1500}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask about leads, bookings, invoices…"
+          placeholder="Ask about leads, bookings, invoices. Links are blocked."
           aria-label="Your question"
         />
         <button type="submit" disabled={busy || !input.trim()}>

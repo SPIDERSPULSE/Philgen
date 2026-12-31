@@ -16,13 +16,13 @@ function inline(text: string, internalOnly: boolean, onNavigate?: () => void): R
           </Link>
         );
       }
-      if (href && !internalOnly && /^(https?:\/\/|tel:|mailto:)/.test(href)) {
+      // Web links stay plain text, so a blocked or pasted link cannot be opened from the chat.
+      if (href && /^(https?:\/\/|www\.)/i.test(href)) {
+        return <Fragment key={i}>{label}</Fragment>;
+      }
+      if (href && !internalOnly && /^(tel:|mailto:)/.test(href)) {
         return (
-          <a
-            key={i}
-            href={href}
-            {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
+          <a key={i} href={href}>
             {label}
           </a>
         );

@@ -1,5 +1,6 @@
 import { AIMessage, HumanMessage, type BaseMessage } from "@langchain/core/messages";
 import { z } from "zod";
+import { withoutLinks } from "@/lib/beryl/links";
 
 /** Added after the reply when an enquiry or booking was sent, so the page can count it. */
 export const CONVERTED_MARK = "\u0003";
@@ -22,7 +23,9 @@ export type ChatTurn = z.infer<typeof messagesSchema>[number];
 export function toHistory(messages: ChatTurn[]): BaseMessage[] {
   return messages
     .slice(-HISTORY)
-    .map((m) => (m.role === "user" ? new HumanMessage(m.content) : new AIMessage(m.content)));
+    .map((m) =>
+      m.role === "user" ? new HumanMessage(withoutLinks(m.content)) : new AIMessage(withoutLinks(m.content)),
+    );
 }
 
 export function sameOrigin(request: Request) {

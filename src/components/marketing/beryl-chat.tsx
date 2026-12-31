@@ -284,7 +284,7 @@ export function BerylChat({
         </button>
       </form>
       <p className="pg-beryl__note">
-        AI replies can be wrong. Chats are saved for our team.{" "}
+        AI replies can be wrong. Links are blocked. Chats are saved for our team.{" "}
         <Link href="/privacy" onClick={onNavigate}>
           Privacy
         </Link>

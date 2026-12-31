@@ -8,7 +8,7 @@ export function whatsappHref(message?: string): string {
   const digits =
     fromEnv ||
     (fromSocial.startsWith("254") ? fromSocial : "") ||
-    "254208009494";
+    "254798436384";
   const base = `https://wa.me/${digits}`;
   if (!message?.trim()) return base;
   return `${base}?text=${encodeURIComponent(message)}`;

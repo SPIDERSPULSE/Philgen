@@ -8,6 +8,7 @@ import {
   streamReply,
   toHistory,
 } from "@/lib/beryl/http";
+import { blockedLinkReply, containsLink } from "@/lib/beryl/links";
 import type { BerylContext } from "@/lib/beryl/tools";
 import { recordExchange } from "@/lib/beryl/transcripts";
 import { campaignNote } from "@/lib/campaign";
@@ -50,13 +51,27 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please type a shorter message." }, { status: 400 });
   }
 
+  const { messages, page, chatId } = parsed.data;
+  const latest = messages.at(-1)!.content;
+  if (containsLink(latest)) {
+    const reply = blockedLinkReply(latest);
+    return streamReply(
+      async function* () {
+        yield reply;
+      },
+      reply,
+      async () => {
+        await recordExchange({ chatId, page, question: latest, reply });
+      },
+    );
+  }
+
   const apiKey = process.env.GROQ_API_KEY?.trim();
   if (!apiKey) {
     console.error("[beryl] GROQ_API_KEY is not set");
     return NextResponse.json({ error: unavailable }, { status: 503 });
   }
 
-  const { messages, page, chatId } = parsed.data;
   const ctx: BerylContext = {
     ip,
     visitorText: messages
