@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/marketing/brand-mark";
+import { CopyrightYear } from "@/components/marketing/copyright-year";
 import { PillCta } from "@/components/marketing/pill-cta";
 import { SocialLinks } from "@/components/marketing/social-links";
 import { coreServices, siteConfig } from "@/lib/site";
@@ -125,7 +126,7 @@ export function SiteFooter() {
 
         <div className="pg-footer__base">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved. Website by
+            &copy; <CopyrightYear /> {siteConfig.legalName}. All rights reserved. Website by
             PhilDev Cloud Labs
           </p>
           <ul>
