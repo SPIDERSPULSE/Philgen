@@ -7,6 +7,7 @@ import { coreServices } from "@/lib/site";
 const FEATURED = [
   { slug: "construction", label: "Construction & Renovation", icon: "fa-home" },
   { slug: "design", label: "Architectural Design", icon: "fa-drafting-compass" },
+  { slug: "drawings", label: "Project Drawings", icon: "fa-pencil-ruler" },
   { slug: "supervision", label: "Site Supervision", icon: "fa-hard-hat" },
   { slug: "project-management", label: "Project Management", icon: "fa-clipboard-list" },
   { slug: "finishing", label: "Interior Finishing", icon: "fa-paint-roller" },

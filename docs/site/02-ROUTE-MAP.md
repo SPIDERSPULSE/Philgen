@@ -37,7 +37,8 @@ Every page and API route discovered in `src/app/`.
 | `/projects/quality-assurance` | `(marketing)/projects/quality-assurance/page.tsx` | QA checkpoints |
 | `/projects/site-reports` | `(marketing)/projects/site-reports/page.tsx` | Site reporting format |
 | `/resources` | `(marketing)/resources/page.tsx` | Guides & resources |
-| `/services` | `(marketing)/services/page.tsx` | All 13 services |
+| `/services` | `(marketing)/services/page.tsx` | All 14 services |
+| `/services/drawings` | `(marketing)/services/drawings/page.tsx` | Project drawings, templates, from KSh 5,000 |
 | `/services/[slug]` | `(marketing)/services/[slug]/page.tsx` | Service detail |
 | `/specialties` | `(marketing)/specialties/page.tsx` | Specialties index |
 | `/specialties/[slug]` | `(marketing)/specialties/[slug]/page.tsx` | Specialty detail |

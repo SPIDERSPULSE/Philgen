@@ -14,6 +14,7 @@ const columns = [
         .filter((s) => s.isCore)
         .map((s) => ({ href: `/services/${s.slug}`, label: s.title })),
       { href: "/specialties", label: "Specialties" },
+      { href: "/services/drawings", label: "Project Drawings" },
       { href: "/services/maintenance", label: "Maintenance Plans" },
     ],
   },

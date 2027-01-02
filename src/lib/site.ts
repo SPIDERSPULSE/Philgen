@@ -5,7 +5,7 @@ export const siteConfig = {
   legalName: "Philgen Constructions Ltd",
   tagline: "Building a better tomorrow",
   description:
-    "Youth-driven construction and engineering in Nairobi — consultation, site supervision, project management, maintenance, drainage, and full-package delivery from design to handover.",
+    "Youth-driven construction and engineering in Nairobi — consultation, project drawings from KSh 5,000, site supervision, project management, maintenance, drainage, and full-package delivery from design to handover.",
   email: "info@philgenconstructions.co.ke",
   emailSecondary: "contact.philgen@gmail.com",
   phone: "+254798436384",
@@ -165,6 +165,21 @@ export const coreServices: readonly PhilgenService[] = [
     pricingModel: "Fixed design package",
     priceFromKes: 80000,
     priceNote: "From KES 80,000 for residential concept packs · larger scopes quoted",
+    image: "/img/pg/design.jpg",
+  },
+  {
+    slug: "drawings",
+    title: "Project Drawings",
+    short: "Architectural, structural, mechanical and electrical drawings, plus ready templates.",
+    description:
+      "We prepare the drawings a Kenyan site actually needs: floor plans, structural details, mechanical and electrical layouts, plumbing, drainage and as-built updates. Free sample plans and brief templates can be previewed on the drawings page.",
+    targetCustomer:
+      "Homeowners, landlords, developers and contractors who need clear drawings before approvals, quotes or construction.",
+    problemSolved:
+      "Sites stall when drawings are missing, incomplete, or split across people who never coordinated them.",
+    pricingModel: "Fixed drawing pack",
+    priceFromKes: 5000,
+    priceNote: "From KSh 5,000 for a starter drawing pack · larger sets quoted after we see the site",
     image: "/img/pg/design.jpg",
   },
   {
@@ -453,7 +468,7 @@ export const faqs = [
   },
   {
     q: "What services does PhilGen Constructions offer?",
-    a: "Consultation, site supervision, project management, construction & renovation, design support, finishing, civil & structural coordination, landscaping, electrical & mechanical installations, building maintenance, water & drainage systems, road & pavement works, and steel fabrication.",
+    a: "Consultation, project drawings, site supervision, project management, construction and renovation, design support, finishing, civil and structural coordination, landscaping, electrical and mechanical installations, building maintenance, water and drainage systems, road and pavement works, and steel fabrication. Starter drawing packs begin at KSh 5,000.",
   },
   {
     q: "Who handles my project day to day?",
@@ -470,6 +485,10 @@ export const faqs = [
   {
     q: "Are you licensed and insured?",
     a: "We pursue and maintain the professional requirements needed for the services we offer, and only accept work we are qualified to deliver.",
+  },
+  {
+    q: "Do you prepare project drawings, and what do they cost?",
+    a: "Yes. We draw architectural, structural, mechanical, electrical, plumbing and drainage sheets, and we share starter templates. A simple starter pack begins at KSh 5,000. Larger or coordinated sets are quoted after we read the brief.",
   },
 ] as const;
 

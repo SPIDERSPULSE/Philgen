@@ -17,12 +17,13 @@ const CONVERTED_MARK = "\u0003";
 const MAX_INPUT = 1500;
 
 const GREETING =
-  "Hi, I'm Beryl, Philgen's AI assistant. Ask me about services, prices or your project. I can also book a site visit or a call.";
+  "Hi, I'm Beryl. Ask me about services, prices or your project. I can also book a site visit or a call.";
 
 const SUGGESTIONS = [
-  "How much does it cost to build a 3-bedroom house?",
-  "Can you supervise my site while I'm abroad?",
-  "I'd like to book a site visit",
+  { label: "Cost of a 3-bedroom house", text: "How much does it cost to build a 3-bedroom house?" },
+  { label: "Drawings prices", text: "How much do project drawings cost?" },
+  { label: "Supervision from abroad", text: "Can you supervise my site while I'm abroad?" },
+  { label: "Book a site visit", text: "I'd like to book a site visit" },
 ];
 
 const WHATSAPP_HREF = whatsappHref(
@@ -91,7 +92,8 @@ export function BerylChat({
 
   useEffect(() => {
     if (!open) return;
-    inputRef.current?.focus();
+    // On touch screens, focusing would open the keyboard over the panel.
+    if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
     try {
       // Don't interrupt someone who is chatting with the newsletter popup.
       sessionStorage.setItem("philgen_exit_intent_shown", "1");
@@ -199,14 +201,13 @@ export function BerylChat({
           className="pg-beryl-launch"
           onClick={() => onOpenChange(true)}
           aria-haspopup="dialog"
+          aria-label="Ask Beryl, Philgen's AI assistant"
+          title="Chat with Beryl, our AI assistant"
         >
           <span className="pg-beryl-launch__mark" aria-hidden>
             <i className="fas fa-comment-dots" />
           </span>
-          <span className="pg-beryl-launch__copy">
-            <strong>Ask Beryl</strong>
-            <small>AI assistant</small>
-          </span>
+          <span className="pg-beryl-launch__copy">Ask Beryl</span>
         </button>
         <a
           className="pg-assist__wa"
@@ -269,10 +270,7 @@ export function BerylChat({
         rel="noopener noreferrer"
       >
         <i className="fab fa-whatsapp" aria-hidden />
-        <span>
-          <strong>Prefer a person?</strong>
-          <small>Continue the conversation on WhatsApp</small>
-        </span>
+        <span>Prefer a person? Chat on WhatsApp</span>
         <i className="fas fa-arrow-right" aria-hidden />
       </a>
 
@@ -323,10 +321,9 @@ export function BerylChat({
         ) : null}
         {messages.length === 0 ? (
           <div className="pg-beryl__suggest">
-            <p>Try one of these</p>
             {SUGGESTIONS.map((s) => (
-              <button key={s} type="button" onClick={() => void send(s)}>
-                {s}
+              <button key={s.label} type="button" onClick={() => void send(s.text)}>
+                {s.label}
               </button>
             ))}
           </div>

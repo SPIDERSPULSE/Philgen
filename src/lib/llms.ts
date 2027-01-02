@@ -24,7 +24,7 @@ const KEY_PAGES = [
 export function llmsTxt() {
   return `# ${siteConfig.legalName}
 
-> Engineer-led construction company in Nairobi, Kenya. Building, renovation, site supervision, project management and 9 more services, with itemised quotes, guide prices in KES and weekly photo reports.
+> Engineer-led construction company in Nairobi, Kenya. Building, renovation, site supervision, project management, project drawings from KSh 5,000, and other site services, with itemised quotes, guide prices in KES and weekly photo reports.
 
 Philgen works mainly in ${siteConfig.serviceArea}. Mombasa, Kisumu, Nakuru and Eldoret are supported by arrangement. Two practising engineers lead every project, supported by a network of about ${siteConfig.stats.specialists} specialist trades. Track record: ${siteConfig.stats.completedProjects} completed projects and ${siteConfig.stats.activeProjects} active.
 

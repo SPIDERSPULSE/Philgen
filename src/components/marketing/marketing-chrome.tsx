@@ -5,7 +5,9 @@ import { BackToTop } from "@/components/marketing/back-to-top";
 import { BerylChat } from "@/components/marketing/beryl-chat";
 import { CookieConsentBanner } from "@/components/marketing/cookie-consent-banner";
 import { ExitIntentPopup } from "@/components/marketing/exit-intent-popup";
+import { IntentNudge } from "@/components/marketing/intent-nudge";
 import { LiveChatFloat } from "@/components/marketing/live-chat-float";
+import { SiteAnalytics } from "@/components/marketing/site-analytics";
 import { SkipToContent } from "@/components/marketing/skip-to-content";
 import { WelcomeOverlay } from "@/components/marketing/welcome-overlay";
 
@@ -32,7 +34,9 @@ export function MarketingChrome() {
       </div>
       <CookieConsentBanner />
       <ExitIntentPopup />
+      <IntentNudge />
       <WelcomeOverlay />
+      <SiteAnalytics />
     </>
   );
 }

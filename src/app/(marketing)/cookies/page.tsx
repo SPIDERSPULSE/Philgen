@@ -23,8 +23,9 @@ export default function CookiesPage() {
           <p>
             Essential: session cookies for client portal login, and a note of
             your cookie choice. With your permission only: Google and Meta tags
-            that measure visits and our adverts, and a note of which advert
-            brought you here, kept for 30 days. We do not sell browsing data.
+            that measure visits and our adverts, a first-party count of pages
+            visited so we can see what people actually use, and a note of which
+            advert brought you here, kept for 30 days. We do not sell browsing data.
           </p>
           <h3 style={{ color: "#0c0c0d" }}>Your choices</h3>
           <p>

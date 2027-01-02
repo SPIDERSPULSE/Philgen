@@ -76,6 +76,7 @@ const pillars = [
 const featuredSlugs = new Set([
   "construction",
   "design",
+  "drawings",
   "supervision",
   "project-management",
   "finishing",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -71,6 +71,7 @@ export function ContactForm({
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -81,6 +82,10 @@ export function ContactForm({
       message: "",
     },
   });
+
+  useEffect(() => {
+    if (resolvedService) setValue("service_interested", resolvedService);
+  }, [resolvedService, setValue]);
 
   async function onSubmit(values: FormValues) {
     setStatus("loading");

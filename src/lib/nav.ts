@@ -26,6 +26,11 @@ export const mainNav = [
         label: "Construction & Renovation",
         thumb: "/img/pg/construction.jpg",
       },
+      {
+        href: "/services/drawings",
+        label: "Project Drawings",
+        thumb: "/img/pg/design.jpg",
+      },
       { href: "/estimator", label: "Cost Estimator", thumb: "/img/pg/design.jpg" },
       { href: "/process", label: "Our Process", thumb: "/img/pg/civil.jpg" },
     ],

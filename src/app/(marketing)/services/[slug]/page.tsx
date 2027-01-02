@@ -18,7 +18,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return coreServices.map((s) => ({ slug: s.slug }));
+  return coreServices.filter((s) => s.slug !== "drawings").map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

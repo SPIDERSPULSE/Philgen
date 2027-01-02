@@ -36,7 +36,7 @@ const pages: Record<string, SeoPage> = {
   "/services": {
     title: "Construction Services and Prices in Nairobi",
     description:
-      "Thirteen construction and engineering services with guide prices in KES: supervision, project management, building, renovation, drainage, roads, steel and more.",
+      "Construction and engineering services in Nairobi with guide prices in KES, including project drawings from KSh 5,000, supervision, building, drainage and more.",
     headline: "Construction services with guide prices",
     label: "Services",
     image: "/img/pg/construction.jpg",
@@ -281,24 +281,137 @@ const pages: Record<string, SeoPage> = {
   },
 };
 
+const serviceSeo: Record<string, { title: string; description: string }> = {
+  consultation: {
+    title: "Talk through a Nairobi build before you spend",
+    description:
+      "A Philgen engineer reviews your plot, budget and timeline, then writes what is feasible before you hire a contractor or start drawings.",
+  },
+  supervision: {
+    title: "Site supervision with weekly photo notes",
+    description:
+      "Philgen watches Nairobi and Kiambu sites for quality, safety and progress, and sends photo notes so you can follow the work from anywhere.",
+  },
+  "project-management": {
+    title: "One project manager for a Kenyan build",
+    description:
+      "Philgen coordinates contractors, budget and programme on Nairobi projects, with one named lead and changes priced before work continues.",
+  },
+  construction: {
+    title: "House building and renovation in Nairobi",
+    description:
+      "Philgen builds and renovates homes and small commercial spaces around Nairobi, with an itemised quote and a named engineer on the job.",
+  },
+  design: {
+    title: "Architectural and structural design in Nairobi",
+    description:
+      "Layout options and structural thinking for Kenyan approvals, so the rooms, loads and county file match before anyone starts on site.",
+  },
+  drawings: {
+    title: "Project drawings and templates in Nairobi",
+    description:
+      "Philgen prepares architectural, structural, mechanical and electrical drawings for Kenyan sites. Starter templates included. Drawing packs from KSh 5,000.",
+  },
+  finishing: {
+    title: "Interior and exterior finishing that lasts",
+    description:
+      "Floors, paint, ceilings, lighting and wet areas finished for Kenyan weather, with checks before the next trade covers the work.",
+  },
+  civil: {
+    title: "Civil and structural support for Kenyan sites",
+    description:
+      "Drainage, access, foundations and sequencing help for plots where rain, load or a tight programme can stall the build.",
+  },
+  landscaping: {
+    title: "Compound landscaping and outdoor works",
+    description:
+      "Paving, gardens and outdoor levels for Nairobi compounds, planned so rain leaves the house instead of sitting against it.",
+  },
+  mep: {
+    title: "Electrical and mechanical installation oversight",
+    description:
+      "Philgen coordinates licensed electrical, plumbing and mechanical trades so power, water and drainage are sequenced with the build.",
+  },
+  maintenance: {
+    title: "Building maintenance for homes and small businesses",
+    description:
+      "Call-outs and planned repairs for Nairobi properties, with one Philgen contact instead of chasing several handymen.",
+  },
+  drainage: {
+    title: "Drainage and water systems that survive the rains",
+    description:
+      "Philgen repairs and installs drainage, sewer and water runs for compounds and estates, sized for access, depth and Kenyan storms.",
+  },
+  roads: {
+    title: "Driveways, access roads and pavement works",
+    description:
+      "Base prep, drainage and a lasting finish for driveways and access roads around Nairobi, Juja and nearby estates.",
+  },
+  steel: {
+    title: "Gates, frames and site steel fabrication",
+    description:
+      "Philgen fabricates and fits gates, frames and light structural steel so the metalwork matches the openings on site.",
+  },
+};
+
 for (const s of coreServices) {
+  const unique = serviceSeo[s.slug];
   pages[`/services/${s.slug}`] = {
-    title: `${s.title} in Nairobi`,
-    description: `${s.short} ${s.priceNote.split(" · ")[0]!.replace(/\s*\([^)]*\)/, "")}. Itemised quotes from Philgen, Nairobi.`,
+    title: unique?.title ?? `${s.title} in Nairobi`,
+    description: unique?.description ?? s.short,
     headline: s.title,
     label: s.priceNote.split(" · ")[0]!,
     image: s.image,
   };
 }
 
+pages["/services/drawings"] = {
+  title: "Project drawings and templates in Nairobi",
+  description:
+    "Philgen prepares architectural, structural, mechanical and electrical drawings for Kenyan sites. Starter templates included. Drawing packs from KSh 5,000.",
+  headline: "Drawings your builder can actually use",
+  label: "From KSh 5,000",
+  image: "/img/pg/design.jpg",
+};
+
 const locationImages = ["hero-commercial", "roads", "hero-home", "civil", "construction", "development"];
+const locationSeo: Record<string, { title: string; description: string }> = {
+  nairobi: {
+    title: "Building and supervision across Nairobi",
+    description:
+      "Philgen builds, renovates and supervises sites across Nairobi, with drawings from KSh 5,000, itemised quotes and weekly photo reports.",
+  },
+  juja: {
+    title: "Construction and site care in Juja",
+    description:
+      "From our Juja base, Philgen handles house builds, extensions and supervision, with drawing packs from KSh 5,000 and weekly photo notes.",
+  },
+  mombasa: {
+    title: "Coastal project support in Mombasa",
+    description:
+      "Philgen supports Mombasa builds by arrangement: supervision, drawing reviews and a named engineer from the Nairobi team.",
+  },
+  kisumu: {
+    title: "Western Kenya project coordination in Kisumu",
+    description:
+      "Need a Philgen engineer on a Kisumu site? We arrange supervision, drawing checks and progress reports around the Nairobi programme.",
+  },
+  nakuru: {
+    title: "Rift Valley project support in Nakuru",
+    description:
+      "Philgen helps Nakuru owners keep a build on programme, with supervision visits, drawing reviews and plain progress notes.",
+  },
+  eldoret: {
+    title: "North Rift construction oversight in Eldoret",
+    description:
+      "Eldoret projects can be supervised by arrangement, with Philgen checking drawings, site quality and the weekly report the owner reads.",
+  },
+};
 fallbackLocations.forEach((l, i) => {
-  const local = l.slug === "nairobi" || l.slug === "juja";
+  const unique = locationSeo[l.slug];
   pages[`/locations/${l.slug}`] = {
-    title: `Construction Company in ${l.city}`,
-    description: local
-      ? `Building, renovation, site supervision and project management in ${l.city} from Philgen's engineers. Itemised quotes and weekly photo reports.`
-      : `Site supervision, project management and construction support in ${l.city}, by arrangement with Philgen's Nairobi engineers.`,
+    title: unique?.title ?? `Construction in ${l.city}`,
+    description: unique?.description ?? l.intro,
     headline: `Construction in ${l.city}`,
     label: "Locations",
     image: `/img/pg/${locationImages[i % locationImages.length]}.jpg`,

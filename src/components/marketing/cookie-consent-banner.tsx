@@ -41,11 +41,16 @@ export function CookieConsentBanner() {
       /* the choice then lasts for this visit only */
     }
     setVisible(false);
-    if (value === "accepted") startTracking(landing.current);
-    else if (before === "accepted") {
-      // Tags already running can only be stopped by loading the page without them.
-      document.cookie = "philgen_campaign=; path=/; max-age=0";
-      window.location.reload();
+    if (value === "accepted") {
+      startTracking(landing.current);
+      window.dispatchEvent(new Event("philgen:consent-accepted"));
+    } else {
+      window.dispatchEvent(new Event("philgen:consent-rejected"));
+      if (before === "accepted") {
+        // Tags already running can only be stopped by loading the page without them.
+        document.cookie = "philgen_campaign=; path=/; max-age=0";
+        window.location.reload();
+      }
     }
   }
 

@@ -69,6 +69,7 @@ export default function ContactPage() {
       <ConvertSection id="proof" eyebrow="Services" title="Popular starting points">
         <p className="text-center mb-0">
           <Link href="/services/consultation">Consultation</Link> ·{" "}
+          <Link href="/services/drawings">Project drawings</Link> ·{" "}
           <Link href="/services/supervision">Supervision</Link> ·{" "}
           <Link href="/faq">FAQ</Link> ·{" "}
           <Link href="/process">Process</Link>

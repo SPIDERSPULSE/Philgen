@@ -45,7 +45,9 @@ export default function PrivacyPage() {
               (ODPC). For privacy requests, email {siteConfig.email}.
             </p>
             <p>
-              Non-essential cookies are used only with consent. See our{" "}
+              Non-essential cookies are used only with consent. After you accept,
+              we also keep a first-party count of pages visited so staff can see
+              which pages people actually use. See our{" "}
               <a href="/cookies">Cookie Policy</a> for details.
             </p>
           </div>

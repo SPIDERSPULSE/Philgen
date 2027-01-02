@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { siteConfig } from "@/lib/site";
 
 const STORAGE_KEY = "philgen_welcome_seen";
-const AUTO_MS = 3000;
+const AUTO_MS = 5000;
 
 export function WelcomeOverlay() {
   const [open, setOpen] = useState(false);
