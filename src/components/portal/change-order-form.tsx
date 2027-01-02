@@ -24,7 +24,8 @@ const router = useRouter();
 
     setLoading(true);
     setStatus("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const supabase = createClient();
     const {
       data: { user },
@@ -61,7 +62,7 @@ const router = useRouter();
         href: `/admin/projects/${projectId}/report`,
       }),
     }).catch(() => null);
-    e.currentTarget.reset();
+    formEl.reset();
     setStatus("Change order submitted. Philgen will review it.");
     router.refresh();
   }

@@ -15,7 +15,8 @@ export function TestimonialCreateForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const supabase = createClient();
     await supabase.from("philgen_testimonials").insert({
       client_name: String(form.get("client_name")),
@@ -23,7 +24,7 @@ export function TestimonialCreateForm() {
       is_approved: form.get("is_approved") === "on",
     });
     setLoading(false);
-    e.currentTarget.reset();
+    formEl.reset();
     router.refresh();
   }
 

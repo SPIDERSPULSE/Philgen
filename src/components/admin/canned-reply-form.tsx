@@ -21,7 +21,8 @@ export function CannedReplyForm({ reply }: CannedReplyFormProps) {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const payload = {
       title: String(form.get("title")).trim(),
       body: String(form.get("body")).trim(),
@@ -37,7 +38,7 @@ export function CannedReplyForm({ reply }: CannedReplyFormProps) {
       setError(saveError.message);
       return;
     }
-    if (!reply) e.currentTarget.reset();
+    if (!reply) formEl.reset();
     router.refresh();
   }
 

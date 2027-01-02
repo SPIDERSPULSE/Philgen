@@ -16,7 +16,8 @@ export function ExpenseCreateForm() {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const supabase = createClient();
     const { error: insertError } = await supabase.from("philgen_expenses").insert({
       amount: Number(form.get("amount")),
@@ -29,7 +30,7 @@ export function ExpenseCreateForm() {
       setError(insertError.message);
       return;
     }
-    e.currentTarget.reset();
+    formEl.reset();
     router.refresh();
   }
 

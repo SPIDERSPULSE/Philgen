@@ -16,7 +16,8 @@ export function VendorCreateForm() {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const supabase = createClient();
     const { error: insertError } = await supabase.from("philgen_vendors").insert({
       name: String(form.get("name")),
@@ -30,7 +31,7 @@ export function VendorCreateForm() {
       setError(insertError.message);
       return;
     }
-    e.currentTarget.reset();
+    formEl.reset();
     router.refresh();
   }
 

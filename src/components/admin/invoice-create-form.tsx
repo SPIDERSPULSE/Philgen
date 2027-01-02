@@ -30,7 +30,8 @@ export function InvoiceCreateForm({
     e.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const clientId = String(form.get("client_id") || "").trim();
     if (!clientId) {
       setLoading(false);
@@ -71,7 +72,7 @@ export function InvoiceCreateForm({
       }).catch(() => null);
     }
 
-    e.currentTarget.reset();
+    formEl.reset();
     router.refresh();
   }
 

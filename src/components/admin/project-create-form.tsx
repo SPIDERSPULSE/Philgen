@@ -26,7 +26,8 @@ export function ProjectCreateForm({ clients = [] }: { clients?: ClientOption[] }
     e.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const title = String(form.get("title"));
     const userId = String(form.get("user_id") || "").trim() || null;
     const supabase = createClient();
@@ -66,7 +67,7 @@ export function ProjectCreateForm({ clients = [] }: { clients?: ClientOption[] }
       }).catch(() => null);
     }
 
-    e.currentTarget.reset();
+    formEl.reset();
     router.refresh();
   }
 

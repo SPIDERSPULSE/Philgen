@@ -16,7 +16,8 @@ export function ClientNoteForm({ clientId }: { clientId: string }) {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const supabase = createClient();
     const {
       data: { user },
@@ -33,7 +34,7 @@ export function ClientNoteForm({ clientId }: { clientId: string }) {
       setError(insertError.message);
       return;
     }
-    e.currentTarget.reset();
+    formEl.reset();
     router.refresh();
   }
 

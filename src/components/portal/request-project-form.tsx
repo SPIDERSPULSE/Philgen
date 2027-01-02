@@ -26,7 +26,8 @@ export function RequestProjectForm({
 
     setLoading(true);
     setStatus("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const res = await fetch("/api/leads", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -46,7 +47,7 @@ export function RequestProjectForm({
       return;
     }
     setDone(true);
-    e.currentTarget.reset();
+    formEl.reset();
   }
 
   if (done) {

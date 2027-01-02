@@ -24,7 +24,8 @@ export function BlogDraftForm({ compact }: { compact?: boolean }) {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const title = String(form.get("title"));
     const slugInput = String(form.get("slug") || "");
     const supabase = createClient();
@@ -53,7 +54,7 @@ export function BlogDraftForm({ compact }: { compact?: boolean }) {
     if (!compact) {
       router.push("/admin/blog");
     } else {
-      e.currentTarget.reset();
+      formEl.reset();
       router.refresh();
     }
   }

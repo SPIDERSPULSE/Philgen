@@ -15,7 +15,8 @@ export function FaqCreateForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const supabase = createClient();
     await supabase.from("philgen_faqs").insert({
       question: String(form.get("question")),
@@ -24,7 +25,7 @@ export function FaqCreateForm() {
       display_order: 50,
     });
     setLoading(false);
-    e.currentTarget.reset();
+    formEl.reset();
     router.refresh();
   }
 

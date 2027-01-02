@@ -24,7 +24,8 @@ export function ServiceCreateForm() {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const title = String(form.get("title"));
     const supabase = createClient();
     const { error: insertError } = await supabase.from("philgen_services").insert({
@@ -43,7 +44,7 @@ export function ServiceCreateForm() {
       setError(insertError.message);
       return;
     }
-    e.currentTarget.reset();
+    formEl.reset();
     router.refresh();
   }
 

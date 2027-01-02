@@ -16,7 +16,8 @@ export function RedirectCreateForm() {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const form = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
     const supabase = createClient();
     const { error: insertError } = await supabase.from("philgen_redirects").insert({
       from_path: String(form.get("from_path")),
@@ -28,7 +29,7 @@ export function RedirectCreateForm() {
       setError(insertError.message);
       return;
     }
-    e.currentTarget.reset();
+    formEl.reset();
     router.refresh();
   }
 
